@@ -1,46 +1,46 @@
 
 
-# 1.0 FPGA AI Suite SoC Design Example Quick Start Tutorial
+## 1.0 FPGA AI Suite SoC Design Example Quick Start Tutorial
 
-The FPGA AI Suite Design Example User Guides describe the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel® Distribution of OpenVINO™ toolkit, and various development boards (depending on the design example). They share a common introduction between each document, which serves as an introduction to the material. Section 4.0 begins the ED specific material.
+The FPGA AI Suite Design Example User Guides describe the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel® Distribution of OpenVINO&trade; toolkit, and various development boards (depending on the design example). They share a common introduction between each document, which serves as an introduction to the material. Section 4.0 begins the ED specific material.
 
-## About the FPGA AI Suite Documentation Library
+### About the FPGA AI Suite Documentation Library
 
 Documentation for the FPGA AI Suite is split across a few publications. Use the following table to find the publication that contains the FPGA AI Suite information that you are looking for:
 
-### Table 1. FPGA AI Suite Documentation Library
+#### Table 1. FPGA AI Suite Documentation Library
 
 | Title and Description | Link |
 |----------------------|------|
 | **Release Notes**<br>Provides late-breaking information about the FPGA AI Suite including new features, important bug fixes, and known issues. | [Link](https://docs.altera.com/r/docs/772497/2026.1.1/fpga-ai-suite-version-2026.1.1-release-notes/fpga-ai-suite-version-2026.1.1-release-notes) |
 | **FPGA AI Suite Handbook**<br>Get up and running with the FPGA AI Suite by learning how to initialize your compiler environment and reviewing the various design examples and tutorials provided with the FPGA AI Suite <br>Describes the use modes of the graph compiler (`dla_compiler`). It also provides details about the compiler command options and the format of compilation inputs and outputs. | [Link](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/fpga-ai-suite-handbook) |
 
-# 2.0 FPGA AI Suite Design Examples
+## 2.0 FPGA AI Suite Design Examples
 
 The following is a comprehensive list of the available FPGA AI Suite Design Example User Guides.
 
-## Table 2. FPGA AI Suite Design Examples Descriptions
+### Table 2. FPGA AI Suite Design Examples Descriptions
 
 | Design Example | Description |
 |---------------|-------------|
-| [PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/pcie/pcie_getting_started_extended/) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the look-aside deep learning acceleration model.<br><br>This design example targets the Terasic* DE10-Agilex™ Development Board (DE10-Agilex-B2E2). |
-| [OFS PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started) | Demonstrates the OpenVINO toolkit and the FPGA AI Suite that target Open FPGA Stack (OFS)-based boards.<br><br>This design example targets the following Open FPGA Stack (OFS)-based boards:<br>* Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)<br>* Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller) |
-| [Hostless DDR-Free design examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/hostless_ddr_free_ed/hostless_ddr_free_design_example) | Demonstrates hostless DDR-free operation of the FPGA AI Suite IP. Graph filters, bias, and FPGA AI Suite IP configurations are stored in internal memory on the FPGA device.<br><br>This design example targets the Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES). |
-| [Hostless JTAG design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/hostless_jtag/hostless_jtag_design_example) | Demonstrates the step-by-step sequence of configuring FPGA AI Suite IP and starting inference by writing into CSRs directly via JTAG.<br><br>This design example targets the Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1). |
-| [SoC design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the CPU-offload deep-learning acceleration model in an embedded system.<br><br>The design example targets the following development boards:<br>* Agilex™ 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)<br>* Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)<br>* Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)<br>* Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S) |
+| [PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/pcie/pcie_getting_started_extended/) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the look-aside deep learning acceleration model.<br><br>This design example targets the Terasic* DE10-Agilex&trade; Development Board (DE10-Agilex-B2E2). |
+| [OFS PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started) | Demonstrates the OpenVINO toolkit and the FPGA AI Suite that target Open FPGA Stack (OFS)-based boards.<br><br>This design example targets the following Open FPGA Stack (OFS)-based boards:<br>* Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)<br>* Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller) |
+| [Hostless DDR-Free design examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/hostless_ddr_free_ed/hostless_ddr_free_design_example) | Demonstrates hostless DDR-free operation of the FPGA AI Suite IP. Graph filters, bias, and FPGA AI Suite IP configurations are stored in internal memory on the FPGA device.<br><br>This design example targets the Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES). |
+| [Hostless JTAG design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/hostless_jtag/hostless_jtag_design_example) | Demonstrates the step-by-step sequence of configuring FPGA AI Suite IP and starting inference by writing into CSRs directly via JTAG.<br><br>This design example targets the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1). |
+| [SoC design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the CPU-offload deep-learning acceleration model in an embedded system.<br><br>The design example targets the following development boards:<br>* Agilex&trade; 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)<br>* Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)<br>* Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)<br>* Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S) |
 
-## Table 3. FPGA AI Suite Design Examples Properties Overview
+### Table 3. FPGA AI Suite Design Examples Properties Overview
 
 | Example | Design Type | Target FPGA Device | Host | Memory | Stream* | Design Example Identifier** | Supported Development Kit |
 |---------|-------------|-------------------|------|--------|---------|---------------------------|---------------------------|
-| PCIe-Attached | Agilex™ 7 | External host processor | DDR | M2M | agx7_de10_pcie | [Terasic DE10-Agilex™ Development Board (DE10-Agilex™-B2E2)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=142&No=1252) |
-| PCIe-Attached| Agilex™ 7 |External host processor |DDR |M2M | agx7_iseries_ofs_pcie | [Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/a1jui0000049utmmam/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
-| PCIe-Attached|Agilex™ 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://www.altera.com/asap/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek) |
-| Hostless DDR-Free | Agilex™ 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/po-3012/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
-| Hostless JTAG Attached | Agilex™ 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
-|SoC | Agilex™ 3 |On-device HPS |DDR |M2M | agx3_soc_m2m<br> | [Agilex™ 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit) |
-|SoC | Agilex™ 5 |On-device HPS |DDR |M2M and S2M | agx5_soc_m2m<br>agx5_soc_s2m | [Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
-| SoC | Agilex™ 7 | On-device HPS | DDR | M2M and S2M | agx7_soc_m2m<br>agx7_soc_s2m | [Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)](https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile) |
+| PCIe-Attached | Agilex&trade; 7 | External host processor | DDR | M2M | agx7_de10_pcie | [Terasic DE10-Agilex&trade; Development Board (DE10-Agilex&trade;-B2E2)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=142&No=1252) |
+| PCIe-Attached| Agilex&trade; 7 |External host processor |DDR |M2M | agx7_iseries_ofs_pcie | [Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/a1jui0000049utmmam/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
+| PCIe-Attached|Agilex&trade; 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://www.altera.com/asap/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek) |
+| Hostless DDR-Free | Agilex&trade; 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/po-3012/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
+| Hostless JTAG Attached | Agilex&trade; 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
+|SoC | Agilex&trade; 3 |On-device HPS |DDR |M2M | agx3_soc_m2m<br> | [Agilex&trade; 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit) |
+|SoC | Agilex&trade; 5 |On-device HPS |DDR |M2M and S2M | agx5_soc_m2m<br>agx5_soc_s2m | [Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
+| SoC | Agilex&trade; 7 | On-device HPS | DDR | M2M and S2M | agx7_soc_m2m<br>agx7_soc_s2m | [Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)](https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile) |
 |SoC | Arria® 10 |On-device HPS |DDR |M2M and S2M | a10_soc_m2m<br>a10_soc_s2m | [Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S)](https://www.altera.com/products/devkit/po-3006/arria-10-sx-soc-development-kit) |
 
 \*For the **Design Example Identifier** column, these entries are the value to use with the FPGA AI Suite Design Example Utility (`dla_build_example_design.py`) command to build the design example
@@ -53,9 +53,9 @@ The following is a comprehensive list of the available FPGA AI Suite Design Exam
 
 **Direct** Data is streamed directly in and out of the FPGA on-chip memory.
 
-# 3.0 Shared Design Example Components
+## 3.0 Shared Design Example Components
 
-## 3.1. FPGA AI Suite Design Example Utility
+### 3.1. FPGA AI Suite Design Example Utility
 
 The main entry point into the example design build system is the FPGA AI Suite design example utility (`dla_build_example_design.py`). This utility coordinates different aspects of building a design example, from the initial project configuration to extracting area metrics after a compile completes. With this utility, you can create bitstreams from custom AI Suite IP architecture files and with a configurable number of instances.
 
@@ -63,7 +63,7 @@ The main entry point into the example design build system is the FPGA AI Suite d
 
 To use the FPGA AI Suite design example build utility, ensure that your local development environment has been setup according to the steps in ["Installing FPGA AI Suite Compile and IP Generation Tools" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/installing-the-fpga-ai-suite-compiler-and-ip-generation-tools).
 
-### 3.1.1. The `dla_build_example_design.py` Command
+#### 3.1.1. The `dla_build_example_design.py` Command <span id="311-the-dla_build_example_designpy-command"/>
 
 The FPGA AI Suite design example utility (`dla_build_example_design.py`) configures and compiles the bitstreams for the FPGA AI Suite design examples. The command has the following basic syntax:
 
@@ -73,7 +73,7 @@ dla_build_example_design.py [--logfile logfile] [--debug] [action]
 
 where [action] is one of the following actions:
 
-#### Table 4. Design Example Utility Actions
+##### Table 4. Design Example Utility Actions
 
 | Action | Description |
 |--------|-------------|
@@ -87,7 +87,7 @@ Some of the command actions have different additional required and optional para
 
 By default, the `dla_build_example_design.py` command always instructs the `dla_create_ip` command to create licensed IP. If no license can be found, inference-limited, unlicensed RTL is generated. The build log indicates if the IP is licensed or unlicensed. For more information about licensed and unlicensed IP, refer to ["The --unlicensed/--licensed Options" in FPGA AI Suite IP Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/863373/2025-3/ip-generation-utility-outputs.html).
 
-#### Getting `dla_build_example_design.py` Command Help
+##### Getting `dla_build_example_design.py` Command Help
 
 For general help with the command and to see the list of available actions, run the following command:
 
@@ -101,7 +101,7 @@ For help with a command actions and to the list of available options and argumen
 dla_build_example_design.py action --help
 ```
 
-#### Command Logging and Debugging
+##### Command Logging and Debugging
 
 By default, the FPGA AI Suite design example utility logs its output to a set location in the (default) `build_platform` directory. Override this location by specifying the `--logfile` *logfile* option.
 
@@ -109,7 +109,7 @@ For extra debugging output, specify the `--debug` option.
 
 Both the logging and debugging options must be specified before the command action.
 
-### 3.1.2. Listing Available FPGA AI Suite Design Examples
+#### 3.1.2. Listing Available FPGA AI Suite Design Examples
 
 To list the available FPGA AI Suite design examples, run the following command:
 
@@ -121,7 +121,7 @@ This command shows the design example identifiers (used with the build action of
 
 A list of the design examples and their identifiers is also available in [FPGA AI Suite Design Examples Properties Overview](#table-3-fpga-ai-suite-design-examples-properties-overview).
 
-### 3.1.3. Building FPGA AI Suite Design Examples
+#### 3.1.3. Building FPGA AI Suite Design Examples
 
 To build FPGA AI Suite design examples, specify the build option of the design example utility.
 
@@ -133,7 +133,7 @@ dla_build_example_design.py build \
 <architecture file>
 ```
 
-For example, use the following command to build the Agilex™ 7 PCIe-based design example that targets the **DE10-Agilex-B2E2** board using the AGX7_Generic architecture:
+For example, use the following command to build the Agilex&trade; 7 PCIe-based design example that targets the **DE10-Agilex-B2E2** board using the AGX7_Generic architecture:
 
 ```
 dla_build_example_design.py build \
@@ -171,7 +171,7 @@ This build directory will contain the bitstreams to program the target FPGA devi
   - For OFS-based designs, `.gbs` files.
   - For other designs, `.sof` and `.rbf` files.
 
-#### 3.1.3.1. Staging FPGA AI Suite Design Example Builds
+##### 3.1.3.1. Staging FPGA AI Suite Design Example Builds
 
 The FPGA AI Suite design example utility supports staged builds via the `--skip-compile` option. When you specify this option, the utility creates the build folder and prepares the Quartus Prime or Open FPGA Stack (OFS) project but does not run compilation.
 
@@ -212,7 +212,7 @@ bash build_project.sh
 
 For both design example compilation scripts, the current working directory must be the `hw/` directory.
 
-#### 3.1.3.2. WSL 2 FPGA AI Suite Design Example Builds
+##### 3.1.3.2. WSL 2 FPGA AI Suite Design Example Builds
 
 Staged builds allow the build utility to support hybrid Windows/Linux compilation in a WSL 2 environment on a Windows system. In a WSL 2 environment, FPGA AI Suite is installed in the WSL 2 Linux guest operating system while Quartus Prime is installed in the Windows host operating system.
 
@@ -226,11 +226,11 @@ When you run the `dla_build_example_design.py` build command, the WSL 2 flow is 
 
 **Important:** If you specify a build directory in a WSL 2 environment with the `--output-dir` options, that build directory must be a relative path. This requirement is due to a limitation in how the WSL 2 environment maps paths between the Linux guest and Windows.
 
-## 3.2. Example Architecture Bitstream Files
+### 3.2. Example Architecture Bitstream Files
 
 The FPGA AI Suite provides example Architecture Files and bitstreams for the design examples. The files are located in the FPGA AI Suite installation directory.
 
-## 3.3. Design Example Software Components
+### 3.3. Design Example Software Components
 
 The design examples contain a sample software stack for the runtime flow.
 
@@ -250,7 +250,7 @@ An Architecture File describes the FPGA AI Suite IP architecture to the compiler
 
 The runtime flow accepts the `CompiledNetwork.bin` file as the input network along with the image data files.
 
-### Figure 1. Software Stacks for FPGA AI Suite Inference
+#### Figure 1. Software Stacks for FPGA AI Suite Inference
 
 ![alt text](../../doc_modules/images/image.png)
 
@@ -263,7 +263,7 @@ Instructions for these steps are provided in the sections for each design exampl
 
 To run inference through the OpenVINO Toolkit on the FPGA, set the OpenVINO device configuration flag (used by the heterogeneous Plugin) to `FPGA` or `HETERO:FPGA,CPU`.
 
-### 3.3.1. OpenVINO FPGA Runtime Overview
+#### 3.3.1. OpenVINO FPGA Runtime Overview
 
 The purpose of the runtime front end is as follows:
 
@@ -300,7 +300,7 @@ Some of the responsibilities of the OpenVINO FPGA plugin are as follows:
   - Converting the memory layout of input/output data
   - Converting the numeric precision of input/output data
 
-### 3.3.2. OpenVINO FPGA Runtime Plugin
+#### 3.3.2. OpenVINO FPGA Runtime Plugin
 
 The FPGA runtime plugin uses the OpenVINO Inference Engine Plugin API.
 
@@ -336,7 +336,7 @@ The source files are located under `runtime/plugin`. The three main components o
 
 * In asynchronous mode, executes the stages on multiple threads that are shared across all inference request instances so that multiple batch jobs are pipelined, and the FPGA is always active.
 
-### 3.3.3. FPGA AI Suite Runtime
+#### 3.3.3. FPGA AI Suite Runtime
 
 The FPGA AI Suite runtime implements lower-level classes and functions that interact with the memory-mapped device (MMD). The MMD is responsible for communicating requests to the driver, and the driver connects to the BSP, and ultimately to the FPGA AI Suite IP instance or instances.
 
@@ -374,9 +374,9 @@ The runtime source files are located under `runtime/coredla_device`. The three m
 
 * Provides `ReadOutputFeatureFromDdr` function to transfer output data from DDR. Must be called after inference for this batch is completed.
 
-### 3.3.4. FPGA AI Suite Custom Platform
+#### 3.3.4. FPGA AI Suite Custom Platform
 
-#### **Figure 2. Overview of FPGA AI Suite MMD Runtime**
+##### **Figure 2. Overview of FPGA AI Suite MMD Runtime**
 
 ![alt text](../../doc_modules/images/image-1.png)
 
@@ -391,14 +391,14 @@ Any implementation of a runtime for the FPGA AI Suite must support the following
 * Read/write 32-bit register values in the IP control-and-status register (CSR)
 * Transfer bulk data between the host and device
 
-### 3.3.5. Memory-Mapped Device (MMD) Driver
+#### 3.3.5. Memory-Mapped Device (MMD) Driver
 
 The FPGA AI Suite runtime MMD software uses a driver to access and interact with the FPGA device. To integrate the FPGA AI Suite IP into your design on your platform, the MMD layer must interface with the hardware using the appropriate drivers (such as OPAE, UIO, or a custom driver). For example, the PCIe-based design example uses the drivers provided by the OpenCL board support package (BSP) for the Terasic DE10-Agilex Development Board.
 
 If your board vendor provides a BSP, you can use the MMD Wrapper to interface the BSP with the FPGA AI Suite IP. Review the following sections for examples of adapting a vendor-provided BSP to use with the FPGA AI Suite IP:
 
 * [Terasic DE10-Agilex Development Board BSP Example](#337-board-support-package-bsp-overview)
-* [Agilex™ 7 PCIe-Attach OFS-based BSP Example](#3372-agilex-7-pcie-attach-ofs-based-bsp-example)
+* [Agilex&trade; 7 PCIe-Attach OFS-based BSP Example](#3372-agilex-7-pcie-attach-ofs-based-bsp-example)
 
 You can create a custom BSP for your board, but that process can be complex and can require more work.
 
@@ -406,17 +406,17 @@ The FPGA AI Suite runtime MMD software uses a driver to access and interact with
 
 The source files for the MMD driver are provided in `runtime/coredla_device/mmd`. The source files contain classes for managing and accessing the FPGA device by using driver-supplied functions for reading/writing to CSR, reading/writing to DDR, and handling kernel interrupts.
 
-#### Obtaining BSP Drivers
+##### Obtaining BSP Drivers
 
 Contact your FPGA board vendor for information about the BSP for your FPGA board.
 
-#### Obtaining the OPAE Drivers
+##### Obtaining the OPAE Drivers
 
 Contact your FPGA board vendor for information about the OPAE driver for your FPGA board.
 
 For the FPGA AI Suite OFS for PCIe attach design example, the OPAE driver is installed when you follow the steps in [Getting Started with Open FPGA Stack (OFS) for PCIe-Attach Design Examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started.md).
 
-### 3.3.6. FPGA AI Suite Runtime MMD API
+#### 3.3.6. FPGA AI Suite Runtime MMD API
 
 This section describes board-level functions that are defined in the `mmd_wrapper.cpp` file. Your implementation of the functions in the `mmd_wrapper.cpp` file for your specific board may differ. For examples of these functions, refer to the provided MMD implementations under `$COREDLA_ROOT/runtime/coredla_device/mmd/`.
 
@@ -443,7 +443,7 @@ The `mmd_wrapper.cpp` file contains the following functions provided only with t
 * [dla_mmd_stream_controller_read](#the-dla_mmd_stream_controller_read-function)
 * [dla_mmd_stream_controller_write](#the-dla_mmd_stream_controller_write-function)
 
-#### The dla_mmd_get_max_num_instances Function
+##### The dla_mmd_get_max_num_instances Function <span id="the-dla_mmd_get_max_num_instances-function"/>
 
 Returns the maximum number of FPGA AI Suite IP instances that can be instantiated on the platform. In the FPGA AI Suite PCIe-based design examples, this number of IP instances that can be instantiated is the same as the number of external memory interfaces (for example, DDR memories).
 
@@ -452,7 +452,7 @@ Returns the maximum number of FPGA AI Suite IP instances that can be instantiate
 int dla_mmd_get_max_num_instances()
 ```
 
-#### The dla_mmd_get_ddr_size_per_instance Function
+##### The dla_mmd_get_ddr_size_per_instance Function <span id="the-dla_mmd_get_ddr_size_per_instance-function"/>
 
 Returns the maximum amount of external memory available to each FPGA AI Suite IP instance.
 
@@ -461,7 +461,7 @@ Returns the maximum amount of external memory available to each FPGA AI Suite IP
 uint64_t dla_mmd_get_ddr_size_per_instance()
 ```
 
-#### The dla_mmd_get_coredla_clock_freq Function
+##### The dla_mmd_get_coredla_clock_freq Function <span id="the-dla_mmd_get_coredla_clock_freq-function"/>
 
 Given the device handle, return the FPGA AI Suite IP PLL clock frequency in MHz. Return a negative value if there is an error.
 
@@ -472,7 +472,7 @@ In the PCIe-based design example, this value is determined by allowing a set amo
 double dla_mmd_get_coredla_clock_freq(int handle)
 ```
 
-#### The dla_mmd_get_ddr_clock_freq Function
+##### The dla_mmd_get_ddr_clock_freq Function <span id="the-dla_mmd_get_ddr_clock_freq-function"/>
 
 Returns the DDR clock frequency, in Mhz. Check the documentation from your board vendor to determine this value.
 
@@ -481,7 +481,7 @@ Returns the DDR clock frequency, in Mhz. Check the documentation from your board
 double dla_mmd_get_ddr_clock_freq()
 ```
 
-#### The dla_mmd_csr_read Function
+##### The dla_mmd_csr_read Function <span id="the-dla_mmd_csr_read-function"/>
 
 Performs a control status register (CSR) read for a given instance of the FPGA AI Suite IP at a given address. The result is stored in the data directory.
 
@@ -490,7 +490,7 @@ Performs a control status register (CSR) read for a given instance of the FPGA A
 int dla_mmd_csr_read(int handle, int instance, uint64_t addr, uint32_t *data)
 ```
 
-#### The dla_mmd_csr_write Function
+##### The dla_mmd_csr_write Function <span id="the-dla_mmd_csr_write-function"/>
 
 Performs a control status register (CSR) write for a given instance of the FPGA AI Suite IP at a given address.
 
@@ -499,7 +499,7 @@ Performs a control status register (CSR) write for a given instance of the FPGA 
 int dla_mmd_csr_write(int handle, int instance, uint64_t addr, const uint32_t *data)
 ```
 
-#### The dla_mmd_ddr_read Function
+##### The dla_mmd_ddr_read Function <span id="the-dla_mmd_ddr_read-function"/>
 
 Performs an external memory read for a given instance of the FPGA AI Suite IP at a given address. The result is stored in the data directory.
 
@@ -508,7 +508,7 @@ Performs an external memory read for a given instance of the FPGA AI Suite IP at
 int dla_mmd_ddr_read(int handle, int instance, uint64_t addr, uint64_t length, void *data)
 ```
 
-#### The dla_mmd_ddr_write Function
+##### The dla_mmd_ddr_write Function <span id="the-dla_mmd_ddr_write-function"/>
 
 Performs an external memory write for a given instance of the FPGA AI Suite IP at a given address.
 
@@ -517,7 +517,7 @@ Performs an external memory write for a given instance of the FPGA AI Suite IP a
 int dla_mmd_ddr_write(int handle, int instance, uint64_t addr, uint64_t length, const void *data)
 ```
 
-#### The dla_is_stream_controller_valid Function
+##### The dla_is_stream_controller_valid Function <span id="the-dla_is_stream_controller_valid-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -528,9 +528,9 @@ Queries the streaming controller device to see if it is valid.
 bool dla_is_stream_controller_valid(int handle, int instance)
 ```
 
-For more information about the stream controller module, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the stream controller module, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-#### The dla_mmd_stream_controller_read Function
+##### The dla_mmd_stream_controller_read Function <span id="the-dla_mmd_stream_controller_read-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -541,9 +541,9 @@ Reads an incoming message from the streaming controller.
 int dla_mmd_stream_controller_read(int handle, int instance, uint64_t addr, uint64_t length, void* data)
 ```
 
-For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-#### The dla_mmd_stream_controller_write Function
+##### The dla_mmd_stream_controller_write Function <span id="the-dla_mmd_stream_controller_write-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -554,9 +554,9 @@ Writes an outgoing message from the streaming controller.
 int dla_mmd_stream_controller_write(int handle, int instance, uint64_t addr, uint64_t length, const void* data)
 ```
 
-For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-### 3.3.7. Board Support Package (BSP) Overview
+#### 3.3.7. Board Support Package (BSP) Overview
 
 Every FPGA platform consists of the FPGA fabric and the hard IP that surrounds it. For example, an FPGA platform might provide an external memory interface as hard IP to provide access to external DDR memory. Soft logic that is synthesized on the FPGA fabric needs to be able to communicate with the hard IP blocks, and the implementation details are typically platform-specific.
 
@@ -596,13 +596,13 @@ The BSPs available for the boards supported by the FPGA AI Suite design example 
 
 [Open FPGA Stack (OFS) documentation.](https://ofs.github.io/ofs-2025.1-1/)
 
-#### 3.3.7.1. Terasic DE10-Agilex™ Development Board BSP Example
+##### 3.3.7.1. Terasic DE10-Agilex&trade; Development Board BSP Example <span id="3371-terasic-de10-agilex-development-board-bsp-example"/>
 
-For the Agilex™ 7 PCIe-based design example on the Terasic DE10-Agilex Development Board, the BSP provided by Terasic is adapted to work with the FPGA AI Suite IP. The Terasic-provided BSP is OpenCL™-based.
+For the Agilex&trade; 7 PCIe-based design example on the Terasic DE10-Agilex Development Board, the BSP provided by Terasic is adapted to work with the FPGA AI Suite IP. The Terasic-provided BSP is OpenCL&trade;-based.
 
 The following diagram shows the high-level interactions between the FPGA interface IPs on the platform, and the a custom OpenCL kernel. The different colors in the diagram indicate different clock domains.
 
-##### Figure 3. Terasic BSP with OpenCL Kernel
+###### Figure 3. Terasic BSP with OpenCL Kernel
 
 ![alt text](../../doc_modules/images/image-2.png)
 
@@ -610,7 +610,7 @@ The PCIe hard IP can read/write to the DDR4 external memory interface (EMIF) via
 
 The following diagram hows how the Terasic DE10-Agilex Development Board BSP can be adapted to support the FPGA AI Suite IP.
 
-##### Figure 4. Terasic BSP With FPGA AI Suite IP
+###### Figure 4. Terasic BSP With FPGA AI Suite IP
 
 ![alt text](../../doc_modules/images/image-3.png)
 
@@ -618,13 +618,13 @@ Platform Designer automatically adds clock-domain crossings between Avalon memor
 
 For a custom platform, consider following a similar approach of modifying the BSP provided by the vendor to integrate in the FPGA AI Suite IP.
 
-#### 3.3.7.2. Agilex™ 7 PCIe-Attach OFS-based BSP Example
+##### 3.3.7.2. Agilex&trade; 7 PCIe-Attach OFS-based BSP Example <span id="3372-agilex-7-pcie-attach-ofs-based-bsp-example"/>
 
 For OFS-based devices, the BSP consists of a platform-specific FPGA interface manager (FIM) and a platform-agnostic accelerator functional unit (AFU).
 
-The FPGA AI Suite OFS for PCIe attach design example supports Agilex™ 7 PCIe Attach OFS.
+The FPGA AI Suite OFS for PCIe attach design example supports Agilex&trade; 7 PCIe Attach OFS.
 
-You can obtain the source files needed to build a Agilex™ 7 PCIe Attach FIM or obtain prebuillt FIMs for some boards from [OFS Agilex™ 7 PCIe Attach FPGA Development Directory in GitHub](https://github.com/OFS/ofs-agx7-pcie-attach).
+You can obtain the source files needed to build a Agilex&trade; 7 PCIe Attach FIM or obtain prebuillt FIMs for some boards from [OFS Agilex&trade; 7 PCIe Attach FPGA Development Directory in GitHub](https://github.com/OFS/ofs-agx7-pcie-attach).
 
 The AFU wraps the FPGA AI Suite IP and must meet the following general requirements:
 
@@ -648,29 +648,29 @@ If you are creating your own FPGA AI Suite AFU, consider starting with an AFU ex
 
 * [Direct memory access (DMA) AFU example on GitHub](https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types/01_pim_ifc/dma)
 * [oneAPI accelerator support package (ASP) on GitHub](https://github.com/OFS/oneapi-asp)
-* [Agilex™ 7 PCIe Attach OFS documentation](https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach/)
-* [Agilex™ 7 PCIe Attach OFS Workload Development Guide](https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/)
+* [Agilex&trade; 7 PCIe Attach OFS documentation](https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach/)
+* [Agilex&trade; 7 PCIe Attach OFS Workload Development Guide](https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/)
 
-# 4.0  FPGA AI Suite SoC Design Example Prerequisites
+## 4.0  FPGA AI Suite SoC Design Example Prerequisites
 
 The SoC design example requires one of the following development kits:
 
-* Agilex™ 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)
-This development kit features and Agilex™ 3 C-Series devices (OPN: A3CW135BM16AE6S)
+* Agilex&trade; 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)
+This development kit features and Agilex&trade; 3 C-Series devices (OPN: A3CW135BM16AE6S)
 
     * For more details about this development kit, refer to the following URL: [https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit)
-* Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
-This development kit features and Agilex™ 5 E-Series devices (OPN: A5ED065BB32AE6S-R0).
+* Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
+This development kit features and Agilex&trade; 5 E-Series devices (OPN: A5ED065BB32AE6S-R0).
 
     * For more details about this development kit, refer to the following URL: [https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit).
 
-* Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SI-AGI027FC) This development kit features an Agilex™ 7 I-Series SoC device with 4 F-Tiles (OPN: AGIB027R31B1E1V).
+* Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SI-AGI027FC) This development kit features an Agilex&trade; 7 I-Series SoC device with 4 F-Tiles (OPN: AGIB027R31B1E1V).
 
     * Important: The FPGA AI Suite requires DDR4 memory with an x8 or higher
-    component data width. The RAM device provided with the Agilex™ 7
+    component data width. The RAM device provided with the Agilex&trade; 7
     FPGA I-Series Transceiver-SoC Development Kit provides only a x4
     component data width. For more details and recommended RAM
-    modules, refer to [Agilex™ 7 FPGA I-Series Transceiver-SoC
+    modules, refer to [Agilex&trade; 7 FPGA I-Series Transceiver-SoC
     Development Kit Hardware Requirements](#41-agilex-7-fpga-i-series-transceiver-soc-development-kit-hardware-requirements)
 
     * For more details about this development kit, refer to the following URL: [https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile](https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile)
@@ -699,11 +699,11 @@ Although the development host system does not need to be the same as the system
 used to build packages and bitstreams, this guide does not explicitly cover the
 scenario where they are distinct.
 
-# 4.1 Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit Hardware Requirements
+## 4.1 Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit Hardware Requirements <span id="41-agilex-7-fpga-i-series-transceiver-soc-development-kit-hardware-requirements"/>
 
 The FPGA AI Suite SoC design example requires x8 (or wider) DDR4 memory.
 
-The RAM module provided with the Agilex™ 7 FPGA I-Series Transceiver-SoC
+The RAM module provided with the Agilex&trade; 7 FPGA I-Series Transceiver-SoC
 Development Kit does not support the FPGA AI Suite SoC design example because the
 included RAM module provides only an x4 width.
 
@@ -711,7 +711,7 @@ The design example has been verified on a development kit fitted with a Kingston
 RDIMM (KSM32RS8/16MFR). Altera recommends using this memory module to help you
 successfully use the design example.
 
-# 4.2 FPGA AI Suite SoC Design Example Quick Start Tutorial
+## 4.2 FPGA AI Suite SoC Design Example Quick Start Tutorial
 
 The SoC design example quick start tutorial provides instructions to do the following tasks:
 
@@ -728,9 +728,9 @@ The SoC design examples are implemented with the following components:
 * The community-supported OpenVINO ARM plugin
 * Sample hardware and software systems that illustrate the use of these components
 * Arm*-Linux build scripts built using Yocto frameworks for the hard processor systems (HPSs) on the following FPGA SoC devices:
-  - Agilex™ 3 C-Series SoC
-  - Agilex™ 5 E-Series SoC
-  - Agilex™ 7 I-Series SoC
+  - Agilex&trade; 3 C-Series SoC
+  - Agilex&trade; 5 E-Series SoC
+  - Agilex&trade; 7 I-Series SoC
   - Arria® 10 SX SoC
 
 For an easier initial experience, these design examples include prebuilt FPGA bitstreams and a Linux-compiled system image that correspond to pre-optimized FPGA AI Suite architecture files.
@@ -742,15 +742,15 @@ This quick start tutorial assumes that you have reviewed the following sections 
 - [What is the FPGA AI Suite](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/fpga-ai-suite-handbook)
 - [Installing the FPGA AI Suite](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/installing-fpga-ai-suite-overview)
 
-## SoC Design Example Quick Start Tutorial Prerequisites
+### SoC Design Example Quick Start Tutorial Prerequisites
 
 Before you start the tutorial ensure that you have successfully completed the installation tasks outlined in [“Installing the FPGA AI Suite Compiler and IP Generation Tools”](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/installing-the-fpga-ai-suite-compiler-and-ip-generation-tools) in the FPGA AI Suite Handbook.
 
 The remaining sections of the FPGA AI Suite Getting Started Guide can help you understand the overall flow of using the FPGA AI Suite, but they are not required to complete this quick start tutorial.
 
-In this section, some sequenctial architecture (`.arch`) files referred to in the instructions include the suffix *“LayoutTransform”*. This indicates that the FPGA AI Suite internal layout transform (described in the *FPGA AI Suite IP Reference Manual*) is enabled. On Agilex™ 5 and Agilex™ 7 devices, this internal layout transform must be enabled for S2M operation, and is optional for M2M operation.
+In this section, some sequenctial architecture (`.arch`) files referred to in the instructions include the suffix *“LayoutTransform”*. This indicates that the FPGA AI Suite internal layout transform (described in the *FPGA AI Suite IP Reference Manual*) is enabled. On Agilex&trade; 5 and Agilex&trade; 7 devices, this internal layout transform must be enabled for S2M operation, and is optional for M2M operation.
 
-## 4.2.1 Initial Setup
+### 4.2.1 Initial Setup
 
 The quick start tutorial instructions assume that you have initialized your environment for the FPGA AI Suite with the `init_env.sh` script from a shell that is compatible with the Bourne shell (sh).
 
@@ -762,7 +762,7 @@ source <ai suite installation path>fpga_ai_suite_2026.1.1/dla/setupvars.sh
 
 This command assumes that the FPGA AI Suite is installed in the default location. If you are using an FPGA AI Suite version other than 2026.1, adjust the path to script accordingly.
 
-## 4.2.2 Initializing a Work Directory
+### 4.2.2 Initializing a Work Directory
 
 While you can build the design example directly in the `$COREDLA_ROOT` location, it is better to use a work directory. You can create a work directory as follows:
 
@@ -774,7 +774,7 @@ source dla_init_local_directory.sh
 
 If you created a work directory while following the instructions in the *FPGA AI Suite Handbook*, the `dla_init_local_directory.sh` script prompts you to use the `coredla_work.sh` script instead to set the `$COREDLA_WORK` environment variable.
 
-## 4.2.3 (Optional) Create an SD Card Image (`.wic`)
+### 4.2.3 (Optional) Create an SD Card Image (`.wic`)
 
 An SD card provides the FPGA bitstream and HPS disk image to the SoC FPGA development kit. You can build your own SD card image or use the prebuilt image provided by the FPGA AI Suite SoC design example.
 
@@ -782,7 +782,7 @@ If you want to use the prebuilt image, skip this section and go to [Writing the 
 
 **Important:** You cannot build the SD card as `root` due to security checks in the BitBake tool used when creating an SD card image.
 
-### 4.2.3.1 Installing Prerequisite Software for Building an SD Card Image
+#### 4.2.3.1 Installing Prerequisite Software for Building an SD Card Image
 
 Building the SD card image requires the following additional software:
 
@@ -843,15 +843,15 @@ To install the prerequisite software for building an SD card image:
 - [Ashling RiscFree IDE for Altera User Guide](https://www.intel.com/content/www/us/en/docs/programmable/730783/25-1-1/about-this-document.html)
 - [Altera FPGA Software Installation and Licensing](https://docs.altera.com/r/docs/683472/26.1/altera-fpga-software-installation-and-licensing/answers-to-top-faqs)
 
-## 4.2.4 Building the FPGA Bitstreams
+### 4.2.4 Building the FPGA Bitstreams
 
 The FPGA AI Suite SoC design example also includes prebuilt demonstration FPGA bitstreams. If you want to use the prebuilt demonstration bitstreams in your SD card image, skip ahead to [Installing HPS Disk Image Build Prerequisites](#425-installing-hps-disk-image-build-prerequisites).
 
 If you build your own bitstreams and do not have an FPGA AI Suite IP license, then your bitstream have a limit of 100,000 inferences. After 100,000 inferences, the unlicensed IP refuses to perform any additional inference. To reset the limit, reprogram the FPGA device.
 
-### Building the FPGA Bitstream for the Agilex™ 3 FPGA C-Series Development Kit
+#### Building the FPGA Bitstream for the Agilex&trade; 3 FPGA C-Series Development Kit <span id="building-the-fpga-bitstream-for-the-agilex-3-fpga-c-series-development-kit"/>
 
-To build the FPGA bitstream for the, Agilex™ 3 FPGA C-Series Development Kit run the following command:
+To build the FPGA bitstream for the, Agilex&trade; 3 FPGA C-Series Development Kit run the following command:
 
 ```sh
 dla_build_example_design.py build \
@@ -862,9 +862,9 @@ $COREDLA_ROOT/example_architectures/AGX3_Performance.arch
 ```
 The bitstream built by this command supports only the M2M execution model.
 
-### Building the FPGA Bitstream for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+#### Building the FPGA Bitstream for the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit <span id="building-the-fpga-bitstream-for-the-agilex-5-fpga-e-series-065b-modular-development-kit"/>
 
-To build the FPGA bitstream for the, Agilex™ 5 FPGA E-Series 065B Modular Development Kit run the following command:
+To build the FPGA bitstream for the, Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit run the following command:
 
 ```sh
 dla_build_example_design.py build \
@@ -875,9 +875,9 @@ $COREDLA_ROOT/example_architectures/AGX5_Performance_LayoutTransform.arch
 ```
 The bitstream built by this command supports both the M2M execution model and the S2M execution model.
 
-### Building the FPGA Bitstream for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+#### Building the FPGA Bitstream for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit <span id="building-the-fpga-bitstream-for-the-agilex-7-fpga-i-series-transceiver-soc-development-kit"/>
 
-To build the FPGA bitstream for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit, run the following command:
+To build the FPGA bitstream for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit, run the following command:
 
 ```sh
 dla_build_example_design.py build \
@@ -891,7 +891,7 @@ The bitstream built by this command supports both the M2M execution model and th
 
 This design example bitstream is built with a “LayoutTransform” architecture because the design example uses the FPGA AI Suite IP internal layout transform rather than an external layout transform for converting image buffers to the target memory format. The layout transform is required for S2M bitstreams, but is optional for M2M bitstreams. For more information about the layout transform hardware, refer to [“Input Feature Tensor In-Memory Format” in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/input-feature-tensor-in-memory-format).
 
-### Building the FPGA Bitstream for the Arria® 10 SX SoC FPGA Development Kit
+#### Building the FPGA Bitstream for the Arria® 10 SX SoC FPGA Development Kit
 
 To build the FPGA bitstream for the Arria® 10 SX SoC FPGA Development Kit, run the following command:
 
@@ -905,16 +905,16 @@ $COREDLA_ROOT/example_architectures/A10_Performance.arch
 
 The bitstream built by this command supports both the M2M execution model and the S2M execution model.
 
-## 4.2.5 Installing HPS Disk Image Build Prerequisites
+### 4.2.5 Installing HPS Disk Image Build Prerequisites
 
 The process to build the HPS disk image has additional prerequisites. To install these prerequisites, follow the instructions for your operating system in the following sections:
 
 - [Red Hat Enterprise Linux 8 Prerequisites](#red-hat-enterprise-linux-8-prerequisites)
 - [Red Hat Enterprise Linux 9 Prerequisites](#red-hat-enterprise-linux-9-prerequisites)
-- [Ubuntu 22 Prerequisites](#ubuntu-21-prerequisites)
-- [Ubuntu 24 Prerequisites](#ubuntu-22-prerequisites)
+- [Ubuntu 22 Prerequisites](#ubuntu-22-prerequisites)
+- [Ubuntu 24 Prerequisites](#ubuntu-24-prerequisites)
 
-### Red Hat Enterprise Linux 8 Prerequisites
+#### Red Hat Enterprise Linux 8 Prerequisites
 
 To install the prerequisites for Red Hat Enterprise Linux 8:
 
@@ -935,7 +935,7 @@ To install the prerequisites for Red Hat Enterprise Linux 8:
 	chrpath socat cpio python3 python3-pexpect xz iputils python3-jinja2 python3-packaging \
 	mesa-libEGL SDL xterm python3-subunit rpcgen zstd lz4 perl-open.noarch \
 	perl-Thread-Queue numactl-devel cmake git curl graphviz gcc gcc-c++ redhat-lsb \
-  tbb-devel gflags-devel boost-devel ninja-build
+	tbb-devel gflags-devel boost-devel ninja-build
 	```
 
 3. Install packages required to create the flash card image and FPGA AI Suite runtime and dependencies:
@@ -989,7 +989,7 @@ To install the prerequisites for Red Hat Enterprise Linux 8:
 	sudo setenforce 0
 	```
 
-### Red Hat Enterprise Linux 9 Prerequisites
+#### Red Hat Enterprise Linux 9 Prerequisites
 
 To install the prerequisites for Red Hat Enterprise Linux 9:
 
@@ -1061,7 +1061,7 @@ To install the prerequisites for Red Hat Enterprise Linux 9:
 	export PATH="/sbin:$PATH"
 	```
 
-### Ubuntu 22 Prerequisites
+#### Ubuntu 22 Prerequisites
 
 To install the prerequisites for Ubuntu 22:
 
@@ -1090,7 +1090,7 @@ To install the prerequisites for Ubuntu 22:
 	export PATH="/sbin:$PATH"
 	```
 
-### Ubuntu 24 Prerequisites
+#### Ubuntu 24 Prerequisites
 
 To install the prerequisites for Ubuntu 24:
 
@@ -1118,7 +1118,7 @@ To install the prerequisites for Ubuntu 24:
 	export PATH="/sbin:$PATH"
 	```
 
-## 4.2.6 (Optional) Downloading the ImageNet Categories
+### 4.2.6 (Optional) Downloading the ImageNet Categories
 
 By default, the S2M streaming app prints the category associated with each image after inference.
 
@@ -1132,7 +1132,7 @@ Optionally, you can use human-readable category names as follows:
 	$COREDLA_WORK/runtime/streaming/streaming_inference_app/categories.txt
 	```
 
-## 4.2.7 Building the SD Card Image
+### 4.2.7 Building the SD Card Image
 
 The SD card image contains a Yocto Project embedded Linux system, HPS packages, and the FPGA AI Suite runtime.
 
@@ -1149,11 +1149,14 @@ The SD card image is build with the `create_hps_image.sh` command, which does th
 For more details about the `create_hps_image.sh` command, refer to [Building the Bootable SD Card Image (.wic)](#62-building-the-bootable-sd-card-image-wic).
 
 To build the SD card image, run the following commands:
+
 1. **Ubuntu 24.04** Users: Check if AppArmor is restricting unprivileged user
-namespaces with the following command:
+	namespaces with the following command:
+
 	```sh
 	sysctl kernel.apparmor_restrict_unprivileged_userns
 	```
+
 	If the result is `kernel.apparmor_restrict_unprivileged_userns = 1`, temporarily disable the restriction
 	to allow the Yocto Project BitBake tool to run correctly when building the SD card image with the
 	following command:
@@ -1161,9 +1164,10 @@ namespaces with the following command:
 	```sh
 	sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
 	```
+
 2. Build the SD card image for your board with one of the following commands:
 
-- Agilex™ 3 FPGA C-Series Development Kit (DK-A3W135BM16AEA)
+- Agilex&trade; 3 FPGA C-Series Development Kit (DK-A3W135BM16AEA)
 
   ```sh
   cd $COREDLA_WORK/runtime
@@ -1173,7 +1177,7 @@ namespaces with the following command:
   -m agilex3
   ```
 
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
 
   ```sh
   cd $COREDLA_WORK/runtime
@@ -1183,7 +1187,7 @@ namespaces with the following command:
   -m agilex5_mk_a5e065bb32aes1
   ```
 
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
 
   ```sh
   cd $COREDLA_WORK/runtime
@@ -1205,15 +1209,15 @@ namespaces with the following command:
 
 If the command returns errors such as “bitbake: command not found”, try deleting the $COREDLA_WORK/runtime/build_Yocto/ directory before rerunning the create_hps_image.sh command.
 
-## 4.3 Writing the SD Card Image (`.wic`) to an SD Card
+### 4.3 Writing the SD Card Image (`.wic`) to an SD Card
 
 Before running the demonstration, you must create a bootable SD card for the FPGA development kit. You can use either the precompiled SD card image or an SD card image that you created.
 
 The precompiled SD card image (`.wic`) is in the following location:
 
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)
   $COREDLA_ROOT/demo/ed4/agx5_soc_s2m/sd-card/coredla-image-agilex5_mk_a5e065bb32aes1.wic
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
   $COREDLA_ROOT/demo/ed4/agx7_soc_s2m/sd-card/coredla-image-agilex7_dk_si_agi027fc.wic
 - Arria® 10 SX SoC FPGA Development Kit
   $COREDLA_ROOT/demo/ed4/a10_soc_s2m/sd-card/coredla-image-arria10.wic
@@ -1221,7 +1225,9 @@ The precompiled SD card image (`.wic`) is in the following location:
 If you built your own SD card image following the instructions in [(Optional) Create an SD Card Image (`.wic`)](#423-optional-create-an-sd-card-image-wic), then your SD card image is located in the directory that you specified for the `-o` option of the `create_hps_image.sh` command.
 
 To write the SD card image to an SD card:
+
 - On Linux, use the `dd` utility as shown next:
+
 1. Determine the device associated with the SD card on the host by running the following command before and after inserting the SD card:
 
 	```sh
@@ -1241,48 +1247,49 @@ To write the SD card image to an SD card:
 	```
 
 After the SD card image is written, insert the SD card into the development kit SD card slot.
+
 - On Windows, use the Win32DiskImager program, available at [https://sourceforge.net/projects/win32diskimager](https://sourceforge.net/projects/win32diskimager). For this, first rename the card image (`.wic`) to an `.img` file (sdcard.img for example) and write the image as shown in the next figure:
 ![alt text](images/win32diskimager.png)
 
-## 4.4 Preparing SoC FPGA Development Kits for the FPGA AI Suite SoC Design Example
+### 4.4 Preparing SoC FPGA Development Kits for the FPGA AI Suite SoC Design Example
 
 To prepare an FPGA development kit for the FPGA AI Suite SoC design example:
 
 1. Prepare one of the supported development kits:
-	- [Prepare the Agilex™ 5 FPGA E-Series 065B Modular Development Kit.](#441-preparing-the-agilex-5-fpga-e-series-065b-modular-development-kit)
-	- [Prepare the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit.](#442-preparing-the-agilex-7-fpga-i-series-transceiver-soc-development-kit)
+	- [Prepare the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit.](#441-preparing-the-agilex-5-fpga-e-series-065b-modular-development-kit)
+	- [Prepare the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit.](#442-preparing-the-agilex-7-fpga-i-series-transceiver-soc-development-kit)
 	- [Prepare the Arria® 10 SX SoC FPGA Development Kit.](#443-preparing-the-arria-10-sx-soc-fpga-development-kit)
 2. [Configure the SoC FPGA development kit UART connection.](#444-configuring-the-soc-fpga-development-kit-uart-connection)
 3. [Determine the SoC FPGA development kit IP address.](#445-determining-the-soc-fpga-development-kit-ip-address)
 
-### 4.4.1 Preparing the Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+#### 4.4.1 Preparing the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit <span id="441-preparing-the-agilex-5-fpga-e-series-065b-modular-development-kit"/>
 
-Prepare the Agilex™ 5 FPGA E-Series 065B Modular Development Kit for the FPGA AI Suite SoC design example with the following steps:
+Prepare the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit for the FPGA AI Suite SoC design example with the following steps:
 
-1. [Confirming the Agilex™ 5 FPGA E-Series 065B Modular Development Kit Board Setup](#4411-confirming-the-agilex-5-fpga-e-series-065b-modular-development-kit-board-setup).
+1. [Confirming the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit Board Setup](#4411-confirming-the-agilex-5-fpga-e-series-065b-modular-development-kit-board-setup).
 2. Programming the FPGA device on the board in one of the following ways:
-	- [Programming the Agilex™ 5 FPGA Device with the JTAG Indirect Configuration (`.jic`) File](#4412-programming-the-agilex-5-fpga-device-with-the-jtag-indirect-configuration-jic-file).
+	- [Programming the Agilex&trade; 5 FPGA Device with the JTAG Indirect Configuration (`.jic`) File](#4412-programming-the-agilex-5-fpga-device-with-the-jtag-indirect-configuration-jic-file).
 	  This method programs the QSPI flash memory, which then programs the FPGA device when the board is powered up. With this method, the FPGA programming can be persisted between board power cycles.
 	  This method is preferred for deployment or testing the other parts of your application after your FPGA bitstream is finalized.
-	- [Programming the Agilex™ 5 FPGA Device with the SRAM Object File (`.sof`)](#4413-programming-the-agilex-5-fpga-device-with-the-sram-object-file-sof).
+	- [Programming the Agilex&trade; 5 FPGA Device with the SRAM Object File (`.sof`)](#4413-programming-the-agilex-5-fpga-device-with-the-sram-object-file-sof).
 	  This method programs the FPGA device directly. The FPGA programming is not persisted between board power cycles. This method is typically faster than programming the QSPI flash memory with `.jic` file that then programs the FPGA device.
 	  This method is preferred when developing or debugging your FPGA bitstream.
-3. [Connecting the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to the Host Development System](#4414-connecting-the-agilex-5-fpga-e-series-065b-modular-development-kit-to-the-host-development-system).
+3. [Connecting the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit to the Host Development System](#4414-connecting-the-agilex-5-fpga-e-series-065b-modular-development-kit-to-the-host-development-system).
 
-#### 4.4.1.1 Confirming the Agilex™ 5 FPGA E-Series 065B Modular Development Kit Board Setup
+##### 4.4.1.1 Confirming the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit Board Setup <span id="4411-confirming-the-agilex-5-fpga-e-series-065b-modular-development-kit-board-setup"/>
 
 Confirm the board settings as follows:
 
-1. Ensure that the Agilex™ 5 FPGA E-Series 065B Modular Development Kit DIP switch and jumpers are set to their default settings. For this design example, you change the settings for some DIP switches depending on what are doing with the board:
+1. Ensure that the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit DIP switch and jumpers are set to their default settings. For this design example, you change the settings for some DIP switches depending on what are doing with the board:
 	- For programming the FPGA device on the board, you will set the S4 DIP switch for JTAG mode.
 	- For booting the FPGA device from flash memory, you will set the S4 DIP switch for QSPI mode.
 	- To get power over the ATX connector, ensure that the SW2 switch is set to ATX power mode.
 
-	For more details about default DIP switch and jumper settings, refer to [“Default Settings” in the Agilex™ 5 FPGA E-Series 065B Modular Development Kit User Guide](https://docs.altera.com/r/docs/814550/current/agilextm-5-fpga-e-series-065b-premium-development-kit-user-guide/default-settings).
+	For more details about default DIP switch and jumper settings, refer to [“Default Settings” in the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit User Guide](https://docs.altera.com/r/docs/814550/current/agilextm-5-fpga-e-series-065b-premium-development-kit-user-guide/default-settings).
 
 2. Ensure that the SD card with the programmed Yocto image is installed on the board.
 
-When configured and connected, the Agilex™ 5 FPGA E-Series 065B Modular Development Kit should resemble the following image:
+When configured and connected, the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit should resemble the following image:
 
 ![alt text](images/image-3.png)
 
@@ -1294,13 +1301,13 @@ The board connections serve the following purposes:
   - To monitor the serial output from the HPS during operation.
   - To provide command-line input to the HPS during operation.
 
-#### 4.4.1.2 Programming the Agilex™ 5 FPGA Device with the JTAG Indirect Configuration (`.jic`) File
+##### 4.4.1.2 Programming the Agilex&trade; 5 FPGA Device with the JTAG Indirect Configuration (`.jic`) File <span id="4412-programming-the-agilex-5-fpga-device-with-the-jtag-indirect-configuration-jic-file"/>
 
-Programming the Agilex™ 5 device with the JTAG indirect configuration (`.jic`) file programs the QSPI flash memory and allows the FPGA device to be automatically configured when power is applied to the board.
+Programming the Agilex&trade; 5 device with the JTAG indirect configuration (`.jic`) file programs the QSPI flash memory and allows the FPGA device to be automatically configured when power is applied to the board.
 
-To program the Agilex™ 5 FPGA device with the JTAG indirect configuration (`.jic`) file:
+To program the Agilex&trade; 5 FPGA device with the JTAG indirect configuration (`.jic`) file:
 
-1. Connect the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to your host development system via JTAG micro USB connection as shown in the following diagram:
+1. Connect the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit to your host development system via JTAG micro USB connection as shown in the following diagram:
 
     ![alt text](images/image-9.png)
 
@@ -1319,15 +1326,15 @@ To program the Agilex™ 5 FPGA device with the JTAG indirect configuration (`.j
 
 4. Switch the board into QSPI mode by setting the S4[1:2] DIP switch to ON/ON and cycle the power to the board.
 
-    At boot time, the Agilex™ 5 FPGA device is configured from the QSPI flash memory.
+    At boot time, the Agilex&trade; 5 FPGA device is configured from the QSPI flash memory.
 
-#### 4.4.1.3 Programming the Agilex™ 5 FPGA Device with the SRAM Object File (`.sof`)
+##### 4.4.1.3 Programming the Agilex&trade; 5 FPGA Device with the SRAM Object File (`.sof`) <span id="4413-programming-the-agilex-5-fpga-device-with-the-sram-object-file-sof"/>
 
-Programming the Agilex™ 5 device with the SRAM object file (`.sof`) programs FPGA device directly. The FPGA configuration is lost when power is removed from the board.
+Programming the Agilex&trade; 5 device with the SRAM object file (`.sof`) programs FPGA device directly. The FPGA configuration is lost when power is removed from the board.
 
-To program the Agilex™ 5 FPGA device with the SRAM object file (`.sof`):
+To program the Agilex&trade; 5 FPGA device with the SRAM object file (`.sof`):
 
-1. Connect the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to your host development system via JTAG micro USB connection as shown in the following diagram:
+1. Connect the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit to your host development system via JTAG micro USB connection as shown in the following diagram:
 
     ![alt text](images/image-10.png)
 
@@ -1340,11 +1347,11 @@ To program the Agilex™ 5 FPGA device with the SRAM object file (`.sof`):
 	quartus_pgm -m jtag -o "p;u-boot-spl-dtb.hex.sof"
 	```
 
-The Agilex™ 5 FPGA device now boots. The device will lose its configuration when you remove power from the board.
+The Agilex&trade; 5 FPGA device now boots. The device will lose its configuration when you remove power from the board.
 
-#### 4.4.1.4 Connecting the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to the Host Development System
+##### 4.4.1.4 Connecting the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit to the Host Development System <span id="4414-connecting-the-agilex-5-fpga-e-series-065b-modular-development-kit-to-the-host-development-system"/>
 
-Connect the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to your host development system via Ethernet and serial micro USB UART connections as shown in the following diagram:
+Connect the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit to your host development system via Ethernet and serial micro USB UART connections as shown in the following diagram:
 
 <p align="left">
   <img src="images/image-11.png" alt="alt text">
@@ -1352,35 +1359,35 @@ Connect the Agilex™ 5 FPGA E-Series 065B Modular Development Kit to your host 
 
 There are 4 COM ports on the one USB connection. The COM port connected to the HPS should be the 3rd available COM port.
 
-### 4.4.2 Preparing the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+#### 4.4.2 Preparing the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit <span id="442-preparing-the-agilex-7-fpga-i-series-transceiver-soc-development-kit"/>
 
-Prepare the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit for the FPGA AI Suite SoC design example with the following steps:
+Prepare the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit for the FPGA AI Suite SoC design example with the following steps:
 
-1. [Confirming Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit Board Set Up](#4421-confirming-agilex-7-fpga-i-series-transceiver-soc-development-kit-board-set-up).
+1. [Confirming Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit Board Set Up](#4421-confirming-agilex-7-fpga-i-series-transceiver-soc-development-kit-board-set-up).
 2. Programming the FPGA device on the board in one of the following ways:
-	- [Programming the Agilex™ 7 FPGA Device with the JTAG Indirect Configuration (`.jic`) File](#4422-programming-the-agilex-7-fpga-device-with-the-jtag-indirect-configuration-jic-file).
+	- [Programming the Agilex&trade; 7 FPGA Device with the JTAG Indirect Configuration (`.jic`) File](#4422-programming-the-agilex-7-fpga-device-with-the-jtag-indirect-configuration-jic-file).
 	  This method programs the QSPI flash memory, which then programs the FPGA device when the board is powered up. With this method, the FPGA programming can be persisted between board power cycles.
 	  This method is preferred for deployment or testing the other parts of your application after your FPGA bitstream is finalized.
-	- [Programming the Agilex™ 7 FPGA Device with the SRAM Object File (`.sof`)](#4423-programming-the-agilex-7-fpga-device-with-the-sram-object-file-sof).
+	- [Programming the Agilex&trade; 7 FPGA Device with the SRAM Object File (`.sof`)](#4423-programming-the-agilex-7-fpga-device-with-the-sram-object-file-sof).
 	  This method programs the FPGA device directly. The FPGA programming is not persisted between board power cycles. This method is typically faster than programming the QSPI flash memory with `.jic` file that then programs the FPGA device.
 	  This method is preferred when developing or debugging your FPGA bitstream.
-3. [Connecting the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit to the Host Development System](#4424-connecting-the-agilex-7-fpga-i-series-transceiver-soc-development-kit-to-the-host-development-system).
+3. [Connecting the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit to the Host Development System](#4424-connecting-the-agilex-7-fpga-i-series-transceiver-soc-development-kit-to-the-host-development-system).
 
-#### 4.4.2.1 Confirming Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit Board Set Up
+##### 4.4.2.1 Confirming Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit Board Set Up <span id="4421-confirming-agilex-7-fpga-i-series-transceiver-soc-development-kit-board-set-up"/>
 
 Confirm the board settings as follows:
 
-1. Ensure that the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit DIP switch and jumpers are set to their default settings. For this design example, you change the settings for the S9 DIP switch depending on what are doing with the board:
+1. Ensure that the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit DIP switch and jumpers are set to their default settings. For this design example, you change the settings for the S9 DIP switch depending on what are doing with the board:
     - For programming the FPGA device on the board, you will set the S9 DIP switch for JTAG mode.
 	- For booting the FPGA device from flash memory, you will set the S9 DIP switch for QSPI mode.
 
-For more details about default DIP switch and jumper settings, refer to [“Default Settings” in the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit User Guide](https://docs.altera.com/r/docs/721605/current/agilextm-7-fpga-i-series-transceiver-soc-development-kit-user-guide/default-settings).
+For more details about default DIP switch and jumper settings, refer to [“Default Settings” in the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit User Guide](https://docs.altera.com/r/docs/721605/current/agilextm-7-fpga-i-series-transceiver-soc-development-kit-user-guide/default-settings).
 
 1. Ensure that the HPS IO48 OOBE daughter card is installed in connector J4 on the development kit, and the SD card with the programmed Yocto image is installed in the daughter card.
 
-2. Ensure that the DDR4 x8 RDIMM is installed in the PCIe slot furthest from the fan. For RDIMM requirements, refer to [Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit Hardware Requirements](#41-agilex-7-fpga-i-series-transceiver-soc-development-kit-hardware-requirements).
+2. Ensure that the DDR4 x8 RDIMM is installed in the PCIe slot furthest from the fan. For RDIMM requirements, refer to [Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit Hardware Requirements](#41-agilex-7-fpga-i-series-transceiver-soc-development-kit-hardware-requirements).
 
-When configured and connected, the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit should resemble the following image:
+When configured and connected, the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit should resemble the following image:
 
 ![alt text](images/image-5.png)
 
@@ -1392,13 +1399,13 @@ The board connections serve the following purposes:
 	- To monitor the serial output from the HPS during operation.
 	- To provide command-line input to the HPS during operation.
 
-#### 4.4.2.2 Programming the Agilex™ 7 FPGA Device with the JTAG Indirect Configuration (`.jic`) File
+##### 4.4.2.2 Programming the Agilex&trade; 7 FPGA Device with the JTAG Indirect Configuration (`.jic`) File <span id="4422-programming-the-agilex-7-fpga-device-with-the-jtag-indirect-configuration-jic-file"/>
 
-Programming the Agilex™ 7 device with the JTAG indirect configuration (`.jic`) file programs the QSPI flash memory and allows the FPGA device to be automatically configured when power is applied to the board.
+Programming the Agilex&trade; 7 device with the JTAG indirect configuration (`.jic`) file programs the QSPI flash memory and allows the FPGA device to be automatically configured when power is applied to the board.
 
-To program the Agilex™ 7 FPGA device with the JTAG indirect configuration (`.jic`) file:
+To program the Agilex&trade; 7 FPGA device with the JTAG indirect configuration (`.jic`) file:
 
-1. Connect the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via USB 2.0 connection as shown in the following diagram:
+1. Connect the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via USB 2.0 connection as shown in the following diagram:
 
     ![alt text](images/image-12.png)
 
@@ -1417,15 +1424,15 @@ To program the Agilex™ 7 FPGA device with the JTAG indirect configuration (`.j
 
 4. Switch the board into QSPI mode by setting the S9[1:4] DIP switch to ON/OFF/OFF/OFF and cycle power to the board:
 
-    At boot time, the Agilex™ 7 FPGA device is configured from the QSPI flash memory.
+    At boot time, the Agilex&trade; 7 FPGA device is configured from the QSPI flash memory.
 
-#### 4.4.2.3 Programming the Agilex™ 7 FPGA Device with the SRAM Object File (`.sof`)
+##### 4.4.2.3 Programming the Agilex&trade; 7 FPGA Device with the SRAM Object File (`.sof`) <span id="4423-programming-the-agilex-7-fpga-device-with-the-sram-object-file-sof"/>
 
-Programming the Agilex™ 7 device with the SRAM object file (`.sof`) programs FPGA device directly. The FPGA configuration is lost when power is removed from the board.
+Programming the Agilex&trade; 7 device with the SRAM object file (`.sof`) programs FPGA device directly. The FPGA configuration is lost when power is removed from the board.
 
-To program the Agilex™ 7 FPGA device with the SRAM object file (`.sof`):
+To program the Agilex&trade; 7 FPGA device with the SRAM object file (`.sof`):
 
-1. Connect the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via USB 2.0 connection as shown in the following diagram:
+1. Connect the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via USB 2.0 connection as shown in the following diagram:
 
     ![alt text](images/image-13.png)
 
@@ -1440,24 +1447,24 @@ cd $COREDLA_ROOT/demo/ed4/agx7_soc_s2m/sd-card/
 quartus_pgm -m jtag -o "p;u-boot-spl-dtb.hex.sof"
 ```
 
-The Agilex™ 7 FPGA device now boots. The device will lose its configuration when you remove power from the board.
+The Agilex&trade; 7 FPGA device now boots. The device will lose its configuration when you remove power from the board.
 
-#### 4.4.2.4 Connecting the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit to the Host Development System
+##### 4.4.2.4 Connecting the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit to the Host Development System <span id="4424-connecting-the-agilex-7-fpga-i-series-transceiver-soc-development-kit-to-the-host-development-system"/>
 
-Connect the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via Ethernet and USB UART connections as shown in the following diagram:
+Connect the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit to your host development system via Ethernet and USB UART connections as shown in the following diagram:
 
 <p align="left">
   <img src="images/image-15.png" alt="alt text">
 </p>
 
-### 4.4.3 Preparing the Arria® 10 SX SoC FPGA Development Kit
+#### 4.4.3 Preparing the Arria® 10 SX SoC FPGA Development Kit
 
 To prepare the Arria® 10 SX SoC FPGA Development Kit for the FPGA AI Suite SoC design example:
 
 1. [Confirming Arria® 10 SX SoC FPGA Development Kit Board Settings](#4431-confirming-arria-10-sx-soc-fpga-development-kit-board-settings).
 2. [Connecting the Arria® 10 SX SoC FPGA Development Kit to the Host Development System](#4432-connecting-the-arria-10-sx-soc-fpga-development-kit-to-the-host-development-system).
 
-#### 4.4.3.1 Confirming Arria® 10 SX SoC FPGA Development Kit Board Settings
+##### 4.4.3.1 Confirming Arria® 10 SX SoC FPGA Development Kit Board Settings
 
 Confirm the board settings as follows:
 
@@ -1473,26 +1480,26 @@ Confirm the board settings as follows:
 
     ![alt text](images/image-17.png)
 
-#### 4.4.3.2 Connecting the Arria® 10 SX SoC FPGA Development Kit to the Host Development System
+##### 4.4.3.2 Connecting the Arria® 10 SX SoC FPGA Development Kit to the Host Development System
 
 Connect the Arria® 10 SX SoC FPGA Development Kit to your host development system via Ethernet and USB UART connections as shown in the following diagram:
 
 ![alt text](images/image-18.png)
 
-### 4.4.4 Configuring the SoC FPGA Development Kit UART Connection
+#### 4.4.4 Configuring the SoC FPGA Development Kit UART Connection
 
 The SoC FPGA development kit boards have USB-to-serial converters that allows the host computer to see the board as a virtual serial port:
-- The Agilex™ 3 FPGA C-Series Development Kit has a FTDI USB-to-serial converter chip.
-- The Agilex™ 5 FPGA E-Series 065B Modular Development Kit has a FTDI USB-to-serial converter chip.
-- The Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit has a USB-to-serial converter on the IO48 daughter card.
+- The Agilex&trade; 3 FPGA C-Series Development Kit has a FTDI USB-to-serial converter chip.
+- The Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit has a FTDI USB-to-serial converter chip.
+- The Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit has a USB-to-serial converter on the IO48 daughter card.
 - The Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S) has a FTDI USB-to-serial converter chip.
 
 Ubuntu, Red Hat Enterprise Linux, and other modern Linux distributions have built-in drivers for the FTDI USB-to-serial converter chip, so no driver installation is necessary on those platforms.
 
 Microsoft Windows 10 and 11 automatically install the necessary drivers. For details, see the SoC GSRD for your SoC FPGA development kit:
-- [HPS GSRD User Guide for the Agilex™ 3 C-Series Development Kit](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3/)
-- [HPS GSRD User Guide for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-5/e-series/modular-065b/gsrd/ug-gsrd-agx5e-modular-065b/)
-- [HPS GSRD User Guide for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (4x F-Tile)](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/)
+- [HPS GSRD User Guide for the Agilex&trade; 3 C-Series Development Kit](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3/)
+- [HPS GSRD User Guide for the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-5/e-series/modular-065b/gsrd/ug-gsrd-agx5e-modular-065b/)
+- [HPS GSRD User Guide for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (4x F-Tile)](https://altera-fpga.github.io/rel-26.1/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/)
 - [HPS GSRD User Guide for the Arria® 10 SX SoC Development Kit](https://altera-fpga.github.io/rel-26.1/embedded-designs/arria-10/sx/soc/gsrd/ug-gsrd-a10sx-soc/)
 
 The serial communication parameters are as follows:
@@ -1546,7 +1553,7 @@ On Linux, you can use the Minicom utility. Configure the Minicom utility as foll
 
    c. Select **Save Setup as dfl** to save the default setup. Then select **Exit**.
 
-### 4.4.5 Determining the SoC FPGA Development Kit IP Address
+#### 4.4.5 Determining the SoC FPGA Development Kit IP Address
 
 To determine the FPGA development kit IP address:
 
@@ -1593,9 +1600,9 @@ rtt min/avg/max/mdev = 1.664/2.037/2.283/0.238 ms
 
 You can use the host name when you need to transfer files to the running system by appending the `.local` to the host name. For example, for the host name `arria10-62747948036a`, you can use `arria10-62747948036a.local`.
 
-## 4.5 Adding Compiled Graphs (AOT files) to the SD Card
+### 4.5 Adding Compiled Graphs (AOT files) to the SD Card
 
-An AOT file contains instructions for the FPGA AI Suite IP to "execute" in order to perform inference. For Agilex™ 5 and Agilex™ 7, the M2M design variant and the S2M design variant require different AOT files. The instructions in this section create both AOT files.
+An AOT file contains instructions for the FPGA AI Suite IP to "execute" in order to perform inference. For Agilex&trade; 5 and Agilex&trade; 7, the M2M design variant and the S2M design variant require different AOT files. The instructions in this section create both AOT files.
 
 For Arria® 10, the M2M design variant and the S2M design variant use the same AOT file.
 
@@ -1623,7 +1630,7 @@ To add the compiled graphs to the development kit SD card:
 **Related Information**
 [FPGA AI Suite Quick Start Tutorial](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/fpga-ai-suite-quick-start-tutorial)
 
-### 4.5.1 Preparing OpenVINO Model Zoo
+#### 4.5.1 Preparing OpenVINO Model Zoo
 
 These instructions assume that you have a copy of OpenVINO Model Zoo 2024.6 in your `$COREDLA_WORK/demo/open_model_zoo/` directory.
 
@@ -1636,7 +1643,7 @@ cd open_model_zoo
 git checkout 2024.6.0
 ```
 
-### 4.5.2 Preparing a Model
+#### 4.5.2 Preparing a Model
 
 A model must be converted from a framework (such as TensorFlow, Caffe, or Pytorch) into a pair of `.bin` and `.xml` files before the FPGA AI Suite compiler (`dla_compiler` command) can ingest the model.
 
@@ -1704,13 +1711,13 @@ mo \
 --layout nhwc
 ```
 
-### 4.5.3 Compiling the Graphs
+#### 4.5.3 Compiling the Graphs
 
 The precompiled SD card image (`.wic`) provided with the FPGA AI Suite uses one of the following files as the IP architecture configuration file:
 
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit
   AGX5_Performance_LayoutTransform.arch
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
   AGX7_Performance_LayoutTransform.arch
 - Arria® 10 SX SoC FPGA Development Kit
   A10_Performance.arch
@@ -1753,9 +1760,9 @@ After running either these commands, the compiled models and demonstration files
 | Compiled Models| $COREDLA_WORK/demo/RN50_Performance_b1.aot |
 | Compiled Models| $COREDLA_WORK/demo/RN50_Performance_no_folding.aot |
 | Sample Images | $COREDLA_WORK/demo/sample_images/ |
-| Architecture File | Agilex™ 5 `$COREDLA_ROOT/example_architectures/AGX5_Performance_LayoutTransform.arch`<br>Agilex™ 7 `$COREDLA_ROOT/example_architectures/AGX7_Performance_LayoutTransform.arch`<br> Arria® 10 `$COREDLA_ROOT/example_architectures/A10_Performance.arch`|
+| Architecture File | Agilex&trade; 5 `$COREDLA_ROOT/example_architectures/AGX5_Performance_LayoutTransform.arch`<br>Agilex&trade; 7 `$COREDLA_ROOT/example_architectures/AGX7_Performance_LayoutTransform.arch`<br> Arria® 10 `$COREDLA_ROOT/example_architectures/A10_Performance.arch`|
 
-### 4.5.4 Copying the Compiled Graphs to the SD card
+#### 4.5.4 Copying the Compiled Graphs to the SD card
 
 To copy the required demonstration files to the `/home/root/resnet-50-tf` folder on the SD card:
 
@@ -1779,18 +1786,18 @@ scp $COREDLA_ROOT/build_os.txt $TARGET/../app/
 
 where <architecture file\> is one of the following files, depending on your development kit:
 
-- Agilex™ 3 FPGA C-Series Development Kit
+- Agilex&trade; 3 FPGA C-Series Development Kit
   AGX3_Performance.arch
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit
   AGX5_Performance_LayoutTransform.arch
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
   AGX7_Performance_LayoutTransform.arch
 - Arria® 10 SX SoC FPGA Development Kit
   A10_Performance.arch
 
 3. [Optional] In the serial console run the sync command to ensure that the data is flushed to disk.
 
-## 4.6 Verifying FPGA Device Drivers
+### 4.6 Verifying FPGA Device Drivers
 
 The device drivers should be loaded when the HPS boots. Verify that the device drivers are initialized by checking that uio files are listed in `/sys/class/uio` by running the following command:
 
@@ -1810,7 +1817,7 @@ If the drivers are not listed, refresh the modules by running the following comm
 uio-devices restart
 ```
 
-## 4.7 Running the Demonstration Applications
+### 4.7 Running the Demonstration Applications
 
 Depending on the SoC design example mode that you want run, follow the instructions in one of the following sections:
 
@@ -1819,7 +1826,7 @@ Depending on the SoC design example mode that you want run, follow the instructi
 
 **Important**: Running the demonstration applications requires the terminal session that you opened in [Determining the SoC FPGA Development Kit IP Address].
 
-### 4.7.1 Running the M2M Mode Demonstration Application
+#### 4.7.1 Running the M2M Mode Demonstration Application
 
 The M2M dataflow model uses the `dla_benchmark` demonstration application. The S2M bitstream supports both the M2M dataflow model and the S2M dataflow model.
 
@@ -1874,16 +1881,16 @@ export LD_LIBRARY_PATH=.
 
 where <architecture file\> is one of the following files, depending on your development kit:
 
-- Agilex™ 3 FPGA C-Series Development Kit
+- Agilex&trade; 3 FPGA C-Series Development Kit
   ```AGX3_Performance.arch```
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit
   ```AGX5_Performance_LayoutTransform.arch```
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
  ``` AGX7_Performance_LayoutTransform.arch```
 - Arria® 10 SX SoC FPGA Development Kit
   ```A10_Performance.arch```
 
-The `dla_benchmark` command generates output similar to the following example output for each step. This example output was generated using an Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit.
+The `dla_benchmark` command generates output similar to the following example output for each step. This example output was generated using an Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit.
 
 ```
 [Step 11/12] Dumping statistics report
@@ -1907,7 +1914,7 @@ top5 accuracy: 100 %
 [ INFO ] Get top results for "Graph_0" graph passed
 ```
 
-### 4.7.2 Running the S2M Mode Demonstration Application
+#### 4.7.2 Running the S2M Mode Demonstration Application
 
 To run the S2M (streaming) mode demonstration application, you need two terminal connections to the host.
 
@@ -1935,7 +1942,7 @@ To run the streaming demonstration application:
 
 2. Repeat step 1 to open a second SSH connection to the SoC FPGA development kit.
 
-3. **Agilex™ 5 only**: The `~/app/run_inference_stream.sh` script in the prebuilt `coredla-image-agilex5_mk_a5e065bb32aes1.wic` image has the incorrect architecture file as an argument. Before running the script, edit `run_inference_stream.sh` and change `AGX5_Performance.arch` to `AGX5_Performance_LayoutTransform.arch`.
+3. **Agilex&trade; 5 only**: The `~/app/run_inference_stream.sh` script in the prebuilt `coredla-image-agilex5_mk_a5e065bb32aes1.wic` image has the incorrect architecture file as an argument. Before running the script, edit `run_inference_stream.sh` and change `AGX5_Performance.arch` to `AGX5_Performance_LayoutTransform.arch`.
 
 4. In a terminal session, run the following commands:
 
@@ -1971,7 +1978,7 @@ Ready to start image input stream.
 
 For more details about the streaming applications and their command line options, refer to [Streaming-to-Memory (S2M) Streaming Demonstration](#90-streaming-to-memory-s2m-streaming-demonstration).
 
-### 4.7.3 Troubleshooting the Demonstration Applications
+#### 4.7.3 Troubleshooting the Demonstration Applications
 
 If you receive an error similar to the following error while running either the S2M or M2M applications, check that all the board DIMMs are securely installed:
 
@@ -1979,11 +1986,11 @@ If you receive an error similar to the following error while running either the 
 altera-msgdma ff200000.msgdma: dma_sync_wait: timeout! [ 251.812846] DMA Failed
 ```
 
-# 5.0 FPGA AI Suite SoC Design Example Run Process
+## 5.0 FPGA AI Suite SoC Design Example Run Process
 
 This section describes the steps to run the demonstration application and perform accelerated inference using the SoC design example.
 
-## 5.1 Exporting Trained Graphs from Source Frameworks
+### 5.1 Exporting Trained Graphs from Source Frameworks
 
 Before running any demonstration application, you must convert the trained model to the OpenVINO intermediate representation (IR) format (`.xml`/`.bin`) with the OpenVINO Model Optimizer.
 
@@ -1991,9 +1998,9 @@ For details on creating the `.xml`/`.bin` files, refer to [Preparing a Model](#4
 
 The rest of this guide assumes that the same file locations and file names are used as in [Preparing OpenVINO Model Zoo](#451-preparing-openvino-model-zoo).
 
-The `stream_image_app` used for the S2M variant of the SoC design example assumes that images are 224x224. For details, refer to [The image_streaming_app Application](#92-the-image_streaming_app-application).
+The `stream_image_app` used for the S2M variant of the SoC design example assumes that images are 224x224. For details, refer to [The image_streaming_app Application](#96-the-image_streaming_app-application).
 
-## 5.2 Compiling Exported Graphs Through the FPGA AI Suite
+### 5.2 Compiling Exported Graphs Through the FPGA AI Suite
 
 The network as described in the `.xml` and `.bin` files (created by the Model Optimizer) is compiled for a specific FPGA AI Suite architecture file by using the FPGA AI Suite compiler.
 
@@ -2003,18 +2010,18 @@ This `.aot file created by the compiler contains the compiled network parameters
 
 The FPGA AI Suite compiler can also compile the graph and provide estimated area or performance metrics for a given architecture file or produce an optimized architecture file.
 
-For the demonstration SD card, the FPGA bitstream has been built using one of the following IP architecture configuration files, so the architecture file for your development kit for compiling the OpenVINO™ Model:
+For the demonstration SD card, the FPGA bitstream has been built using one of the following IP architecture configuration files, so the architecture file for your development kit for compiling the OpenVINO&trade; Model:
 
-- Agilex™ 5 FPGA E-Series 065B Modular Development Kit
+- Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit
   ```AGX5_Performance_LayoutTransform.arch```
-- Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit
+- Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit
   ```AGX7_Performance_LayoutTransform.arch```
 - Arria® 10 SX SoC FPGA Development Kit
   ```A10_Performance.arch```
 
 For more details about the FPGA AI Suite compiler, refer to the [FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/the-fpga-ai-suite-compiler).
 
-# 6.0 FPGA AI Suite SoC Design Example Build Process
+## 6.0 FPGA AI Suite SoC Design Example Build Process
 
 The SoC design example is built around a complete software and hardware solution. The main building stages are:
 
@@ -2024,11 +2031,11 @@ The SoC design example is built around a complete software and hardware solution
 
 The following diagram illustrates the overall build process.
 
-## Figure 1: FPGA AI Suite SoC Design Example Build Process
+### Figure 1: FPGA AI Suite SoC Design Example Build Process
 
 ![alt-text](./images/image-36.png)
 
-## 6.1 Building the Quartus Prime Project
+### 6.1 Building the Quartus Prime Project
 
 This design example includes prepackaged bitstreams but you can also use the build script provided to build bitstreams with custom architectures or recreate the original bitstreams, subject to IP license limitations.
 
@@ -2036,7 +2043,7 @@ The Quartus Prime project consists of the FPGA AI Suite IP as well as IP to inte
 
 [FPGA AI Suite SoC Design Example Quick Start Tutorial](#42-fpga-ai-suite-soc-design-example-quick-start-tutorial) shows how to use a specific architecture configuration file for the FPGA AI Suite IP, but you can use any other device-appropriate configuration file instead.
 
-### 6.1.1 Quartus Prime Build Flow
+#### 6.1.1 Quartus Prime Build Flow
 
 All FPGA AI Suite design examples are built by running the `dla_build_example_design.py` command.
 
@@ -2046,17 +2053,17 @@ For more information about this command, refer to [The dla_build_example_design.
 
 You can build the following SoC design example variants with the `dla_build_example_design.py` command:
 
-#### Table 1: SoC Design Example Variant
+##### Table 1: SoC Design Example Variant
 
 | Design Example Variant Identifier | Description | Layout Transform |
 |---|---|---|
-| *agx3_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex™ 3 FPGA C-Series Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
-| *agx5_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
-| *agx5_soc_s2m* | Builds a memory-to-memory (M2M) design for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
-| *agx7_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
-| *agx7_soc_s2m* | Builds a streaming-to-memory (S2M) design for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit | FPGA AI Suite IP input layout transform must be enabled in the architecture file. For information about the input layout transform, refer to "Input Layout Transform Hardware" in FPGA AI Suite IP Reference Manual. |
-| *a10_soc_m2m* | Builds a memory-to-memory (M2M) design for the Arria® 10 SX SoC FPGA Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
-| *a10_soc_s2m* | Builds a streaming-to-memory (S2M) design for the Arria® 10 SX SoC FPGA Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). |
+| *agx3_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex&trade; 3 FPGA C-Series Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
+| *agx5_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
+| *agx5_soc_s2m* | Builds a memory-to-memory (M2M) design for the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
+| *agx7_soc_m2m* | Builds a memory-to-memory (M2M) design for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
+| *agx7_soc_s2m* | Builds a streaming-to-memory (S2M) design for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit | FPGA AI Suite IP input layout transform must be enabled in the architecture file. For information about the input layout transform, refer to "Input Layout Transform Hardware" in FPGA AI Suite IP Reference Manual. |
+| *a10_soc_m2m* | Builds a memory-to-memory (M2M) design for the Arria® 10 SX SoC FPGA Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
+| *a10_soc_s2m* | Builds a streaming-to-memory (S2M) design for the Arria® 10 SX SoC FPGA Development Kit | External demonstration transform as described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). |
 
 An example of building the Arria® 10 S2M variant with the A10_Performance architecture is as follows:
 
@@ -2070,15 +2077,15 @@ $COREDLA_ROOT/example_architectures/A10_Performance.arch
 
 After the design is built, the output products (`.sof` or `.rbf` files) must be combined with the SoC Linux system in order to be used. This is done in one of the steps in the `create_hps_image.sh` script.
 
-For Agilex™ 5 and Agilex™ 7, the `.sof` file is combined with a `u-boot-spl-dtb.hex` file to create either a bootable `.sof` file or a `.jic` file that can program the flash memory.
+For Agilex&trade; 5 and Agilex&trade; 7, the `.sof` file is combined with a `u-boot-spl-dtb.hex` file to create either a bootable `.sof` file or a `.jic` file that can program the flash memory.
 
 For Arria® 10, the `.rbf` files are added to the `.wic` image so that the FPGA device can be programmed from the SD card.
 
 If you attempt to reprogram a running Linux system with a new `.sof` file, the Linux system crashes and the reprogramming results in an unpredictable outcome.
 
-The FPGA device is programmed by booting the Linux system on the SoC via the SD card (for Arria® 10) or by programming over JTAG (for Agilex™ 5 and Agilex™ 7), which then boots the Linux system from the SD card. For details about creating a functional solution by combining the build `.rbf` files with the SD card image or by creating the bootable `.sof` or `.jic` files, refer to [Building the Bootable SD Card Image (`.wic`)](#62-building-the-bootable-sd-card-image-wic).
+The FPGA device is programmed by booting the Linux system on the SoC via the SD card (for Arria® 10) or by programming over JTAG (for Agilex&trade; 5 and Agilex&trade; 7), which then boots the Linux system from the SD card. For details about creating a functional solution by combining the build `.rbf` files with the SD card image or by creating the bootable `.sof` or `.jic` files, refer to [Building the Bootable SD Card Image (`.wic`)](#62-building-the-bootable-sd-card-image-wic).
 
-#### 6.1.1.1 Build Synchronization of FPGA with Software
+##### 6.1.1.1 Build Synchronization of FPGA with Software
 
 For a system to function correctly, the release version of each FPGA AI Suite component, including the compiler, the runtime, and the FPGA AI Suite IP, must match.
 
@@ -2088,11 +2095,11 @@ When Quartus Prime compiles the FPGA AI Suite IP, it generates a build-hash that
 
 The FPGA AI Suite SoC design example is always built with only one instance of the FPGA AI Suite IP.
 
-### 6.1.2 Build Script Options
+#### 6.1.2 Build Script Options
 
 The options available in the `dla_build_example_design.py` script are described in [The `dla_build_example_design.py` Command](#311-the-dla_build_example_designpy-command).
 
-### 6.1.3 Build Directory
+#### 6.1.3 Build Directory
 
 The `dla_build_example_design.py` command creates a Quartus Prime build in the hw folder in the directory that you specify with the `--output-dir` command option. The project is named top.qpf. You can open this project in Quartus Prime software to review the build logs.
 
@@ -2102,7 +2109,7 @@ The build directory contains the following additional script file:
 
 -`build_stream_controller.sh`: This script creates the Nios® V *.hex* file. This file holds the compiled Nios software that is embedded into the Nios subsystem.
 
-#### 6.1.3.1 The `build_stream_controller.sh` Script
+##### 6.1.3.1 The `build_stream_controller.sh` Script
 
 The `build_stream_controller.sh` script builds the Nios V application, and then generates a *.hex* file. The *.hex* file is embedded into the Nios V RAM by the Quartus Prime project. This file must be called `stream_controller.hex` and it must reside alongside the Quartus Prime project files (*top.qpf*).
 
@@ -2118,7 +2125,7 @@ This script is called as part of the `create_project.bash`, but you can call it 
 build_stream_controller.sh top.qpf qsys/dla.qsys stream_controller.hex
 ```
 
-## 6.2 Building the Bootable SD Card Image (`.wic`)
+### 6.2 Building the Bootable SD Card Image (`.wic`)
 
 To create a bootable SD Card image (`.wic` file), the following components must be built:
 
@@ -2159,7 +2166,7 @@ The `create_hps_image.sh` script performs the following steps:
 
 The following diagram illustrates the overall build process performed by the `create_hps_image.sh` script:
 
-### Figure 2: FPGA AI Suite SoC Design Example Build Process
+#### Figure 2: FPGA AI Suite SoC Design Example Build Process
 
 ![alt-text](./images/image-36.png)
 
@@ -2177,12 +2184,12 @@ The defined Yocto Image recipe is `coredla-image` and can be found in `$COREDLA_
 
 A Yocto SDK is also built as part of the build and this SDK is used in subsequent build steps to cross-compile the software for the Arm HPS subsystem:
 
-- Agilex™ 5:
+- Agilex&trade; 5:
   ```
   $COREDLA_WORK/runtime/build_Yocto/build/tmp/deploy/sdk/pokyglibc-x86_64-coredla-image-armv8a-agilex5_mk_a5e065bb32aes1-toolchain-4.2.3.sh
   ```
 
-- Agilex™ 7:
+- Agilex&trade; 7:
   ```
   $COREDLA_WORK/runtime/build_Yocto/build/tmp/deploy/sdk/pokyglibc-x86_64-coredla-image-armv8a-agilex7_dk_si_agi027fc-toolchain-4.2.3.sh
   ```
@@ -2194,12 +2201,12 @@ A Yocto SDK is also built as part of the build and this SDK is used in subsequen
 
 The SD card image (WIC file) is in the following location:
 
-- Agilex™ 5:
+- Agilex&trade; 5:
   ```
   $COREDLA_WORK/runtime/build_Yocto/build/tmp/deploy/images/agilex5_mk_a5e065bb32aes1/*
   ```
 
-- Agilex™ 7:
+- Agilex&trade; 7:
   ```
   $COREDLA_WORK/runtime/build_Yocto/build/tmp/deploy/images/agilex7_dk_si_agi027fc/*
   ```
@@ -2246,7 +2253,7 @@ The software binaries are installed to the Ext4 partition under the `/home/root/
 
 For Arria® 10, the `.rbf` files are used to create an RTL `fit_spl_fpga.itb` file is copied to the Fat32 partition.
 
-For Agilex™ 5 and Agilex™ 7, the `.sof` file is combined with a `u-boot-spl-dtb.hex` file to create a bootable `.sof` file and a flashable `.jic` file.
+For Agilex&trade; 5 and Agilex&trade; 7, the `.sof` file is combined with a `u-boot-spl-dtb.hex` file to create a bootable `.sof` file and a flashable `.jic` file.
 
 For the commands that create the software binaries, review create_<FPGA_target\>_fpga.sh script, where <FPGA_target\> is agilex3, agilex5_mk_a5e065bb32aes1, agilex7_dk_si_agi027fc, or arria10. You can also run the commands found in the script manually, if needed.
 
@@ -2284,7 +2291,7 @@ During regular development you might want to build the runtime software binaries
 
 where <FPGA_target\> is agilex3, agilex5_mk_a5e065bb32aes1, agilex7_dk_si_agi027fc, or arria10.
 
-# 7.0 FPGA AI Suite SoC Design Example Quartus Prime System Architecture
+## 7.0 FPGA AI Suite SoC Design Example Quartus Prime System Architecture
 
 The FPGA AI Suite SoC design examples provide two variants for demonstrating the FPGA AI Suite operation.
 
@@ -2305,9 +2312,9 @@ These two variants demonstrate FPGA AI Suite operations in the two most common u
 
   You can use this variant as a starting point for larger designs that stream input data to the FPGA AI Suite IP with minimal host intervention.
 
-On the Agilex™ 7, the S2M mode uses the FPGA AI Suite IP internal layout transform capability instead of the external demonstration layout transform described in [The Layout Transform IP as an Application-Specific Block](#2235-the-layout-transform-ip-as-an-application-specific-block). The internal transform capability allows for a wider range of input bus widths and supports folding. For more information about the internal transform capability, refer to ["Transforming Input Data Layout" in FPGA AI Suite IP Reference Manual](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/transforming-the-layout-of-input-data).
+On the Agilex&trade; 7, the S2M mode uses the FPGA AI Suite IP internal layout transform capability instead of the external demonstration layout transform described in [The Layout Transform IP as an Application-Specific Block](#735-the-layout-transform-ip-as-an-application-specific-block). The internal transform capability allows for a wider range of input bus widths and supports folding. For more information about the internal transform capability, refer to ["Transforming Input Data Layout" in FPGA AI Suite IP Reference Manual](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/transforming-the-layout-of-input-data).
 
-## 7.1 FPGA AI Suite SoC Design Example Inference Sequence Overview
+### 7.1 FPGA AI Suite SoC Design Example Inference Sequence Overview
 
 The FPGA AI Suite IP works with system memory. To communicate with the system memory, the FPGA AI Suite has its own multichannel DMA engine.
 
@@ -2327,17 +2334,17 @@ For each inference operation in the M2M model, the host CPU (HPS) must perform a
 
 The FPGA AI Suite inference application and library software are responsible for keeping the FPGA AI Suite IP primed with new input data and responsible for consuming the results.
 
-### Figure 3: FPGA AI Suite SoC Design Example Inference Sequence Overview
+#### Figure 3: FPGA AI Suite SoC Design Example Inference Sequence Overview
 
 ![alt text](images/image-21.png)
 
 For a detailed overview of the FPGA AI Suite IP inference sequence, refer to the [FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/fpga-ai-suite-soc-design-example-inference-sequence-overview).
 
-## 7.2 Memory-to-Memory (M2M) Variant Design
+### 7.2 Memory-to-Memory (M2M) Variant Design
 
 The memory-to-memory (M2M) variant of the SoC design example illustrates a technique for embedded (SoC) FPGA AI Suite operations where the input data sets are primarily drawn from a memory or file sources. In this scenario, the data is typically not real time and is processed as fast as possible.
 
-This design combines the HPS SoC FPGA device with an additional DMA engine to allow for efficient transfer of data to and from the CPU and system memory. The HPS is an Arm Cortex*-A76/A55 on Agilex™ 5, an Arm Cortex-A53 on Agilex™ 7, and Arm Cortex-A9 on Arria® 10.
+This design combines the HPS SoC FPGA device with an additional DMA engine to allow for efficient transfer of data to and from the CPU and system memory. The HPS is an Arm Cortex*-A76/A55 on Agilex&trade; 5, an Arm Cortex-A53 on Agilex&trade; 7, and Arm Cortex-A9 on Arria® 10.
 
 In the M2M design, the source data originally resides within the host CPU domain on an SD card. The application uses the DMA controller to move the host-side data to the device side domain. This movement mimics the process that an application would typically do.
 
@@ -2347,23 +2354,23 @@ After the inference operation is completed, the application uses the DMA to tran
 
 The Intel modular scatter-gather direct memory access (mSGDMA) controller IP provides this DMA facility.
 
-### Figure 4: Block Diagram of M2M Variant
+#### Figure 4: Block Diagram of M2M Variant
 
 ![alt text](images/image-22.png)
 
 The M2M variant appears in Platform Designer as follows:
 
-### Figure 5: M2M Variant in Platform Designer
+#### Figure 5: M2M Variant in Platform Designer
 
 ![alt text](images/image-23.png)
 
-### 7.2.1 The mSGDMA Intel FPGA IP
+#### 7.2.1 The mSGDMA Intel FPGA IP
 
 The modular scatter-gather direct memory access (mSGDMA) Intel FPGA IP used in this design example serves as an example of how you can integrate a DMA into your own system. You can replace this DMA engine by another 3rd party controller.
 
 The FPGA AI Suite runtime software must be modified if you want to use another DMA engine.
 
-### 7.2.2 RAM considerations
+#### 7.2.2 RAM considerations
 
 An FPGA-based external memory interface is used to store all machine learning input, output, and intermediate data.
 
@@ -2373,7 +2380,7 @@ Typically, you dedicate a memory to the FPGA AI Suite IP and avoid sharing it wi
 
 The FPGA AI Suite IP requires an extensive depth of memory that prohibits the use of onboard RAM such as M20Ks. Consider the RAM/DDR memory footprint when you design with the FPGA AI Suite IP.
 
-## 7.3 Streaming-to-Memory (S2M) Variant Design
+### 7.3 Streaming-to-Memory (S2M) Variant Design
 
 The streaming-to-memory (S2M) variant of the SoC design example builds on top of the M2M design to demonstrate a method of using the FPGA AI Suite IP with continuously streaming input data.
 
@@ -2381,19 +2388,19 @@ The application example is a typical video stream being processed with ResNet50 
 
 In the example, test images are stored on the SD card file system. These images are loaded into host memory and a DMA (memory-to-streaming) IP is used to create a simulated video stream.
 
-### Figure 6: Block Diagram of S2M Variant for Agilex™ 5 and Arria® 10
+#### Figure 6: Block Diagram of S2M Variant for Agilex&trade; 5 and Arria® 10 <span id="figure-6-block-diagram-of-s2m-variant-for-agilex-5-and-arria-10"/>
 
 ![alt text](images/image-24.png)
 
-In the Agilex™ 7 version of the S2M variant, the "Layout Transform" block is not present. The layout transform occurs within the FPGA AI Suite IP.
+In the Agilex&trade; 7 version of the S2M variant, the "Layout Transform" block is not present. The layout transform occurs within the FPGA AI Suite IP.
 
 The S2M variant appears in Platform Designer as follows:
 
-### Figure 7: S2M Variant in Platform Designer
+#### Figure 7: S2M Variant in Platform Designer
 
 ![alt text](images/image-25.png)
 
-### 7.3.1 Streaming Enablement for FPGA AI Suite
+#### 7.3.1 Streaming Enablement for FPGA AI Suite
 
 In an M2M system, input buffers are provided by the host CPU. However, in a streaming system (S2M), input buffers are created by an external hardware stream.
 
@@ -2407,11 +2414,11 @@ Within Platform Designer, a Nios V based subsystem is added alongside the FPGA A
 
 In the diagram, the yellow interconnect lines indicate Avalon streaming interfaces, and the black interconnect lines indicate memory-mapped interfaces.
 
-#### Figure 8: Nios V Streaming Subsystem
+##### Figure 8: Nios V Streaming Subsystem
 
 ![alt text](images/image-26.png)
 
-### 7.3.2 Nios V Subsystem
+#### 7.3.2 Nios V Subsystem
 
 Three IP modules make up the Nios V subsystem:
 
@@ -2421,14 +2428,14 @@ Three IP modules make up the Nios V subsystem:
 
 All C source-code to the Nios V application is provided. You can modify the Nios software to enable third-party DMA controllers, if required.
 
-### 7.3.3 Streaming System Operation
+#### 7.3.3 Streaming System Operation
 
 Two operations must occur in parallel for streaming systems to work:
 
 - Buffers must be managed appropriately. That is, buffers of streaming data must be written into system memory at a specific location ready for the FPGA AI Suite IP to process.
 - Inference jobs must be managed appropriately. That is, inference jobs must be primed at the correct time to process the new buffer.
 
-#### 7.3.3.1 Streaming System Buffer Management
+##### 7.3.3.1 Streaming System Buffer Management
 
 Before machine learning inference operations can occur, the system requires some initial configuration.
 
@@ -2438,7 +2445,7 @@ Instead of fully managing these buffers, the input-data buffer management is off
 
 As the buffers are allocated at startup, the input buffer locations are written into the mailbox. The Nios V processor then holds onto these buffers until a new set is received. All stream data is now constantly pushed into these buffers in a circular ring-buffer concept.
 
-#### 7.3.3.2 Streaming System Inference Job Management
+##### 7.3.3.2 Streaming System Inference Job Management
 
 In a M2M system, the host CPU handles pushing jobs into the FPGA AI Suite IP job queue by writing to the IP registers. In the streaming configuration, this task is offloaded to the Nios system and must be done in a coordinated way with the input buffer writing.
 
@@ -2448,7 +2455,7 @@ For every buffer stored by the mSGDMA, the Nios processor attempts to start anot
 
 For more details about the Nios V Stream Controller and the mailbox communication protocol, refer to [Streaming-to-Memory (S2M) Streaming Demonstration](#90-streaming-to-memory-s2m-streaming-demonstration).
 
-### 7.3.4 Resolving Input Rate Mismatches Between the FPGA AI Suite IP and the Streaming Input
+#### 7.3.4 Resolving Input Rate Mismatches Between the FPGA AI Suite IP and the Streaming Input
 
 When designing a system, the stream buffer rate should be matched to the FPGA AI Suite IP inferencing rate, so that the input data does not arrive faster than the IP can process it.
 
@@ -2467,11 +2474,11 @@ If buffer dropping is not desired, you can try to alleviate buffer dropping and 
 - Reduce the size of the machine learning network, if possible.
 - Implement multiple instances of the FPGA AI Suite IP and multiplex input data between them.
 
-### 22.3.5. The Layout Transform IP as an Application-Specific Block
+#### 7.3.5 The Layout Transform IP as an Application-Specific Block
 
-For Agilex™ 5 and Arria® 10, the layout transformation IP in the S2M design is provided as RTL source as an example layout transformation within a video inferencing application.
+For Agilex&trade; 5 and Arria® 10, the layout transformation IP in the S2M design is provided as RTL source as an example layout transformation within a video inferencing application.
 
-For Agilex™ 7, the layout transform is part of the FPGA AI Suite IP. For details about layout transform within the FPGA AI Suite IP,refer to ["Transforming Input Data Layout" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/transforming-the-layout-of-input-data).
+For Agilex&trade; 7, the layout transform is part of the FPGA AI Suite IP. For details about layout transform within the FPGA AI Suite IP,refer to ["Transforming Input Data Layout" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/transforming-the-layout-of-input-data).
 
 The flexibility of the FPGA AI Suite and the scope of projects it can support means that a layout transformation IP cannot serve all inference applications.
 
@@ -2483,7 +2490,7 @@ The structure of the PE array is defined by the architecture file and the `c_vec
 
 When considering streaming data, the `c_vector` can be viewed in comparison to the number of input channels of data that are present. For example, video has red, green, and blue channels that make up each pixel color. The following diagram shows how the video channels map to the input data stream required by the FPGA AI Suite IP.
 
-#### Figure 9: Input Data Steam Mapping
+##### Figure 9: Input Data Steam Mapping
 
 ![alt text](images/image-27.png)
 
@@ -2500,17 +2507,17 @@ This example layout transform does not support input folding. Input folding is a
 **Related Information**
 ["Parameter: `c_vector`" in FPGA AI Suite IP Reference Manual](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/parameter-group-global-parameters)
 
-#### 22.3.5.1. Layout Transform Considerations
+##### 7.3.5.1 Layout Transform Considerations
 
 Pixels are typically 8-bit integer values, and the FPGA AI Suite requires FP16 values. As well as the `c_vector` padding, the layout transformation module converts the integer values to floating-point values.
 
 The S2M example is a video-oriented demonstration. For networks such as ResNet50, the input pixel data must further be manipulated with a "mean" and "variance" value. The layout transformation module performs basic operation of Y=A*B+C operation on each pixel to meet the needs of a ResNet50 graph trained for ImageNet.
 
-#### 22.3.5.2. Layout Transform IP Register Map
+##### 7.3.5.2 Layout Transform IP Register Map
 
 The layout transform IP has the following register address space:
 
-##### Table 2: Register Address Space of Layout Transformation IP
+###### Table 2: Register Address Space of Layout Transformation IP
 
 | Register | Address Range | Description |
 |---|---|---|
@@ -2521,31 +2528,31 @@ The layout transform IP has the following register address space:
 | Mean | 0x80 .. 0xbf | Mean Values per plane |
 | Reserved | 0xc0 .. 0xff | |
 
-##### **Control Register (0x00)**
+###### **Control Register (0x00)**
 
 This is the global control register. When altering other CSR registers, software should issue a reset to the LT module via this register to commission the new settings. The stream then generates outputs based on the new settings and flush out all stale data.
 
 Attempting to alter the configuration registers of the LT during active streaming generates undefined output data.
 
-##### Table 3: Control Register Layout
+###### Table 3: Control Register Layout
 
 | Bit Location | Register | Description | Attributes |
 |---|---|---|---|
 | 0 | **Reset** | '1' = **In reset:** All streaming input data is discarded and no output data generated. <br> '0' = **Running:** Streaming input data produces LT output data. | RW |
 | 31:1 | Reserved | | RO |
 
-##### **C-Vector Register (0x04)**
+###### **C-Vector Register (0x04)**
 
 This register should be configured to match the C-Vector value of the architecture built into the FPGA AI Suite. This value need only be written once at startup as the architecture of the FPGA AI Suite is fixed at build time.
 
-##### Table 4: C-Vector Register Layout
+###### Table 4: C-Vector Register Layout
 
 | Bit Location | Register | Description | Attributes |
 |---|---|---|---|
 | 5:0 | **C-vector** | Value must match architecture of the DLA as defined in the `.arch` file | RW |
 | 31:6 | Reserved | | RO |
 
-##### **Variance Registers (0x40 .. 0x7F)**
+###### **Variance Registers (0x40 .. 0x7F)**
 
 Each plane has a unique variance value. Software must configure a value for each plane. The values are stored in FP32 format.
 
@@ -2553,13 +2560,13 @@ There are 16 registers in this section, where each register relates to a given p
 
 This register is write-only and returns 0xFFFFFFFF when reading.
 
-##### Table 5: Variance Registers Layout
+###### Table 5: Variance Registers Layout
 
 | Bit Location | Register | Description | Attributes |
 |---|---|---|---|
 | 31:0 | **FP32 formatted Variance value per plane** | | WO |
 
-##### **Mean Registers (0x80 .. 0xBF)**
+###### **Mean Registers (0x80 .. 0xBF)**
 
 Each plane has a unique a mean value. Software must configure a value for each plane. The values are stored in FP32 format.
 
@@ -2567,37 +2574,37 @@ There are 16 registers in this section, where each register relates to a given p
 
 This register is write-only and returns 0xFFFFFFFF when reading.
 
-##### Table 6: Mean Registers Layout
+###### Table 6: Mean Registers Layout
 
 | Bit Location | Register | Description | Attributes |
 |---|---|---|---|
 | 31:0 | **FP32 formatted Mean value per plane** | | WO |
 
-#### 22.3.5.3. Layout Transform Configuration Options
+##### 7.3.5.3 Layout Transform Configuration Options
 
-For SoC design examples other than the Agilex™ 7 S2M design, the example layout transform has a range of parameters to adjust to the data width based on the number of input planes being processed.
+For SoC design examples other than the Agilex&trade; 7 S2M design, the example layout transform has a range of parameters to adjust to the data width based on the number of input planes being processed.
 
 A maximum of 16 CSR mean and variance values are supported. The **Planes per sample** field sets this upper threshold.
 
 All output data is in FP16 format which is the expected input format for the FPGA AI Suite.
 
-The Input Layout Transform IP is not required for the Agilex™ 7 S2M design.
+The Input Layout Transform IP is not required for the Agilex&trade; 7 S2M design.
 
 ![alt text](images/image-29.png)
 
-## 7.4 Top Level
+### 7.4 Top Level
 
 After the Quartus Prime project has finished compiling, the design should look similar to the following image in the Quartus Prime Project Navigator:
 
-### Figure 10: SoC Design Example Hierarchy
+#### Figure 10: SoC Design Example Hierarchy
 
 ![alt text](images/image-30.png)
 
-The top-level Verilog file and HPS configuration is derived directly from the GSRD designs located at the Altera FPGA Developer Site ([https://altera-fpga.github.io](https://altera-fpga.github.io)) or [RocketBoards.org](RocketBoards.org):
+The top-level Verilog file and HPS configuration is derived directly from the GSRD designs located at the Altera FPGA Developer Site ([https://altera-fpga.github.io](https://altera-fpga.github.io)) or [RocketBoards.org](https://www.rocketboards.org):
 
 
-- For more information about the GSRD for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit, refer to the following URL: [https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5emodular/](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5emodular/).
-- For more information about the GSRD for the Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit, refer to the following URL: [https://altera-fpga.github.io/latest/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/](https://altera-fpga.github.io/latest/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/).
+- For more information about the GSRD for the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit, refer to the following URL: [https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5emodular/](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5emodular/).
+- For more information about the GSRD for the Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit, refer to the following URL: [https://altera-fpga.github.io/latest/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/](https://altera-fpga.github.io/latest/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/).
 - For more information about the GSRD for the Arria® 10 SX SoC FPGA Development Kit, refer to the following URL: [https://www.rocketboards.org/foswiki/Documentation/arria10SoCGSRD](https://www.rocketboards.org/foswiki/Documentation/arria10SoCGSRD).
 
 The GSRD designs have been modified to include the FPGA AI Suite IP. All unnecessary logic has been removed, which provides a concise design example.
@@ -2605,25 +2612,25 @@ The GSRD designs have been modified to include the FPGA AI Suite IP. All unneces
 The main FPGA AI Suite SoC design example is contained within a single Platform Designer **system**, called system. Double-click this node in the Quartus Prime Project Navigator to launch Platform Designer.
 
 **Related Information**
-- [GSRD for Agilex™ 5 E-Series Modular Development Kit at Altera FPGA Developer Site](https://altera-fpga.github.io/rel-25.3/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5e-modular/)
-- [GSRD for Agilex™ 7 I-Series Transceiver-SoC DevKit (4x F-Tile) at Altera FPGA Developer Site](https://altera-fpga.github.io/rel-25.3/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/)
+- [GSRD for Agilex&trade; 5 E-Series Modular Development Kit at Altera FPGA Developer Site](https://altera-fpga.github.io/rel-25.3/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5e-modular/)
+- [GSRD for Agilex&trade; 7 I-Series Transceiver-SoC DevKit (4x F-Tile) at Altera FPGA Developer Site](https://altera-fpga.github.io/rel-25.3/embedded-designs/agilex-7/i-series/soc/gsrd/ug-gsrd-agx7i-soc/)
 - [Arria® 10 SoC GSRD at RocketBoards.org](https://www.rocketboards.org/foswiki/Documentation/arria10SoCGSRD)
 
-### 22.4.1. Clock Domains
+#### 7.4.1 Clock Domains
 
 There are three main clocks within this design. All the clocks are considered asynchronous to each other. The SDC file provided has the clocking constraints for this design.
 
 The design clocks are as follows:
 
-#### Table 7: SDC Clock Domains for SoC Design Example
+##### Table 7: SDC Clock Domains for SoC Design Example
 
-| Clock | Clock Description | Agilex™ 5 Design Clock Frequency | Agilex™ 7 Design Clock Frequency | Arria® 10 Design Clock Frequency |
+| Clock | Clock Description | Agilex&trade; 5 Design Clock Frequency | Agilex&trade; 7 Design Clock Frequency | Arria® 10 Design Clock Frequency |
 |---|---|---|---|---|
 | **Board clock** | This clock is used for all mSGDMA infrastructure and CPU CSR interfaces. The HPS AXI interfaces all run off this clock. | 100 MHz | 100 MHz | 100 MHz |
 | **DLA clock** | This clock is used only by the FPGA AI Suite IP. It feeds the dla_clk pin and is used inside FPGA AI Suite IP PE array. | 200 MHz | 400 MHz | 200 MHz |
 | **DDR clock** | This is used for the DDR controller and interconnect between the DLA and DDR. This interface is used by the DLA to transfer workloads back and forth to system memory. | 200 MHz | 333 MHz | 266 MHz |
 
-## 7.5 The SoC Design Example Platform Designer System
+### 7.5 The SoC Design Example Platform Designer System
 
 At the center of the SoC design example is the Platform Designer system.
 
@@ -2637,7 +2644,7 @@ In Platform Designer, the SoC design example is separated into three hierarchica
 
 The division of hierarchy demonstrates the sections of the design that are relevant to the solution. For example, if you want to target another board with a different external memory interface, you need to edit only the **emif_0** layer.
 
-### 22.5.1. The dla_0 Platform Designer Layer (dla.qsys)
+#### 7.5.1 The dla_0 Platform Designer Layer (dla.qsys)
 
 The **dla_0** layer contains the FPGA AI Suite IP and the Nios V subsystem to provide streaming capabilities.
 
@@ -2645,7 +2652,7 @@ The **dla_0** layer contains the FPGA AI Suite IP and the Nios V subsystem to pr
 
 When incorporating the FPGA AI Suite IP into a custom design, you can use the dla.qsys file as a starting point for the new design.
 
-### 22.5.2. The hps_0 Platform Designer Layer (hps.qys)
+#### 7.5.2 The hps_0 Platform Designer Layer (hps.qsys)
 
 The **hps_0** layer contains the HPS, an mSGDMA instance (msgdma_0) for the FPGA AI Suite runtime, and an mSGDMA instance (msgdma_1) for the streaming generation app (S2M variant only).
 
@@ -2653,13 +2660,13 @@ The example layout transform is also located here and can be replaced by your ve
 
 ![alt text](images/image-33.png)
 
-## 7.6 Fabric EMIF Design Component
+### 7.6 Fabric EMIF Design Component
 
 The design provides a 266MHz DDR4-64Bit Avalon-based memory controller. This EMIF is used solely by the DLA.
 
 The FPGA AI Suite IP memory interface is configured to be 512 bits wide. The EMIF interface is setup to complement this configuration.
 
-## 7.7 PLL Configuration
+### 7.7 PLL Configuration
 
 The FPGA AI Suite IP is designed to operate at high fMAX rates in Intel FPGA devices. The SoC design example provides an IOPLL that provides the IP with a fast clock.
 
@@ -2671,7 +2678,7 @@ The FPGA AI Suite `dla_benchmark` application has no runtime method to dynamical
 
 See `dla_mmd_get_coredla_clock_freq` in `$COREDLA_WORK/runtime/coredla_device/mmd/hps_platform/acl_hps.cpp` and change the return value accordingly.
 
-# 8.0 FPGA AI Suite SoC Design Example Software Components
+## 8.0 FPGA AI Suite SoC Design Example Software Components
 
 The FPGA AI Suite SoC design example contains a software environment for the runtime flow.
 
@@ -2704,7 +2711,7 @@ In some cases, a layer might be supported by the FPGA even though the OpenVINO A
 - ["Architecture Description File Parameters" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/architecture-description-file-parameters)
 - ["Compilation Options (dla_compiler Command Options)" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/compilation-options-dla_compiler-command-options)
 
-## 8.1 Yocto Build and Runtime Linux Environment
+### 8.1 Yocto Build and Runtime Linux Environment
 
 The Linux runtime and build environment is based on the Yocto build system. Yocto uses a build model based on the concept of layers and recipes.
 
@@ -2716,19 +2723,19 @@ The rest of this section describes key recipes in the* metal-intel-fpga-coredla*
 - [https://yoctoproject.org](https://yoctoproject.org)
 - [https://www.rocketboards.org/foswiki/Documentation/GSRD](https://www.rocketboards.org/foswiki/Documentation/GSRD)
 
-### 8.1.1 Yocto Recipe: recipes-core/images/coredla-image.bb
+#### 8.1.1 Yocto Recipe: recipes-core/images/coredla-image.bb
 
 This Yocto recipe customizes the image used on the SoC design example.
 
 The `IMAGE_INSTALL:append` section defines extra packages for the FPGA AI Suite SoC example design. In particular, the *msgdma-userio*, *uio-devices*, and kernel-modules recipes are enabled to support the UIO and mSGDMA. The `WKS_FILES:*` section specifies which definition is used for building the SD card image.
 
-### 8.1.2 Yocto Recipe: recipes-bsp/u-boot/u-boot-socfpga_%.bbappend
+#### 8.1.2 Yocto Recipe: recipes-bsp/u-boot/u-boot-socfpga_%.bbappend
 
 This Yocto recipe appends to the *meta-intel-fpga/recipes-bsp* recipe and enables the FPGA to SDRAM bridge, if it is required for the device target. This bridge is not required for Arria® 10 designs.
 
 On devices that require the bridge, the bridge allows mSGDMA to access the HPS SDRAM. This access exposes the full HPS SDRAM to the FPGA device.
 
-### 8.1.3 Yocto Recipe: recipes-drivers/msgdma-userio/msgdma-userio.bb
+#### 8.1.3 Yocto Recipe: recipes-drivers/msgdma-userio/msgdma-userio.bb
 
 This Yocto recipe enables an out-of-kernel (userspace) build of the *msgdma-userio* character driver used for transfer data to and from the HPS to the FPGA DDR memory.
 
@@ -2736,7 +2743,7 @@ This driver calls into the DMA_ENGINE API exposed by the altera-msgdma kernel dr
 
 Device tree settings are set to assign base address, IRQ for the altera-msgdma and associated to the *msgdma-userio* driver. These can be found in `recipes-kernel/linux/files/coredla-dts.patch`.
 
-### 8.1.4 Yocto Recipe: recipes-drivers/uio-devices/uio-devices.bb
+#### 8.1.4 Yocto Recipe: recipes-drivers/uio-devices/uio-devices.bb
 
 This Yocto recipe installs a service which starts up the uio drivers within the system. The *uio_pdrv_genirq* driver provides user mode access to mapping and umapping CSR registers in the FPGA AI Suite IP.
 
@@ -2744,44 +2751,44 @@ The kernel modules `uio.ko` and `uio_pdev_genirq.ko` are enabled in the *recipe-
 
 The device tree settings are set to assign base addresses and IRQs for the FPGA AI Suite IP, the stream controller, and the layout transform module. These can be found in `recipes-kernel/linux/files/coredla-dts.patch`.
 
-### 8.1.5 Yocto Recipe: recipes-kernel/linux/linux-socfpga-lts_%.bbappend
+#### 8.1.5 Yocto Recipe: recipes-kernel/linux/linux-socfpga-lts_%.bbappend
 
 This Yocto recipe applies the 0001-altera-msgdma.patch, which does the following fixes:
 
 - Set the FPGA DDR src and dest addresses to allow memory to and from the device to work correctly.
 - Fixes the calculation of the number of descriptors used for a transfer on an Arria® 10 device.
 
-For Agilex™ 7 devices, the `agilex-dts.patch` patch enables necessary drivers in the device tree.
+For Agilex&trade; 7 devices, the `agilex-dts.patch` patch enables necessary drivers in the device tree.
 
 For Arria® 10 devices, the `coredla-dts.patch` patch enables necessary drivers in the device tree.
 
 This recipe also includes `enable-coredla-mod.cfg`, which is the kernel configuration file to enable *altera-msgdma* driver, *uio*, and *uio_pdrv_genirq* drivers.
 
-### 8.1.6 Yocto Recipe: recipes-support/devmem2/devmem2_2.0.bb
+#### 8.1.6 Yocto Recipe: recipes-support/devmem2/devmem2_2.0.bb
 
 This Yocto recipe downloads, compiles, and installs The devmem2 utility from [https://github.com/radii/devmem2](https://github.com/radii/devmem2) for use in debugging designs. The `devmem2` utility is a simple program to read/write from/to any memory location.
 
-### 8.1.7 Yocto Recipe: wic
+#### 8.1.7 Yocto Recipe: wic
 
-This Yocto recipe contains four files that define the layout of the SD card image. Each file defines the layout for one of the following devices: Agilex™ 5, Agilex™ 7, Arria® 10, and Stratix® 10 (not currently supported by the SoC design example). The partitions are as follows:
+This Yocto recipe contains four files that define the layout of the SD card image. Each file defines the layout for one of the following devices: Agilex&trade; 5, Agilex&trade; 7, Arria® 10, and Stratix® 10 (not currently supported by the SoC design example). The partitions are as follows:
 
 - **vfat** - Storage for the Linux kernel, device tree, FPGA image, and u-boot
 - **ext4** - Root file system
 - **raw** - Arria® 10 only. A custom raw partition labeled "a2". This is used for the first-stage boot loader.
 
-## 8.2 FPGA AI Suite Runtime Plugin
+### 8.2 FPGA AI Suite Runtime Plugin
 
 The FPGA AI Suite runtime plugin is described in "OpenVINO FPGA Runtime Plugin" in FPGA AI Suite PCIe-based Design Example User Guide.
 
 Note that the FPGA AI Suite on Arm CPUs does not support the JIT (Just-In-Time) flow.
 
-## 8.3 Runtime Interaction with the MMD Layer
+### 8.3 Runtime Interaction with the MMD Layer
 
 The FPGA AI Suite runtime uses the MMD layer to interact with the memory-mapped device. In the SoC Example Design, the MMD layer communicates via Linux kernel drivers described in [MMD Layer Hardware Interaction Library](#84-mmd-layer-hardware-interaction-library).
 
 The key classes and structure of the runtime are described in "FPGA AI Suite Runtime" in FPGA AI Suite PCIe-based Design Example User Guide.
 
-## 8.4 MMD Layer Hardware Interaction Library
+### 8.4 MMD Layer Hardware Interaction Library
 
 Runtime communication with CSR registers for the stream controller and for the FPGA AI Suite IP happens via the UIO driver. See The Userspace I/O HOWTO for more information on the UIO communication model.
 
@@ -2789,7 +2796,7 @@ FPGA AI Suite IP graph weights and instructions (from the AOT file) are transfer
 
 The source files for the library are in `runtime/coredla_device/mmd/hps_platform/`. The files contain classes for managing and accessing the FPGA AI Suite IP, the stream controller, the layout transform module, and DMA by UIO and *MSGDMA-USERIO* drivers. The remainder of this section describes the key classes.
 
-### 8.4.1 MMD Layer Hardware Interaction Library Class mmd_device
+#### 8.4.1 MMD Layer Hardware Interaction Library Class mmd_device
 
 This class has the following responsibilities:
 
@@ -2813,7 +2820,7 @@ The class also attempts to discover the following *mSGDMA-USERIO* devices.
 | /dev/msgdma_coredla0 | This represents the mSGDMA used to transfer weights, instructions, microcode, and, during M2M operation, image data. |
 | /dev/msgdma_stream0 | This represents the mSGDMA used to transfer images to the Layout Transform during the S2M mode of operation. |
 
-### 8.4.2 MMD Layer Hardware Interaction Library Class uio_device
+#### 8.4.2 MMD Layer Hardware Interaction Library Class uio_device
 
 The Linux device tree is used for UIO devices. The following responsibilities are assumed by this file:
 
@@ -2821,7 +2828,7 @@ The Linux device tree is used for UIO devices. The following responsibilities ar
 - Acquire and register a callback for the interrupt from the FPGA AI Suite IP.
 - Provide `read_block()` and `write_block()` functions for accessing the CSRs.
 
-### 8.4.3 MMD Layer Hardware Interaction Library Class dma_device
+#### 8.4.3 MMD Layer Hardware Interaction Library Class dma_device
 
 The Linux device tree is used for *mSGDMA-USERIO* devices. These devices provide a Linux character device for simple read/write access to/from the FPGA EMIF via `fseek()`, `fread()`, and `fwrite()`.
 
@@ -2832,7 +2839,7 @@ The following responsibilities are assumed by this class:
 
 
 
-# 9.0 Streaming-to-Memory (S2M) Streaming Demonstration
+## 9.0 Streaming-to-Memory (S2M) Streaming Demonstration
 
 A typical use case of the FPGA AI Suite IP is to run inferences on live input data. For instance, live data can come from a video source such as an HDMI IP core and stream to the FPGA AI Suite IP to perform image classification on each frame.
 
@@ -2857,13 +2864,13 @@ Depending on the model used, there might be further processing of the output by 
 
 The application performs some post processing on the buffer to generate the results and then resubmits the same inference request back to OpenVINO, which lets the stream controller use the same input/output memory block again.
 
-## 9.1 Nios Subsystem
+### 9.1 Nios Subsystem
 
 The stream controller module runs autonomously in a Nios V microcontroller. An interface to the module is created by the FPGA AI Suite OpenVINO plugin when an "external streaming" flag is enabled by the inference application. At startup, the interface checks that the stream controller is present by sending a ping message and waiting for a response.
 
 The following sections describe details of the various messages that are sent between the plugin and the stream controller, along with their packet structure.
 
-### 9.1.1 Stream Controller Communication Protocol
+#### 9.1.1 Stream Controller Communication Protocol
 
 The FPGA AI Suite OpenVINO plugin running on the HPS system includes a *coredla-device* component which in turn has a stream controller interface if the "external streaming" flag is enabled by the inference application. This stream controller interface manages the communications from the HPS end to the stream controller microcode module running on the Nios V microcontroller.
 
@@ -2875,15 +2882,15 @@ Each message has a 3 x uint32_t header, which consists of a *messageReadyMagicNu
 
 When a message is to be sent, all of the buffer apart from the *messageReadyMagicNumber* is first written to the mailbox RAM. The *sequenceID* increments by 1 with every message sent. Then the *messageReadyMagicNumber* is written. The sending end then waits for the value of *messageReadyMagicNumber* to change to the value of the *sequenceID*. This is set by the stream controller microcode module and indicates that the message has been received and processed by the receiving end.
 
-#### Figure 11: Stream Controller Mailbox RAM and Message Packets
+##### Figure 11: Stream Controller Mailbox RAM and Message Packets
 
 ![alt text](images/image-34.png)
 
 ![alt text](images/image-35.png)
 
-### 9.1.2 Buffer Flow in Streaming Mode using Nios V Software Scheduler
+#### 9.1.2 Buffer Flow in Streaming Mode using Nios V Software Scheduler
 
-#### 9.1.2.1 Review of M2M mode
+##### 9.1.2.1 Review of M2M mode
 
 To explain how the buffers are managed in streaming mode, it can help to review the existing flow for M2M mode.
 
@@ -2913,7 +2920,7 @@ In M2M mode, the preprocessing steps are performed in software.
 • The samples in the results buffer (1001 16-bit floating point values) are converted to 32-bit floating point.
 • The inference application receives these buffers, sorts them, and collects the top five results.
 
-#### 9.1.2.2 External Streaming Mode Buffer Flow
+##### 9.1.2.2 External Streaming Mode Buffer Flow
 
 External streaming mode is enabled in the inference application by setting the configuration value `DLIA_CONFIG_KEY(EXTERNAL_STREAMING)` to `CONFIG_VALUE(YES)` in the OpenVINO FPGA plugin.
 
@@ -2932,7 +2939,7 @@ In streaming mode, the inference application does not handle any of the input bu
 • The inference application receives these buffers, sorts them, and collects the top five results.
 • The same inference request is rescheduled with the inference engine.
 
-#### 9.1.2.3 Nios V Stream Controller State Machine Buffer Flow
+##### 9.1.2.3 Nios V Stream Controller State Machine Buffer Flow
 
 When the network is loaded into the coredla_device, if external streaming has been enabled, a connection to the Nios V processor is created and an InitializeScheduler message is sent. This message resets the stream controller and sets the size of the raw input buffers and the drop/receive ratio of buffers from the input stream.
 
@@ -2965,7 +2972,7 @@ This request happens only if a previous inference request has been completed and
 
 If there are no jobs available with valid input buffers, then the FPGA AI Suite IP is processing buffers faster than they are being received by the mSGDMA stream, and consequently all input buffers are processed (that is, none are dropped).
 
-## 9.2 Building the Stream Controller Module
+### 9.2 Building the Stream Controller Module
 
 The stream controller is built as part of the steps described in [Installing HPS Disk Image Build Prerequisites](#425-installing-hps-disk-image-build-prerequisites). For system development that extends the FPGA AI Suite SoC design example, you might want to compile the stream controller module independently.
 
@@ -2981,17 +2988,17 @@ An example command to build the stream controller module is as follows:
 ./build.sh top.qpf dla.qsys stream_controller.hex
 ```
 
-## 9.3 Building the Streaming Demonstration Applications
+### 9.3 Building the Streaming Demonstration Applications
 
 The two streaming demonstration applications, `streaming_inference_app` and `image_streaming_app`, are built as part of the runtime and are included on the SD card image for the target device in the directory `/home/root/app/`.
 
-## 9.4 Running the Streaming Demonstration
+### 9.4 Running the Streaming Demonstration
 
 You need two terminals connected to the target device, one for each of the streaming applications.
 
 One can be a serial terminal, and the other can be an SSH connection from a desktop PC. For details, refer to [Running the S2M Mode Demonstration Application](#472-running-the-s2m-mode-demonstration-application).
 
-## 9.5 The streaming_inference_app Application
+### 9.5 The streaming_inference_app Application
 
 The `streaming_inference_app` application is an OpenVINO-based application. It loads a given precompiled ResNet50 network, then creates inference requests that are executed asynchronously by the FPGA AI Suite IP.
 
@@ -3046,11 +3053,11 @@ Start the streaming inference app with a command like this:
 
 The distribution includes a shell script utility called `run_inference_stream.sh` which calls this command above.
 
-For Agilex™ 5 and Arria® 10, the layout transform IP core does not support folding on the input buffer. For streaming, you must use models that have been compiled by the `dla_compiler` command with the `--ffolding-option=0` command line option specified.
+For Agilex&trade; 5 and Arria® 10, the layout transform IP core does not support folding on the input buffer. For streaming, you must use models that have been compiled by the `dla_compiler` command with the `--ffolding-option=0` command line option specified.
 
-For Agilex™ 7, folding is supported on the input buffer.
+For Agilex&trade; 7, folding is supported on the input buffer.
 
-## 9.6 The image_streaming_app Application
+### 9.6 The image_streaming_app Application <span id="96-the-image_streaming_app-application"/>
 
 The `image_streaming_app` application loads images from the SD card, programs the layout transform IP, and then transfers the buffers via a streaming mSGDMA interface to the device. The buffers are sent at regular intervals at a frequency set by one of the command line options. Buffers are continually sent until the program is stopped with Ctrl+C.
 

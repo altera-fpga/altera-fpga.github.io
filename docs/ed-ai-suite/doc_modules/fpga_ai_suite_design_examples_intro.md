@@ -1,42 +1,42 @@
-The FPGA AI Suite Design Example User Guides describe the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel® Distribution of OpenVINO™ toolkit, and various development boards (depending on the design example). They share a common introduction between each document, which serves as an introduction to the material. Section 4.0 begins the ED specific material.
+The FPGA AI Suite Design Example User Guides describe the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel® Distribution of OpenVINO&trade; toolkit, and various development boards (depending on the design example). They share a common introduction between each document, which serves as an introduction to the material. Section 4.0 begins the ED specific material.
 
-## About the FPGA AI Suite Documentation Library
+### About the FPGA AI Suite Documentation Library
 
 Documentation for the FPGA AI Suite is split across a few publications. Use the following table to find the publication that contains the FPGA AI Suite information that you are looking for:
 
-### Table 1. FPGA AI Suite Documentation Library
+#### Table 1. FPGA AI Suite Documentation Library
 
 | Title and Description | Link |
 |----------------------|------|
 | **Release Notes**<br>Provides late-breaking information about the FPGA AI Suite including new features, important bug fixes, and known issues. | [Link](https://docs.altera.com/r/docs/772497/2026.1.1/fpga-ai-suite-version-2026.1.1-release-notes/fpga-ai-suite-version-2026.1.1-release-notes) |
 | **FPGA AI Suite Handbook**<br>Get up and running with the FPGA AI Suite by learning how to initialize your compiler environment and reviewing the various design examples and tutorials provided with the FPGA AI Suite <br>Describes the use modes of the graph compiler (`dla_compiler`). It also provides details about the compiler command options and the format of compilation inputs and outputs. | [Link](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/fpga-ai-suite-handbook) |
 
-# 2.0 FPGA AI Suite Design Examples
+## 2.0 FPGA AI Suite Design Examples
 
 The following is a comprehensive list of the available FPGA AI Suite Design Example User Guides.
 
-## Table 2. FPGA AI Suite Design Examples Descriptions
+### Table 2. FPGA AI Suite Design Examples Descriptions
 
 | Design Example | Description |
 |---------------|-------------|
-| [PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/pcie/pcie_getting_started_extended/) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the look-aside deep learning acceleration model.<br><br>This design example targets the Terasic* DE10-Agilex™ Development Board (DE10-Agilex-B2E2). |
-| [OFS PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started) | Demonstrates the OpenVINO toolkit and the FPGA AI Suite that target Open FPGA Stack (OFS)-based boards.<br><br>This design example targets the following Open FPGA Stack (OFS)-based boards:<br>* Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)<br>* Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller) |
-| [Hostless DDR-Free design examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/hostless_ddr_free_ed/hostless_ddr_free_design_example) | Demonstrates hostless DDR-free operation of the FPGA AI Suite IP. Graph filters, bias, and FPGA AI Suite IP configurations are stored in internal memory on the FPGA device.<br><br>This design example targets the Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES). |
-| [Hostless JTAG design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/hostless_jtag/hostless_jtag_design_example) | Demonstrates the step-by-step sequence of configuring FPGA AI Suite IP and starting inference by writing into CSRs directly via JTAG.<br><br>This design example targets the Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1). |
-| [SoC design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the CPU-offload deep-learning acceleration model in an embedded system.<br><br>The design example targets the following development boards:<br>* Agilex™ 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)<br>* Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)<br>* Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)<br>* Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S) |
+| [PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/pcie/pcie_getting_started_extended/) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the look-aside deep learning acceleration model.<br><br>This design example targets the Terasic* DE10-Agilex&trade; Development Board (DE10-Agilex-B2E2). |
+| [OFS PCIe-attach design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started) | Demonstrates the OpenVINO toolkit and the FPGA AI Suite that target Open FPGA Stack (OFS)-based boards.<br><br>This design example targets the following Open FPGA Stack (OFS)-based boards:<br>* Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)<br>* Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller) |
+| [Hostless DDR-Free design examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/hostless_ddr_free_ed/hostless_ddr_free_design_example) | Demonstrates hostless DDR-free operation of the FPGA AI Suite IP. Graph filters, bias, and FPGA AI Suite IP configurations are stored in internal memory on the FPGA device.<br><br>This design example targets the Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES). |
+| [Hostless JTAG design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/hostless_jtag/hostless_jtag_design_example) | Demonstrates the step-by-step sequence of configuring FPGA AI Suite IP and starting inference by writing into CSRs directly via JTAG.<br><br>This design example targets the Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1). |
+| [SoC design example](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example) | Demonstrates how OpenVINO toolkit and the FPGA AI Suite support the CPU-offload deep-learning acceleration model in an embedded system.<br><br>The design example targets the following development boards:<br>* Agilex&trade; 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)<br>* Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)<br>* Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)<br>* Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S) |
 
-## Table 3. FPGA AI Suite Design Examples Properties Overview
+### Table 3. FPGA AI Suite Design Examples Properties Overview
 
 | Example | Design Type | Target FPGA Device | Host | Memory | Stream* | Design Example Identifier** | Supported Development Kit |
 |---------|-------------|-------------------|------|--------|---------|---------------------------|---------------------------|
-| PCIe-Attached | Agilex™ 7 | External host processor | DDR | M2M | agx7_de10_pcie | [Terasic DE10-Agilex™ Development Board (DE10-Agilex™-B2E2)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=142&No=1252) |
-| PCIe-Attached| Agilex™ 7 |External host processor |DDR |M2M | agx7_iseries_ofs_pcie | [Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/a1jui0000049utmmam/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
-| PCIe-Attached|Agilex™ 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://www.altera.com/asap/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek) |
-| Hostless DDR-Free | Agilex™ 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex™ 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/po-3012/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
-| Hostless JTAG Attached | Agilex™ 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
-|SoC | Agilex™ 3 |On-device HPS |DDR |M2M | agx3_soc_m2m<br> | [Agilex™ 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit) |
-|SoC | Agilex™ 5 |On-device HPS |DDR |M2M and S2M | agx5_soc_m2m<br>agx5_soc_s2m | [Agilex™ 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
-| SoC | Agilex™ 7 | On-device HPS | DDR | M2M and S2M | agx7_soc_m2m<br>agx7_soc_s2m | [Agilex™ 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)](https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile) |
+| PCIe-Attached | Agilex&trade; 7 | External host processor | DDR | M2M | agx7_de10_pcie | [Terasic DE10-Agilex&trade; Development Board (DE10-Agilex&trade;-B2E2)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=142&No=1252) |
+| PCIe-Attached| Agilex&trade; 7 |External host processor |DDR |M2M | agx7_iseries_ofs_pcie | [Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/a1jui0000049utmmam/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
+| PCIe-Attached|Agilex&trade; 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Silicom FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://www.altera.com/asap/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek) |
+| Hostless DDR-Free | Agilex&trade; 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex&trade; 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/po-3012/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
+| Hostless JTAG Attached | Agilex&trade; 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
+|SoC | Agilex&trade; 3 |On-device HPS |DDR |M2M | agx3_soc_m2m<br> | [Agilex&trade; 3 FPGA and SoC C-Series Development Kit (DK-A3W135BM16AEA)](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit) |
+|SoC | Agilex&trade; 5 |On-device HPS |DDR |M2M and S2M | agx5_soc_m2m<br>agx5_soc_s2m | [Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
+| SoC | Agilex&trade; 7 | On-device HPS | DDR | M2M and S2M | agx7_soc_m2m<br>agx7_soc_s2m | [Agilex&trade; 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)](https://www.altera.com/products/devkit/po-3013/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile) |
 |SoC | Arria® 10 |On-device HPS |DDR |M2M and S2M | a10_soc_m2m<br>a10_soc_s2m | [Arria® 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S)](https://www.altera.com/products/devkit/po-3006/arria-10-sx-soc-development-kit) |
 
 \*For the **Design Example Identifier** column, these entries are the value to use with the FPGA AI Suite Design Example Utility (`dla_build_example_design.py`) command to build the design example
@@ -49,9 +49,9 @@ The following is a comprehensive list of the available FPGA AI Suite Design Exam
 
 **Direct** Data is streamed directly in and out of the FPGA on-chip memory.
 
-# 3.0 Shared Design Example Components
+## 3.0 Shared Design Example Components
 
-## 3.1. FPGA AI Suite Design Example Utility
+### 3.1. FPGA AI Suite Design Example Utility
 
 The main entry point into the example design build system is the FPGA AI Suite design example utility (`dla_build_example_design.py`). This utility coordinates different aspects of building a design example, from the initial project configuration to extracting area metrics after a compile completes. With this utility, you can create bitstreams from custom AI Suite IP architecture files and with a configurable number of instances.
 
@@ -59,7 +59,7 @@ The main entry point into the example design build system is the FPGA AI Suite d
 
 To use the FPGA AI Suite design example build utility, ensure that your local development environment has been setup according to the steps in ["Installing FPGA AI Suite Compile and IP Generation Tools" in FPGA AI Suite Handbook](https://docs.altera.com/r/docs/863373/2026.1.1/fpga-ai-suite-handbook/installing-the-fpga-ai-suite-compiler-and-ip-generation-tools).
 
-### 3.1.1. The `dla_build_example_design.py` Command
+#### 3.1.1. The `dla_build_example_design.py` Command <span id="311-the-dla_build_example_designpy-command"/>
 
 The FPGA AI Suite design example utility (`dla_build_example_design.py`) configures and compiles the bitstreams for the FPGA AI Suite design examples. The command has the following basic syntax:
 
@@ -69,7 +69,7 @@ dla_build_example_design.py [--logfile logfile] [--debug] [action]
 
 where [action] is one of the following actions:
 
-#### Table 4. Design Example Utility Actions
+##### Table 4. Design Example Utility Actions
 
 | Action | Description |
 |--------|-------------|
@@ -83,7 +83,7 @@ Some of the command actions have different additional required and optional para
 
 By default, the `dla_build_example_design.py` command always instructs the `dla_create_ip` command to create licensed IP. If no license can be found, inference-limited, unlicensed RTL is generated. The build log indicates if the IP is licensed or unlicensed. For more information about licensed and unlicensed IP, refer to ["The --unlicensed/--licensed Options" in FPGA AI Suite IP Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/863373/2025-3/ip-generation-utility-outputs.html).
 
-#### Getting `dla_build_example_design.py` Command Help
+##### Getting `dla_build_example_design.py` Command Help
 
 For general help with the command and to see the list of available actions, run the following command:
 
@@ -97,7 +97,7 @@ For help with a command actions and to the list of available options and argumen
 dla_build_example_design.py action --help
 ```
 
-#### Command Logging and Debugging
+##### Command Logging and Debugging
 
 By default, the FPGA AI Suite design example utility logs its output to a set location in the (default) `build_platform` directory. Override this location by specifying the `--logfile` *logfile* option.
 
@@ -105,7 +105,7 @@ For extra debugging output, specify the `--debug` option.
 
 Both the logging and debugging options must be specified before the command action.
 
-### 3.1.2. Listing Available FPGA AI Suite Design Examples
+#### 3.1.2. Listing Available FPGA AI Suite Design Examples
 
 To list the available FPGA AI Suite design examples, run the following command:
 
@@ -117,7 +117,7 @@ This command shows the design example identifiers (used with the build action of
 
 A list of the design examples and their identifiers is also available in [FPGA AI Suite Design Examples Properties Overview](#table-3-fpga-ai-suite-design-examples-properties-overview).
 
-### 3.1.3. Building FPGA AI Suite Design Examples
+#### 3.1.3. Building FPGA AI Suite Design Examples
 
 To build FPGA AI Suite design examples, specify the build option of the design example utility.
 
@@ -129,7 +129,7 @@ dla_build_example_design.py build \
 <architecture file>
 ```
 
-For example, use the following command to build the Agilex™ 7 PCIe-based design example that targets the **DE10-Agilex-B2E2** board using the AGX7_Generic architecture:
+For example, use the following command to build the Agilex&trade; 7 PCIe-based design example that targets the **DE10-Agilex-B2E2** board using the AGX7_Generic architecture:
 
 ```
 dla_build_example_design.py build \
@@ -167,7 +167,7 @@ This build directory will contain the bitstreams to program the target FPGA devi
   - For OFS-based designs, `.gbs` files.
   - For other designs, `.sof` and `.rbf` files.
 
-#### 3.1.3.1. Staging FPGA AI Suite Design Example Builds
+##### 3.1.3.1. Staging FPGA AI Suite Design Example Builds
 
 The FPGA AI Suite design example utility supports staged builds via the `--skip-compile` option. When you specify this option, the utility creates the build folder and prepares the Quartus Prime or Open FPGA Stack (OFS) project but does not run compilation.
 
@@ -208,7 +208,7 @@ bash build_project.sh
 
 For both design example compilation scripts, the current working directory must be the `hw/` directory.
 
-#### 3.1.3.2. WSL 2 FPGA AI Suite Design Example Builds
+##### 3.1.3.2. WSL 2 FPGA AI Suite Design Example Builds
 
 Staged builds allow the build utility to support hybrid Windows/Linux compilation in a WSL 2 environment on a Windows system. In a WSL 2 environment, FPGA AI Suite is installed in the WSL 2 Linux guest operating system while Quartus Prime is installed in the Windows host operating system.
 
@@ -222,11 +222,11 @@ When you run the `dla_build_example_design.py` build command, the WSL 2 flow is 
 
 **Important:** If you specify a build directory in a WSL 2 environment with the `--output-dir` options, that build directory must be a relative path. This requirement is due to a limitation in how the WSL 2 environment maps paths between the Linux guest and Windows.
 
-## 3.2. Example Architecture Bitstream Files
+### 3.2. Example Architecture Bitstream Files
 
 The FPGA AI Suite provides example Architecture Files and bitstreams for the design examples. The files are located in the FPGA AI Suite installation directory.
 
-## 3.3. Design Example Software Components
+### 3.3. Design Example Software Components
 
 The design examples contain a sample software stack for the runtime flow.
 
@@ -246,7 +246,7 @@ An Architecture File describes the FPGA AI Suite IP architecture to the compiler
 
 The runtime flow accepts the `CompiledNetwork.bin` file as the input network along with the image data files.
 
-### Figure 1. Software Stacks for FPGA AI Suite Inference
+#### Figure 1. Software Stacks for FPGA AI Suite Inference
 
 ![alt text](../../doc_modules/images/image.png)
 
@@ -259,7 +259,7 @@ Instructions for these steps are provided in the sections for each design exampl
 
 To run inference through the OpenVINO Toolkit on the FPGA, set the OpenVINO device configuration flag (used by the heterogeneous Plugin) to `FPGA` or `HETERO:FPGA,CPU`.
 
-### 3.3.1. OpenVINO FPGA Runtime Overview
+#### 3.3.1. OpenVINO FPGA Runtime Overview
 
 The purpose of the runtime front end is as follows:
 
@@ -296,7 +296,7 @@ Some of the responsibilities of the OpenVINO FPGA plugin are as follows:
   - Converting the memory layout of input/output data
   - Converting the numeric precision of input/output data
 
-### 3.3.2. OpenVINO FPGA Runtime Plugin
+#### 3.3.2. OpenVINO FPGA Runtime Plugin
 
 The FPGA runtime plugin uses the OpenVINO Inference Engine Plugin API.
 
@@ -332,7 +332,7 @@ The source files are located under `runtime/plugin`. The three main components o
 
 * In asynchronous mode, executes the stages on multiple threads that are shared across all inference request instances so that multiple batch jobs are pipelined, and the FPGA is always active.
 
-### 3.3.3. FPGA AI Suite Runtime
+#### 3.3.3. FPGA AI Suite Runtime
 
 The FPGA AI Suite runtime implements lower-level classes and functions that interact with the memory-mapped device (MMD). The MMD is responsible for communicating requests to the driver, and the driver connects to the BSP, and ultimately to the FPGA AI Suite IP instance or instances.
 
@@ -370,9 +370,9 @@ The runtime source files are located under `runtime/coredla_device`. The three m
 
 * Provides `ReadOutputFeatureFromDdr` function to transfer output data from DDR. Must be called after inference for this batch is completed.
 
-### 3.3.4. FPGA AI Suite Custom Platform
+#### 3.3.4. FPGA AI Suite Custom Platform
 
-#### **Figure 2. Overview of FPGA AI Suite MMD Runtime**
+##### **Figure 2. Overview of FPGA AI Suite MMD Runtime**
 
 ![alt text](../../doc_modules/images/image-1.png)
 
@@ -387,14 +387,14 @@ Any implementation of a runtime for the FPGA AI Suite must support the following
 * Read/write 32-bit register values in the IP control-and-status register (CSR)
 * Transfer bulk data between the host and device
 
-### 3.3.5. Memory-Mapped Device (MMD) Driver
+#### 3.3.5. Memory-Mapped Device (MMD) Driver
 
 The FPGA AI Suite runtime MMD software uses a driver to access and interact with the FPGA device. To integrate the FPGA AI Suite IP into your design on your platform, the MMD layer must interface with the hardware using the appropriate drivers (such as OPAE, UIO, or a custom driver). For example, the PCIe-based design example uses the drivers provided by the OpenCL board support package (BSP) for the Terasic DE10-Agilex Development Board.
 
 If your board vendor provides a BSP, you can use the MMD Wrapper to interface the BSP with the FPGA AI Suite IP. Review the following sections for examples of adapting a vendor-provided BSP to use with the FPGA AI Suite IP:
 
 * [Terasic DE10-Agilex Development Board BSP Example](#337-board-support-package-bsp-overview)
-* [Agilex™ 7 PCIe-Attach OFS-based BSP Example](#3372-agilex-7-pcie-attach-ofs-based-bsp-example)
+* [Agilex&trade; 7 PCIe-Attach OFS-based BSP Example](#3372-agilex-7-pcie-attach-ofs-based-bsp-example)
 
 You can create a custom BSP for your board, but that process can be complex and can require more work.
 
@@ -402,17 +402,17 @@ The FPGA AI Suite runtime MMD software uses a driver to access and interact with
 
 The source files for the MMD driver are provided in `runtime/coredla_device/mmd`. The source files contain classes for managing and accessing the FPGA device by using driver-supplied functions for reading/writing to CSR, reading/writing to DDR, and handling kernel interrupts.
 
-#### Obtaining BSP Drivers
+##### Obtaining BSP Drivers
 
 Contact your FPGA board vendor for information about the BSP for your FPGA board.
 
-#### Obtaining the OPAE Drivers
+##### Obtaining the OPAE Drivers
 
 Contact your FPGA board vendor for information about the OPAE driver for your FPGA board.
 
 For the FPGA AI Suite OFS for PCIe attach design example, the OPAE driver is installed when you follow the steps in [Getting Started with Open FPGA Stack (OFS) for PCIe-Attach Design Examples](https://altera-fpga.github.io/rel-26.1/ed-ai-suite/agilex7/ofs/ofs_pcie_getting_started.md).
 
-### 3.3.6. FPGA AI Suite Runtime MMD API
+#### 3.3.6. FPGA AI Suite Runtime MMD API
 
 This section describes board-level functions that are defined in the `mmd_wrapper.cpp` file. Your implementation of the functions in the `mmd_wrapper.cpp` file for your specific board may differ. For examples of these functions, refer to the provided MMD implementations under `$COREDLA_ROOT/runtime/coredla_device/mmd/`.
 
@@ -439,7 +439,7 @@ The `mmd_wrapper.cpp` file contains the following functions provided only with t
 * [dla_mmd_stream_controller_read](#the-dla_mmd_stream_controller_read-function)
 * [dla_mmd_stream_controller_write](#the-dla_mmd_stream_controller_write-function)
 
-#### The dla_mmd_get_max_num_instances Function
+##### The dla_mmd_get_max_num_instances Function <span id="the-dla_mmd_get_max_num_instances-function"/>
 
 Returns the maximum number of FPGA AI Suite IP instances that can be instantiated on the platform. In the FPGA AI Suite PCIe-based design examples, this number of IP instances that can be instantiated is the same as the number of external memory interfaces (for example, DDR memories).
 
@@ -448,7 +448,7 @@ Returns the maximum number of FPGA AI Suite IP instances that can be instantiate
 int dla_mmd_get_max_num_instances()
 ```
 
-#### The dla_mmd_get_ddr_size_per_instance Function
+##### The dla_mmd_get_ddr_size_per_instance Function <span id="the-dla_mmd_get_ddr_size_per_instance-function"/>
 
 Returns the maximum amount of external memory available to each FPGA AI Suite IP instance.
 
@@ -457,7 +457,7 @@ Returns the maximum amount of external memory available to each FPGA AI Suite IP
 uint64_t dla_mmd_get_ddr_size_per_instance()
 ```
 
-#### The dla_mmd_get_coredla_clock_freq Function
+##### The dla_mmd_get_coredla_clock_freq Function <span id="the-dla_mmd_get_coredla_clock_freq-function"/>
 
 Given the device handle, return the FPGA AI Suite IP PLL clock frequency in MHz. Return a negative value if there is an error.
 
@@ -468,7 +468,7 @@ In the PCIe-based design example, this value is determined by allowing a set amo
 double dla_mmd_get_coredla_clock_freq(int handle)
 ```
 
-#### The dla_mmd_get_ddr_clock_freq Function
+##### The dla_mmd_get_ddr_clock_freq Function <span id="the-dla_mmd_get_ddr_clock_freq-function"/>
 
 Returns the DDR clock frequency, in Mhz. Check the documentation from your board vendor to determine this value.
 
@@ -477,7 +477,7 @@ Returns the DDR clock frequency, in Mhz. Check the documentation from your board
 double dla_mmd_get_ddr_clock_freq()
 ```
 
-#### The dla_mmd_csr_read Function
+##### The dla_mmd_csr_read Function <span id="the-dla_mmd_csr_read-function"/>
 
 Performs a control status register (CSR) read for a given instance of the FPGA AI Suite IP at a given address. The result is stored in the data directory.
 
@@ -486,7 +486,7 @@ Performs a control status register (CSR) read for a given instance of the FPGA A
 int dla_mmd_csr_read(int handle, int instance, uint64_t addr, uint32_t *data)
 ```
 
-#### The dla_mmd_csr_write Function
+##### The dla_mmd_csr_write Function <span id="the-dla_mmd_csr_write-function"/>
 
 Performs a control status register (CSR) write for a given instance of the FPGA AI Suite IP at a given address.
 
@@ -495,7 +495,7 @@ Performs a control status register (CSR) write for a given instance of the FPGA 
 int dla_mmd_csr_write(int handle, int instance, uint64_t addr, const uint32_t *data)
 ```
 
-#### The dla_mmd_ddr_read Function
+##### The dla_mmd_ddr_read Function <span id="the-dla_mmd_ddr_read-function"/>
 
 Performs an external memory read for a given instance of the FPGA AI Suite IP at a given address. The result is stored in the data directory.
 
@@ -504,7 +504,7 @@ Performs an external memory read for a given instance of the FPGA AI Suite IP at
 int dla_mmd_ddr_read(int handle, int instance, uint64_t addr, uint64_t length, void *data)
 ```
 
-#### The dla_mmd_ddr_write Function
+##### The dla_mmd_ddr_write Function <span id="the-dla_mmd_ddr_write-function"/>
 
 Performs an external memory write for a given instance of the FPGA AI Suite IP at a given address.
 
@@ -513,7 +513,7 @@ Performs an external memory write for a given instance of the FPGA AI Suite IP a
 int dla_mmd_ddr_write(int handle, int instance, uint64_t addr, uint64_t length, const void *data)
 ```
 
-#### The dla_is_stream_controller_valid Function
+##### The dla_is_stream_controller_valid Function <span id="the-dla_is_stream_controller_valid-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -524,9 +524,9 @@ Queries the streaming controller device to see if it is valid.
 bool dla_is_stream_controller_valid(int handle, int instance)
 ```
 
-For more information about the stream controller module, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the stream controller module, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-#### The dla_mmd_stream_controller_read Function
+##### The dla_mmd_stream_controller_read Function <span id="the-dla_mmd_stream_controller_read-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -537,9 +537,9 @@ Reads an incoming message from the streaming controller.
 int dla_mmd_stream_controller_read(int handle, int instance, uint64_t addr, uint64_t length, void* data)
 ```
 
-For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-#### The dla_mmd_stream_controller_write Function
+##### The dla_mmd_stream_controller_write Function <span id="the-dla_mmd_stream_controller_write-function"/>
 
 Optional. Required if `STREAM_CONTROLLER_ACCESS` is defined.
 
@@ -550,9 +550,9 @@ Writes an outgoing message from the streaming controller.
 int dla_mmd_stream_controller_write(int handle, int instance, uint64_t addr, uint64_t length, const void* data)
 ```
 
-For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](todo).
+For more information about the streaming controller device, refer to [[SOC] Stream Controller Communication Protocol](https://altera-fpga.github.io/rel-26.3/ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example/#911-stream-controller-communication-protocol).
 
-### 3.3.7. Board Support Package (BSP) Overview
+#### 3.3.7. Board Support Package (BSP) Overview
 
 Every FPGA platform consists of the FPGA fabric and the hard IP that surrounds it. For example, an FPGA platform might provide an external memory interface as hard IP to provide access to external DDR memory. Soft logic that is synthesized on the FPGA fabric needs to be able to communicate with the hard IP blocks, and the implementation details are typically platform-specific.
 
@@ -592,13 +592,13 @@ The BSPs available for the boards supported by the FPGA AI Suite design example 
 
 [Open FPGA Stack (OFS) documentation.](https://ofs.github.io/ofs-2025.1-1/)
 
-#### 3.3.7.1. Terasic DE10-Agilex™ Development Board BSP Example
+##### 3.3.7.1. Terasic DE10-Agilex&trade; Development Board BSP Example <span id="3371-terasic-de10-agilex-development-board-bsp-example"/>
 
-For the Agilex™ 7 PCIe-based design example on the Terasic DE10-Agilex Development Board, the BSP provided by Terasic is adapted to work with the FPGA AI Suite IP. The Terasic-provided BSP is OpenCL™-based.
+For the Agilex&trade; 7 PCIe-based design example on the Terasic DE10-Agilex Development Board, the BSP provided by Terasic is adapted to work with the FPGA AI Suite IP. The Terasic-provided BSP is OpenCL&trade;-based.
 
 The following diagram shows the high-level interactions between the FPGA interface IPs on the platform, and the a custom OpenCL kernel. The different colors in the diagram indicate different clock domains.
 
-##### Figure 3. Terasic BSP with OpenCL Kernel
+###### Figure 3. Terasic BSP with OpenCL Kernel
 
 ![alt text](../../doc_modules/images/image-2.png)
 
@@ -606,7 +606,7 @@ The PCIe hard IP can read/write to the DDR4 external memory interface (EMIF) via
 
 The following diagram hows how the Terasic DE10-Agilex Development Board BSP can be adapted to support the FPGA AI Suite IP.
 
-##### Figure 4. Terasic BSP With FPGA AI Suite IP
+###### Figure 4. Terasic BSP With FPGA AI Suite IP
 
 ![alt text](../../doc_modules/images/image-3.png)
 
@@ -614,13 +614,13 @@ Platform Designer automatically adds clock-domain crossings between Avalon memor
 
 For a custom platform, consider following a similar approach of modifying the BSP provided by the vendor to integrate in the FPGA AI Suite IP.
 
-#### 3.3.7.2. Agilex™ 7 PCIe-Attach OFS-based BSP Example
+##### 3.3.7.2. Agilex&trade; 7 PCIe-Attach OFS-based BSP Example <span id="3372-agilex-7-pcie-attach-ofs-based-bsp-example"/>
 
 For OFS-based devices, the BSP consists of a platform-specific FPGA interface manager (FIM) and a platform-agnostic accelerator functional unit (AFU).
 
-The FPGA AI Suite OFS for PCIe attach design example supports Agilex™ 7 PCIe Attach OFS.
+The FPGA AI Suite OFS for PCIe attach design example supports Agilex&trade; 7 PCIe Attach OFS.
 
-You can obtain the source files needed to build a Agilex™ 7 PCIe Attach FIM or obtain prebuillt FIMs for some boards from [OFS Agilex™ 7 PCIe Attach FPGA Development Directory in GitHub](https://github.com/OFS/ofs-agx7-pcie-attach).
+You can obtain the source files needed to build a Agilex&trade; 7 PCIe Attach FIM or obtain prebuillt FIMs for some boards from [OFS Agilex&trade; 7 PCIe Attach FPGA Development Directory in GitHub](https://github.com/OFS/ofs-agx7-pcie-attach).
 
 The AFU wraps the FPGA AI Suite IP and must meet the following general requirements:
 
@@ -644,5 +644,5 @@ If you are creating your own FPGA AI Suite AFU, consider starting with an AFU ex
 
 * [Direct memory access (DMA) AFU example on GitHub](https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types/01_pim_ifc/dma)
 * [oneAPI accelerator support package (ASP) on GitHub](https://github.com/OFS/oneapi-asp)
-* [Agilex™ 7 PCIe Attach OFS documentation](https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach/)
-* [Agilex™ 7 PCIe Attach OFS Workload Development Guide](https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/)
+* [Agilex&trade; 7 PCIe Attach OFS documentation](https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach/)
+* [Agilex&trade; 7 PCIe Attach OFS Workload Development Guide](https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/)
