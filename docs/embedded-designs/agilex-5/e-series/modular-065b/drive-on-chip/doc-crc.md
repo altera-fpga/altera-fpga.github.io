@@ -68,13 +68,13 @@
 
 This example design demonstrates:
 
-* [ROS 2](https://www.ros.org/) running on the Hard Processor System (HPS) in a Docker container.
+* [ROS 2] running on the Hard Processor System (HPS) in a Docker container.
 * Embedded real-time 6-Axis motor control in the FPGA fabric.
-* Robot control leveraging [ROS 2](https://www.ros.org/), [MoveIt2](https://moveit.ai/) and integration with Drive-on-Chip FPGA IP.
+* Robot control leveraging [ROS 2], [MoveIt2] and integration with Drive-on-Chip FPGA IP.
 
 <br>
 
-The Robot Operating System (ROS) is a set of software libraries and tools that help you build robot applications. In this example design we demonstrate a [ROS 2](https://www.ros.org/) based, 6-axis robot controller running on the Agilex™ 5 FPGA E-Series Modular Development Kit. Motor drives and control is handled by a [6-axis Drive-on-Chip design](https://github.com/altera-fpga/agilex-ed-drive-on-chip/tree/main/HPS_NIOSVg_DoC_3x2_axis) integrated with ROS 2 through a [ROS Control hardware interface](https://github.com/altera-fpga/altera-ros2/tree/main/fpga_doc_control_driver). [MoveIt2](https://moveit.ai/) is used to provide path planning capabilities along with collision avoidance and scene mapping. A basic [MoveIt client](https://github.com/altera-fpga/altera-ros2/tree/main/examples/moveit_demo_client) is provided which employs a simulated [UFACTORY Lite 6 robot arm](https://www.ufactory.cc/lite-6-collaborative-robot/).
+The Robot Operating System (ROS) is a set of software libraries and tools that help you build robot applications. In this example design we demonstrate a [ROS 2] based, 6-axis robot controller running on the Agilex™ 5 FPGA E-Series Modular Development Kit. Motor drives and control is handled by a [6-axis Drive-on-Chip design] integrated with ROS 2 through a [ROS Control hardware interface]. [MoveIt2] is used to provide path planning capabilities along with collision avoidance and scene mapping. A basic [MoveIt client] is provided which employs a simulated [UFACTORY Lite 6 robot arm].
 
 <center>
 
@@ -100,7 +100,7 @@ The Robot Operating System (ROS) is a set of software libraries and tools that h
 * Host PC
   * Linux OS
   * Serial terminal
-  * [Docker](https://docs.docker.com/engine/install/)
+  * [Docker]
   * Altera® Quartus® Prime Pro Edition Version 26.1 Programmer and Tools
 
 ## Getting Started
@@ -109,7 +109,7 @@ There are 3 main components to this example design which are described below.
 
 #### FPGA Drive-on-Chip Design
 
-This example uses the [6-axis Drive-on-Chip design](https://github.com/altera-fpga/agilex-ed-drive-on-chip/tree/main/HPS_NIOSVg_DoC_3x2_axis) variant for FPGA based motor control. See [HERE](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/doc-crc/hw-funct-descr/) for more information on the design.
+This example uses the [6-axis Drive-on-Chip design] variant for FPGA based motor control. See [HERE](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/doc-crc/hw-funct-descr/) for more information on the design.
 
 #### Hard Processor System (HPS) Linux Image
 
@@ -117,7 +117,7 @@ A custom Linux image is provided to support the Drive-on-Chip FPGA design which 
 
 #### ROS 2 Docker Image
 
-A Docker build script is provided in the [Altera ROS 2](https://github.com/altera-fpga/altera-ros2) repository in order to build a Docker image with the required software components to run this example. The Docker image is run on the HPS and also the host PC if visualizing the robot arm.
+A Docker build script is provided in the [Altera ROS 2] repository in order to build a Docker image with the required software components to run this example. The Docker image is run on the HPS and also the host PC if visualizing the robot arm.
 
 ### Prebuilt Binaries
 
@@ -127,8 +127,8 @@ Prebuilt binaries are provided to help get the example design running quickly. Y
 
 | Description | Links |
 | --- | --- |
-| Linux Image | [wic.gz](https://github.com/altera-fpga/agilex-ed-drive-on-chip/releases/download/rel-crc-26.1/core-image-minimal-agilex5_mk_a5e065bb32aea.rootfs.wic.gz), [wic.bmap](https://github.com/altera-fpga/agilex-ed-drive-on-chip/releases/download/rel-crc-26.1/core-image-minimal-agilex5_mk_a5e065bb32aea.rootfs.wic.bmap) |
-| QSPI Image | [top.hps.jic](https://github.com/altera-fpga/agilex-ed-drive-on-chip/releases/download/rel-crc-26.1/top.hps.jic) |
+| Linux Image | [wic.gz], [wic.bmap] |
+| QSPI Image | [top.hps.jic] |
 
 </center>
 
@@ -350,9 +350,9 @@ The resulting Docker image includes the Altera® ROS 2 packages and examples pre
 
 ### Run The Example MoveIt Client
 
-We will now deploy an instance of the example [MoveIt client](https://github.com/altera-fpga/altera-ros2/tree/main/examples/moveit_demo_client) in a container on the HPS using the image we built previously. The [MoveIt client](https://github.com/altera-fpga/altera-ros2/tree/main/examples/moveit_demo_client) is written in C++ and simply generates random pose goals for a given robot description before attempting to plan and execute a trajectory using the relevant `MoveGroup`. The client makes use of the [`MoveGroupInterface`](https://docs.ros.org/en/noetic/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html) class making it compatible with various robot arms. In this example we will be launching an instance to control a simulated [UFACTORY Lite 6 robot arm](https://www.ufactory.cc/lite-6-collaborative-robot/).
+We will now deploy an instance of the example [MoveIt client] in a container on the HPS using the image we built previously. The [MoveIt client] is written in C++ and simply generates random pose goals for a given robot description before attempting to plan and execute a trajectory using the relevant `MoveGroup`. The client makes use of the [`MoveGroupInterface`](https://docs.ros.org/en/noetic/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html) class making it compatible with various robot arms. In this example we will be launching an instance to control a simulated [UFACTORY Lite 6 robot arm].
 
-ROS uses Python based `launch` files to bring up the necessary services and nodes for a given use-case. In this case we will be using the [lite6_moveit_demo.launch.py](https://github.com/altera-fpga/altera-ros2/blob/main/examples/moveit_demo_client/launch/lite6_moveit_demo.launch.py) launch file which intializes the required controllers, publishers and move groups along with our client application. The result is a fully simulated robot controller implementation with low-level drives handled by the FPGA through the Altera® Drive-on-Chip IP and high-level functionality provided by ROS and MoveIt running on the HPS.
+ROS uses Python based `launch` files to bring up the necessary services and nodes for a given use-case. In this case we will be using the [lite6_moveit_demo.launch.py] launch file which intializes the required controllers, publishers and move groups along with our client application. The result is a fully simulated robot controller implementation with low-level drives handled by the FPGA through the Altera® Drive-on-Chip IP and high-level functionality provided by ROS and MoveIt running on the HPS.
 
 Run the following command on the HPS to start a container passing through the Drive-on-Chip UIO devices used for motor control:
 
@@ -386,9 +386,9 @@ Upon successful initialization you should see a stream of messages similar to th
 
 In order to visualize what is happening behind the scenes you can use a tool called RViz on your host PC.
 
-For the purposes of this example we will be running RViz in a Docker container using the `altera-ros2` image built earlier. For this we need our Docker container to have access to the display server on the host in order to load a graphical application. To make this easier it is recommended to use [Rocker](https://github.com/osrf/rocker).
+For the purposes of this example we will be running RViz in a Docker container using the `altera-ros2` image built earlier. For this we need our Docker container to have access to the display server on the host in order to load a graphical application. To make this easier it is recommended to use [Rocker].
 
-* Follow the official [installation instructions](https://github.com/osrf/rocker#installation) to install [Rocker](https://github.com/osrf/rocker)
+* Follow the official [installation instructions](https://github.com/osrf/rocker#installation) to install [Rocker]
 * Once installed run the following command to start RViz
 
 ```bash

@@ -289,6 +289,7 @@ nav:
         - TSN Examples:
           - HPS TSN RGMII System Example Design User Guide: embedded-designs/agilex-5/e-series/premium-065a/tsn/rgmii-hps/ug-tsn-rgmii-hps-pdk-065a.md
           - HPS TSN RGMII HVIO System Example Design User Guide: embedded-designs/agilex-5/e-series/premium-065a/tsn/rgmii-hvio/ug-tsncfg2-agx5e-pdk-rgmii-hvio-065a.md
+        - PIO-based interrupt Example Design: embedded-designs/agilex-5/e-series/premium-065a/PIO_based_interrupt/PIO-based_interrupt_user_guide.md
       - E-Series 065B Modular Development Kit (ES):
         - FPGA AI Suite Hostless JTAG Example Design: ed-ai-suite/agilex5/hostless_jtag/hostless_jtag_design_example.md
         - FPGA AI Suite SoC Design Example: ed-ai-suite/agilex5/soc/fpga_ai_suite_soc_design_example.md
