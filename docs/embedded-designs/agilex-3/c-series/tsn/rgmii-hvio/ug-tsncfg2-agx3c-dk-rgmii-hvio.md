@@ -256,7 +256,7 @@ rm -rf agilex3_soc_devkit_ghrd && mkdir agilex3_soc_devkit_ghrd && cd agilex3_so
 wget https://github.com/altera-fpga/agilex3c-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a3w135bm16aea-tsn-dc-tsn-rgmii-hvio.zip
 unzip dk-a3w135bm16aea-tsn-dc-tsn-rgmii-hvio.zip
 rm -f dk-a3w135bm16aea-tsn-dc-tsn-rgmii-hvio.zip
-make make tsn_rgmii_hvio-build
+make tsn_rgmii_hvio-build
 ```
 
 The following files are created:
@@ -271,7 +271,7 @@ make tsn_cfg2-install-core-rbf
 
 The following file is created:
 
-* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/ghrd.rbf`
+* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/tsn_rgmii_hvio.core.rbf`
 
 #### Software Compilation Flow
 
@@ -380,7 +380,7 @@ quartus_pgm -c 1 -m jtag -o "pvi;tsn_rgmii_hvio.hps.jic"
 
 <h5>For Prebuilt:</h5>
 
-- Download SD card image from the prebuilt binaries [https://releases.rocketboards.org/2026.08/tsn-rgmii-hvio/agilex3_tsn-rgmii-hvio/sdimage.tar.gz](https://releases.rocketboards.org/2026.08/tsn-rgmii-hvio/agilex3_tsn-rgmii-hvio/sdimage.tar.gz) and extract the archive, obtaining the file `gsrd-console-image-agilex3_devkit.wic`.
+- Download SD card image from the prebuilt binaries [https://releases.rocketboards.org/2026.08/tsn-rgmii-hvio/agilex3_tsn-rgmii-hvio/sdimage.tar.gz](https://releases.rocketboards.org/2026.08/tsn-rgmii-hvio/agilex3_tsn-rgmii-hvio/sdimage.tar.gz) and extract the archive, obtaining the file `gsrd-console-image-agilex3.rootfs.wic`.
 
 <h5>For compiled image:</h5>
 
@@ -391,7 +391,7 @@ The following relevant files are created in $TOP_FOLDER/agilex3_soc_devkit_ghrd/
 
 
 ##### Write SD Card
-1\. Write the gsrd-console-image-agilex3\_devkit.wic. SD card image to the micro SD card using the included USB writer in the host computer:
+1\. Write the gsrd-console-image-agilex3.rootfs.wic. SD card image to the micro SD card using the included USB writer in the host computer:
 
 * On Linux, use the `dd` utility as shown next:
 
@@ -400,12 +400,12 @@ The following relevant files are created in $TOP_FOLDER/agilex3_soc_devkit_ghrd/
 cat /proc/partitions
 # This will return for example /dev/sdx
 # Use dd to write the image in the corresponding device
-sudo dd if=gsrd-console-image-agilex3_devkit.wic of=/dev/sdx bs=1M
+sudo dd if=gsrd-console-image-agilex3.rootfs.wic of=/dev/sdx bs=1M
 # Flush the changes to the SD card
 sync
 ```
 
-* On Windows, use the Win32DiskImager program. For this, first rename the extension of gsrd-console-image-agilex3\_devkit.wic to an **.img** file (sdcard.img for example) and write the image as shown in the next figure:
+* On Windows, use the Win32DiskImager program. For this, first rename the extension of gsrd-console-image-agilex3.rootfs.wic to an **.img** file (sdcard.img for example) and write the image as shown in the next figure:
 
 ![](images/win32diskimager.png)
 
