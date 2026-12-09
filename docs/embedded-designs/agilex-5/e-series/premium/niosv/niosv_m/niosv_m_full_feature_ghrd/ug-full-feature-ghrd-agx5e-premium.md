@@ -157,23 +157,101 @@ The following components are used in this design:
 - Address Span Extender IP
 
 ### Nios® V/m Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|512KB|On-Chip Memory II IP|To store application|
-  |0x0009_0040|64|Avalon I2C (Host) IP|To communicate through I2C|
-  |0x0009_0080|64|Mailbox Client IP|To communicate with SDM|
-  |0x0009_00c0|32|SPI (4 Wire Serial) IP|To communicate through SPI|
-  |0x0009_00e0|32|Interval Timer IP|To produce a periodic interrupt once every second|
-  |0x0009_0100|32|MSGDMA IP|To offload data transfer operation from processor|
-  |0x0009_0120|16|Parallel Input/Output IP 0|To toggle LED connection on board|
-  |0x0009_0130|16|MSGDMA IP Descriptor Agent Interface|To support extended descriptors|
-  |0x0009_0140|8|System ID|Hardware configuration system ID (0xa5)|
-  |0x0009_0150|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x000c_0000|256KB|LPDDR4 EMIF|To store data through Address Span Extender IP|
-  |0x0010_0000|1MB|Destination RAM|The destination memory for MSGDMA IP data transfer|
-  |0x0020_0000|1MB|Source RAM|The source data for MSGDMA IP data transfer|
-  |0x0030_0000|16|Parallel Input/Output IP 1|To receive input from pushbutton on board|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>512KB</td>
+    <td>On-Chip Memory II IP</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0009_0040</td>
+    <td>64</td>
+    <td>Avalon I2C (Host) IP</td>
+    <td>To communicate through I2C</td>
+  </tr>
+  <tr>
+    <td>0x0009_0080</td>
+    <td>64</td>
+    <td>Mailbox Client IP</td>
+    <td>To communicate with SDM</td>
+  </tr>
+  <tr>
+    <td>0x0009_00c0</td>
+    <td>32</td>
+    <td>SPI (4 Wire Serial) IP</td>
+    <td>To communicate through SPI</td>
+  </tr>
+  <tr>
+    <td>0x0009_00e0</td>
+    <td>32</td>
+    <td>Interval Timer IP</td>
+    <td>To produce a periodic interrupt once every second</td>
+  </tr>
+  <tr>
+    <td>0x0009_0100</td>
+    <td>32</td>
+    <td>MSGDMA IP</td>
+    <td>To offload data transfer operation from processor</td>
+  </tr>
+  <tr>
+    <td>0x0009_0120</td>
+    <td>16</td>
+    <td>Parallel Input/Output IP 0</td>
+    <td>To toggle LED connection on board</td>
+  </tr>
+  <tr>
+    <td>0x0009_0130</td>
+    <td>16</td>
+    <td>MSGDMA IP Descriptor Agent Interface</td>
+    <td>To support extended descriptors</td>
+  </tr>
+  <tr>
+    <td>0x0009_0140</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0xa5)</td>
+  </tr>
+  <tr>
+    <td>0x0009_0150</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x000c_0000</td>
+    <td>256KB</td>
+    <td>LPDDR4 EMIF</td>
+    <td>To store data through Address Span Extender IP</td>
+  </tr>
+  <tr>
+    <td>0x0010_0000</td>
+    <td>1MB</td>
+    <td>Destination RAM</td>
+    <td>The destination memory for MSGDMA IP data transfer</td>
+  </tr>
+  <tr>
+    <td>0x0020_0000</td>
+    <td>1MB</td>
+    <td>Source RAM</td>
+    <td>The source data for MSGDMA IP data transfer</td>
+  </tr>
+  <tr>
+    <td>0x0030_0000</td>
+    <td>16</td>
+    <td>Parallel Input/Output IP 1</td>
+    <td>To receive input from pushbutton on board</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

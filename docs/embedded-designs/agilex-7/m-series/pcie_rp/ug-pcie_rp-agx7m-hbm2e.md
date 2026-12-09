@@ -74,15 +74,55 @@ The pre-build binaries [Agilex-7_M-series_Rtile_artifacts.zip](https://github.co
 |0xA0000000      |2M            |PCIe HIP Reconfig|Avalon MM Slave of PCIe HIP Reconfiguration port|
 
 #### HPS LWH2F Memory Map
-| Address Offset | Size (Bytes) | Peripheral      | Remarks         |
-|----------------|--------------|-----------------|-----------------|
-|0xF9000000      |8             |System ID        |Hardware configuration system ID|
-|0xF9000200      |16            |CCT              |	Cache Coherent Translator |
-|0xF9010000      |16k           |CS               |Avalon MM Slave of PCIe Configuration Slave port (14b address space)|
-|0xF9018000      |128           |MSI-to-GIC Vector||
-|0xF9018080      |16            |MSI-to-GIC CSR   |Avalon MM Slave of MSI-to-GIC CSR port|
-|0xF90180A0      |32            |Performance Counter|Hardware timer for benchmarking purposes|
-|0xF90180C0      |1k           |AVMM CS Cpl TimeOut & System level Reg. map |Error registers along with Timeout values |
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Remarks</th>
+  </tr>
+  <tr>
+    <td>0xF9000000</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID</td>
+  </tr>
+  <tr>
+    <td>0xF9000200</td>
+    <td>16</td>
+    <td>CCT</td>
+    <td>Cache Coherent Translator</td>
+  </tr>
+  <tr>
+    <td>0xF9010000</td>
+    <td>16k</td>
+    <td>CS</td>
+    <td>Avalon MM Slave of PCIe Configuration Slave port (14b address space)</td>
+  </tr>
+  <tr>
+    <td>0xF9018000</td>
+    <td>128</td>
+    <td colspan="2">MSI-to-GIC Vector</td>
+  </tr>
+  <tr>
+    <td>0xF9018080</td>
+    <td>16</td>
+    <td>MSI-to-GIC CSR</td>
+    <td>Avalon MM Slave of MSI-to-GIC CSR port</td>
+  </tr>
+  <tr>
+    <td>0xF90180A0</td>
+    <td>32</td>
+    <td>Performance Counter</td>
+    <td>Hardware timer for benchmarking purposes</td>
+  </tr>
+  <tr>
+    <td>0xF90180C0</td>
+    <td>1k</td>
+    <td>AVMM CS Cpl TimeOut & System level Reg. map</td>
+    <td>Error registers along with Timeout values</td>
+  </tr>
+</table>
 
 
 #### MCDMA BAM interface

@@ -102,12 +102,35 @@ The following components are used in this design:
 - Reset Source (Reset Release IP)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0008_0440|8|System ID|Hardware configuration system ID (0x0)|
-  |0x0008_0448|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x0400_0000|64MB|Opencore SDRAM|To store application|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0008_0440</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0x0)</td>
+  </tr>
+  <tr>
+    <td>0x0008_0448</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x0400_0000</td>
+    <td>64MB</td>
+    <td>Opencore SDRAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

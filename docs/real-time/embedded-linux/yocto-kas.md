@@ -75,7 +75,7 @@ To illustrate how these configurations can be practically applied, Altera® prov
 Yocto Project–based build system, managed via Kas. The example demonstrates how to define and integrate a dedicated
 **“layer”** that encapsulates real-time–oriented settings through `.yml` and `Kconfig` files.
 
-This meta-layer can be easily extended or combined with the **[HPS Linux Golden System Reference Design]**,
+This meta-layer can be easily extended or combined with the **[HPS Linux Golden System Reference Design](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/)**,
 ensuring a reproducible and maintainable workflow for embedded software development.
 
 Even if your system is built using Poky or other Yocto-derived distributions, the recommendations in this guide
@@ -94,13 +94,13 @@ verified release tags.
 
 | GSRD 2.0 version | Location | Commit ID/Tag |
 | ---------------------------------- | ---- | --- |
-| [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit]  | https://github.com/altera-fpga/meta-altera-rt  | [QPDS25.3.1_REL_GSRD_PR] |
-| [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit]  | https://github.com/altera-fpga/meta-altera-rt  | [QPDS26.1_REL_GSRD_PR] |
+| [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#build-gsrd-20-binaries)  | https://github.com/altera-fpga/meta-altera-rt  | [QPDS25.3.1_REL_GSRD_PR](https://github.com/altera-fpga/meta-altera-rt/tree/QPDS25.3.1_REL_GSRD_PR) |
+| [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#build-gsrd-20-binaries)  | https://github.com/altera-fpga/meta-altera-rt  | [QPDS26.1_REL_GSRD_PR](https://github.com/altera-fpga/meta-altera-rt/tree/QPDS26.1_REL_GSRD_PR) |
 
 ## Get Started
 
-1. Get familiar with GSRD 2.0 dependencies, and get access to its source files. See: **[GSRD 2.0 with Kas Build System]**
-2. Clone the `meta-altera-fpga` layer and follow the **[Altera® FPGA Real-Time Meta Layer]** Readme Instructions.
+1. Get familiar with GSRD 2.0 dependencies, and get access to its source files. See: **[GSRD 2.0 with Kas Build System](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#build-gsrd-20-binaries)**
+2. Clone the `meta-altera-fpga` layer and follow the **[Altera® FPGA Real-Time Meta Layer](https://github.com/altera-fpga/meta-altera-rt)** Readme Instructions.
    You should be able to see <g>"Real-Time tuning options (use with caution)"</g>. Anytime, after applying your settings,
    press "Build".
 
@@ -122,7 +122,7 @@ verified release tags.
    <br>
 
 4. Some concepts about the Hard Processor System in Agilex™ 5 SoC FPGA are well described in the
-   **[Hard Processor System Technical Reference Manual: Agilex™ 5 SoCs]**.
+   **[Hard Processor System Technical Reference Manual: Agilex™ 5 SoCs](https://docs.altera.com/r/docs/814346/current)**.
 
 The following sections explain the available configuration options. You can enable all of them or only those relevant
 to your use case. More importantly, use this as a guide to help you tune your system for soft real-time workloads.
@@ -131,7 +131,7 @@ to your use case. More importantly, use this as a guide to help you tune your sy
 
 ## ATF level optimizations for Yocto-Kas build
 
-These optimizations are fully explained in the Real-time guide [Agilex 5 HPS CPU Cluster Latency]. They consist of a set of HPS cluster
+These optimizations are fully explained in the Real-time guide [Agilex 5 HPS CPU Cluster Latency](https://altera-fpga.github.io/latest/real-time/agilex5-hps-cpu-cluster-latency/agilex5_hps_cpu_cluster_latency/). They consist of a set of HPS cluster
 configurations that can help in the execution of tasks. The configuration is integrated into the Yocto/Kas build through a
  `.bbappend` recipe that modifies the Arm Trusted Firmware (ATF) build process. The file can be found at:
 `meta-altera-rt/recipes-bsp/arm-trusted-firmware/arm-trusted-firmware_%.bbappend`
@@ -168,7 +168,7 @@ added by the `.bbappend` file to the `plat/intel/soc/common/aarch64/plat_helpers
 
 | Example of an ATF plat_helper.S fragment |  Line description |
 | :----------------------------------: | ---- |
-|![atf-opt](images/atf-patch.png){:style="display:block; margin-left:auto; margin-right:auto;"} | <br> <br> - <g>Line 3-11: </g> This code is executed once per core, <br> the code is used to identify the core. <br> <br> <g> - Line 14: </g> disables "no L3 allocation mode" from the cluster. (`nl3a`) <br> <br> <g> - Line 18:</g> Assign `Way Group 0` to `Scheme ID 1` while <br> `Way groups 1,2,3` to `Scheme ID 0`. Each "way group" holds <br> "4 cache ways" hence it covers the 16 available cache ways in this cluster,<br> this enables "Cache Partitioning" (`cp`).  See: **[CLUSTERPARTCR]** <br><br> <g> - Line 22: </g> Assigns CHI (Coherent Hub Interface) QoS `"F"` <br> (highest priority), to `Scheme ID 1` and sets CHI QoS `"0"` <br> to `Scheme ID 0` (`qos`). See: **[CLUSTERBUSQOS]** <br> <br> <g> - Line 26: </g> "Scheme Management Registers enable" <br> and "Thread Scheme ID Register enable". See: **[ACTLR_EL3]** <br> <br> <g> - Line 30: </g> Assign this `thread (effectively core)` (in this example core3, <br> second A76) to `Scheme ID 1`. By default other <br> cores will be assigned to `Scheme ID 0`. See: **[CLUSTERTHREADSID]** |
+|![atf-opt](images/atf-patch.png){:style="display:block; margin-left:auto; margin-right:auto;"} | <br> <br> - <g>Line 3-11: </g> This code is executed once per core, <br> the code is used to identify the core. <br> <br> <g> - Line 14: </g> disables "no L3 allocation mode" from the cluster. (`nl3a`) <br> <br> <g> - Line 18:</g> Assign `Way Group 0` to `Scheme ID 1` while <br> `Way groups 1,2,3` to `Scheme ID 0`. Each "way group" holds <br> "4 cache ways" hence it covers the 16 available cache ways in this cluster,<br> this enables "Cache Partitioning" (`cp`).  See: **[CLUSTERPARTCR](https://developer.arm.com/documentation/100453/0400/register-descriptions/control-registers/clusterpartcr--cluster-partition-control-register)** <br><br> <g> - Line 22: </g> Assigns CHI (Coherent Hub Interface) QoS `"F"` <br> (highest priority), to `Scheme ID 1` and sets CHI QoS `"0"` <br> to `Scheme ID 0` (`qos`). See: **[CLUSTERBUSQOS](https://developer.arm.com/documentation/100453/0401/Control-registers/CLUSTERBUSQOS--Cluster-Bus-QoS-Control-Register)** <br> <br> <g> - Line 26: </g> "Scheme Management Registers enable" <br> and "Thread Scheme ID Register enable". See: **[ACTLR_EL3](https://developer.arm.com/documentation/100442/0200/Register-descriptions/AArch64-system-registers/ACTLR-EL3--Auxiliary-Control-Register--EL3)** <br> <br> <g> - Line 30: </g> Assign this `thread (effectively core)` (in this example core3, <br> second A76) to `Scheme ID 1`. By default other <br> cores will be assigned to `Scheme ID 0`. See: **[CLUSTERTHREADSID](https://developer.arm.com/documentation/100453/0400/register-descriptions/control-registers/clusterthreadsid--cluster-thread-scheme-id-register)** |
 
 </center>
 
@@ -366,7 +366,7 @@ environment. Note that Linux is not a hard real-time operating system, and Alter
 feature an ARM cluster composed exclusively of A-class cores.
 
 Enabling this functionality requires applying the appropriate Linux kernel patch from the
-**[PREEMPT_RT patch versions]** repository and configuring the corresponding Linux kernel options.
+**[PREEMPT_RT patch versions](https://wiki.linuxfoundation.org/realtime/preempt_rt_versions)** repository and configuring the corresponding Linux kernel options.
 
 The RT_PREEMPT Kernel patch and Kernel configurations can be applied through the Kconfig GUI by selecting
 “Add kernel PREEMPT-RT patch”.
@@ -427,10 +427,10 @@ utilities that you consider necessary for your real-time evaluation.
   in [ATF level optimizations for Yocto-Kas build](#atf-level-optimizations-for-yocto-kas-build). The
   system module source `system_reg_dump.c` is compiled when `rt-utils` variable is enabled.
 
-* **Cyclictest and Hackbench script:** A script to run **[cyclictest]** in a core of your choosing while running
+* **Cyclictest and Hackbench script:** A script to run **[cyclictest](https://wiki.linuxfoundation.org/realtime/documentation/howto/tools/cyclictest/)** in a core of your choosing while running
   hackbench recurrently in non-interest cores. Useful to measures the difference between a thread's
   intended wake-up time and the time at which it actually wakes up while the system is upset by running
-  multiple instances of **[hackbench]** (stress test for kernel scheduler, parts of memory subsystem and inter-process
+  multiple instances of **[hackbench](https://wiki.linuxfoundation.org/realtime/documentation/howto/tools/hackbench)** (stress test for kernel scheduler, parts of memory subsystem and inter-process
   communication).
 
   Usage:

@@ -82,15 +82,55 @@ The pre-build binaries [Agilex-7_F-series_Ptile_artifacts.zip](https://github.co
 |0xA0000000      |2M            |PCIe HIP Reconfig|Avalon MM Slave of PCIe HIP Reconfiguration port|
 
 #### HPS LWH2F Memory Map
-| Address Offset | Size (Bytes) | Peripheral      | Remarks         |
-|----------------|--------------|-----------------|-----------------|
-|0xF9000000      |8             |System ID        |Hardware configuration system ID|
-|0xF9000210      |16            |CCT              |	Cache Coherent Translator|
-|0xF9010000      |32k           |PCIe CRA         |Avalon MM Slave of PCIe HIP CRA port|
-|0xF9018000      |128           |MSI-to-GIC Vector||
-|0xF9018080      |16            |MSI-to-GIC CSR   |Avalon MM Slave of MSI-to-GIC CSR port|
-|0xF90180A0      |32            |Performance Counter|Hardware timer for benchmarking purposes|
-|0xF90180C0      |256           |AVMM CS Cpl TimeOut & System level Reg. map | Error registers along with Timeout values|
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Remarks</th>
+  </tr>
+  <tr>
+    <td>0xF9000000</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID</td>
+  </tr>
+  <tr>
+    <td>0xF9000210</td>
+    <td>16</td>
+    <td>CCT</td>
+    <td>Cache Coherent Translator</td>
+  </tr>
+  <tr>
+    <td>0xF9010000</td>
+    <td>32k</td>
+    <td>PCIe CRA</td>
+    <td>Avalon MM Slave of PCIe HIP CRA port</td>
+  </tr>
+  <tr>
+    <td>0xF9018000</td>
+    <td>128</td>
+    <td colspan="2">MSI-to-GIC Vector</td>
+  </tr>
+  <tr>
+    <td>0xF9018080</td>
+    <td>16</td>
+    <td>MSI-to-GIC CSR</td>
+    <td>Avalon MM Slave of MSI-to-GIC CSR port</td>
+  </tr>
+  <tr>
+    <td>0xF90180A0</td>
+    <td>32</td>
+    <td>Performance Counter</td>
+    <td>Hardware timer for benchmarking purposes</td>
+  </tr>
+  <tr>
+    <td>0xF90180C0</td>
+    <td>256</td>
+    <td>AVMM CS Cpl TimeOut & System level Reg. map</td>
+    <td>Error registers along with Timeout values</td>
+  </tr>
+</table>
 
 #### MCDMA BAM interface
 | Address Offset | Size (Bytes) | Peripheral      | Remarks         |

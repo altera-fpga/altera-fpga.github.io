@@ -79,7 +79,7 @@ and `top.hps.jic` execute:
     -o hps=1
     ```
 === "Agilex™ 3"
-    For [Agilex™ 3 FPGA and SoC C-Series Development Kit]
+    For [Agilex™ 3 FPGA and SoC C-Series Development Kit](https://www.altera.com/products/devkit/a1jui000004kfuxma0/agilex-3-fpga-and-soc-c-series-development-kit)
     ```bash
     quartus_pfg -c top.sof top.jic \
     -o device=MT25QU512 \
@@ -123,7 +123,7 @@ specifically the file `u-boot-spl-dtb.hex`. To generate the `top.jic` execute:
     -o mode=ASX4 \
     ```
 === "Agilex™ 3"
-    For [Agilex™ 3 FPGA and SoC C-Series Development Kit]
+    For [Agilex™ 3 FPGA and SoC C-Series Development Kit](https://www.altera.com/products/devkit/a1jui000004kfuxma0/agilex-3-fpga-and-soc-c-series-development-kit)
     ```bash
     quartus_pfg -c top.sof top.jic \
     -o device=MT25QU512 \

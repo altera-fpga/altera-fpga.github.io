@@ -150,7 +150,7 @@ function of the sensor's analog gain.
 
 !!! note "Related Information"
 
-    [Black Level Correction IP]
+    [Black Level Correction IP](https://docs.altera.com/r/docs/683329/25.1/video-and-vision-processing-suite-ip-user-guide/black-level-correction-ip)
 
 * [**White Balance Correction**](#white-balance-correction)
 

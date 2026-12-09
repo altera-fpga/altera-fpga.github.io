@@ -912,14 +912,35 @@ vi linux-socfpga/arch/arm64/boot/dts/intel/overlay.dts
 
 The explanation of the keywords:
 
-| Keyword | Meaning |
-| :-- | :-- |
-| fragment@0 | Node Name of the Overlay |
-| target-path | Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c |
-| fragment@0 <br>#address-cells<br>#size-cells | This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors |
-| \_\_overlay__ <br>#address-cells<br>#size-cells | These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi |
-| firmware-name = "overlay.rbf" | The fabric's file name |
-|||
+<table class="extended-table">
+  <tr>
+    <th>Keyword</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>fragment@0</td>
+    <td>Node Name of the Overlay</td>
+  </tr>
+  <tr>
+    <td>target-path</td>
+    <td>Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c</td>
+  </tr>
+  <tr>
+    <td>fragment@0 <br>#address-cells<br>#size-cells</td>
+    <td>This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors</td>
+  </tr>
+  <tr>
+    <td>\_\_overlay__ <br>#address-cells<br>#size-cells</td>
+    <td>These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi</td>
+  </tr>
+  <tr>
+    <td>firmware-name = "overlay.rbf"</td>
+    <td>The fabric's file name</td>
+  </tr>
+  <tr>
+    <td colspan="2"></td>
+  </tr>
+</table>
 
 
 2\. Add the newly created overlay file **overlay.dtb** into the Makefile:

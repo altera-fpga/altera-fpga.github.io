@@ -40,9 +40,16 @@ The following are required to be able to fully exercise the Agilex 5 FPGA and So
 The Agilex 5 Modular Development Kit HPS Baseline System Example Design binaries are located at [https://releases.rocketboards.org/2026.08/](https://releases.rocketboards.org/2026.08/):
 
 Boot Source | Link |
-| ---------------------- | -- |
-| SD Card | [https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aea_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aea_gsrd.baseline-a55/) |
-| QSPI | [https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aea_qspi.baseline-a55/](https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aea_qspi.baseline-a55/) |
+<table class="extended-table">
+  <tr>
+    <td>SD Card</td>
+    <td>[https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aea_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aea_gsrd.baseline-a55/)</td>
+  </tr>
+  <tr>
+    <td>QSPI</td>
+    <td>[https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aea_qspi.baseline-a55/](https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aea_qspi.baseline-a55/)</td>
+  </tr>
+</table>
 
 
 ### Component Versions

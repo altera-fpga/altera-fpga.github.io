@@ -1,6 +1,6 @@
 # **Ethernet Subsystem Altera® FPGA IP Tile Specific Ethernet MAC Driver for Hard Processor System**
 
-Last updated: **November 30, 2026** 
+Last updated: **December 09, 2026** 
 
 **Upstream Status**: Not Upstreamed
 

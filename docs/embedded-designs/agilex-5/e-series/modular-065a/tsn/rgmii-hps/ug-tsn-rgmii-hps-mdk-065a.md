@@ -137,16 +137,62 @@ There are two ways to test the design based on use case.
 
 * User Flow 2: [Testing Complete Flow build GSRD 2.0](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/modular-065a/gsrd/ug-gsrd-agx5e-modular-065a/#build-gsrd-20-binaries)
 
-| User Flow | Description | Required for [Userflow#1](#UserFlow1) | Required for [Userflow#2](#UserFlow2) |
-| --- | --- | --- | --- |
-|Environment Setup|Tools Download and Installation|Yes|Yes|
-||Install dependencies for SW compilation|No|Yes|
- |Compilation|Simulation|No|No|
-||Hardware Compilation|No|Yes|
-||Software Compilation|No|Yes|
-|Programming|Programming the binaries|Yes|Yes|
-||[Linux boot](#linux-boot)|Yes|Yes|
-|Testing|[Run Test Application](#testing)|Yes|Yes|
+<table class="extended-table">
+  <tr>
+    <th>User Flow</th>
+    <th>Description</th>
+    <th>Required for [Userflow#1](#UserFlow1)</th>
+    <th>Required for [Userflow#2](#UserFlow2)</th>
+  </tr>
+  <tr>
+    <td>Environment Setup</td>
+    <td>Tools Download and Installation</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Install dependencies for SW compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Compilation</td>
+    <td>Simulation</td>
+    <td>No</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Hardware Compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Software Compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Programming</td>
+    <td>Programming the binaries</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Linux boot](#linux-boot)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Testing</td>
+    <td>[Run Test Application](#testing)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+</table>
 
 
 #### Linux Boot

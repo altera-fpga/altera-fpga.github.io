@@ -694,23 +694,104 @@ Both terminal will remain inactive until the Agilex&trade; 5 device is configure
 
  **User Flow 2**: Testing Complete Flow.
 
- |User Flow|Description|Required for User Flow 1|Required for User Flow 2|
- |-|-|-|-|
- |[Environment Setup](#environment-setup)|[Tools Download and Installation](#tools-download-and-installation)|Yes|Yes|
- ||[Install dependency packages for SW compilation](#installing-dependency-packages-for-sw-compilation)|No|Yes|
- ||[Package Download](#package-download)|Yes|Yes|
- |[Compilation](#compile-the-design)|[HW compilation](#hardware-compilation)|No|Yes|
- ||[SW compilation](#software-compilation)|No|Yes|  
- ||[Custom SW compilation](#customize-yocto)|No|Yes|
- |[Programming](#programming)|[Programming the HW binary](#programming-hardware-binary)|Yes|Yes|
- ||[Programming the SW binary](#programming-software-image)|Yes|Yes|
- ||[Linux boot](#linux-boot)|Yes|Yes|
- ||[Ethernet Status](#ethernet-link-status)|Yes|Yes|
- ||[Configuring Design](#configuring-design)|Yes|Yes|
- |[Testing](#testing)|[Run Ping Test](#link-testing---ping) |Yes|Yes|
- ||[Run iPerf3 Test](#iperf3-testing)|Yes|Yes|
- ||[Run User Logic (Packet client) Test](#user-logic-packet-client-testing)|Yes|Yes|
-  |[Simulation](#simulation)|[Simulating Test cases](#simulating-test-cases) |No|Yes|
+<table class="extended-table">
+  <tr>
+    <th>User Flow</th>
+    <th>Description</th>
+    <th>Required for User Flow 1</th>
+    <th>Required for User Flow 2</th>
+  </tr>
+  <tr>
+    <td>[Environment Setup](#environment-setup)</td>
+    <td>[Tools Download and Installation](#tools-download-and-installation)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Install dependency packages for SW compilation](#installing-dependency-packages-for-sw-compilation)</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Package Download](#package-download)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>[Compilation](#compile-the-design)</td>
+    <td>[HW compilation](#hardware-compilation)</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[SW compilation](#software-compilation)</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Custom SW compilation](#customize-yocto)</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>[Programming](#programming)</td>
+    <td>[Programming the HW binary](#programming-hardware-binary)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Programming the SW binary](#programming-software-image)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Linux boot](#linux-boot)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Ethernet Status](#ethernet-link-status)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Configuring Design](#configuring-design)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>[Testing](#testing)</td>
+    <td>[Run Ping Test](#link-testing---ping)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Run iPerf3 Test](#iperf3-testing)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Run User Logic (Packet client) Test](#user-logic-packet-client-testing)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>[Simulation](#simulation)</td>
+    <td>[Simulating Test cases](#simulating-test-cases)</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+</table>
 
 ## Environment Setup
 

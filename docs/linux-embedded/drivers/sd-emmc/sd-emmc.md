@@ -1,6 +1,6 @@
 # **SD/eMMC Driver for Hard Processor System**
 
-Last updated: **November 30, 2026** 
+Last updated: **December 09, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/mmc/host/sdhci-cadence.c)
 
@@ -146,14 +146,36 @@ The following device trees and Config U-Boot files are the ones that define the 
 
 **Agilex™ 5**
 
-| Target | File Path |
-| :------------ | :---------- |
-| CONFIG SD Card | https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_defconfig |
-| CONFIG eMMC | https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_emmc_defconfig |
-| CONFIG SD Card <br/>DK-A5E013B | https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_013b_defconfig ||
-| Device Tree SD Card |  https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi |
-| Device Tree eMMC | https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk_emmc-u-boot.dtsi |
-| Device Tree SD Card <br/>DK-A5E013B | https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi |
+<table class="extended-table">
+  <tr>
+    <th>Target</th>
+    <th>File Path</th>
+  </tr>
+  <tr>
+    <td>CONFIG SD Card</td>
+    <td>https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_defconfig</td>
+  </tr>
+  <tr>
+    <td>CONFIG eMMC</td>
+    <td>https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_emmc_defconfig</td>
+  </tr>
+  <tr>
+    <td>CONFIG SD Card <br/>DK-A5E013B</td>
+    <td colspan="2">https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/configs/socfpga_agilex5_013b_defconfig</td>
+  </tr>
+  <tr>
+    <td>Device Tree SD Card</td>
+    <td>https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi</td>
+  </tr>
+  <tr>
+    <td>Device Tree eMMC</td>
+    <td>https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk_emmc-u-boot.dtsi</td>
+  </tr>
+  <tr>
+    <td>Device Tree SD Card <br/>DK-A5E013B</td>
+    <td>https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2026.04/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi</td>
+  </tr>
+</table>
 
 **Agilex™ 3**
 

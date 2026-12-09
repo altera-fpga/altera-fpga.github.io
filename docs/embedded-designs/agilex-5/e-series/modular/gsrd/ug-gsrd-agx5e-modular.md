@@ -40,9 +40,16 @@ The following are required to be able to fully exercise the Agilex  5 E-Series 0
 The Agilex 5 Modular Development Kit HPS Baseline System Example Design binaries are located at [https://releases.rocketboards.org/2026.08/](https://releases.rocketboards.org/2026.08/):
 
 Boot Source | Link |
-| ---------------------- | -- |
-| SD Card | [https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.08/gsrd/aagilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/) |
-| QSPI | [https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/](https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/) |
+<table class="extended-table">
+  <tr>
+    <td>SD Card</td>
+    <td>[https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.08/gsrd/aagilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/)</td>
+  </tr>
+  <tr>
+    <td>QSPI</td>
+    <td>[https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/](https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/)</td>
+  </tr>
+</table>
 
 > *Note*: The HPS Baseline System Example Design release for the HPS Enablement Board comes in two versions: one which uses a Cortex-A55 as the boot core, and one which uses a Cortex-A76 as the boot core. The rest of the functionality is the same, and all cores are enabled in Linux by default. The instructions on how to exercise the binaries are the same for both versions. And the instructions for rebuilding the binaries are similar, just using a different version of the GHRD which has the respective option selected. 
 
