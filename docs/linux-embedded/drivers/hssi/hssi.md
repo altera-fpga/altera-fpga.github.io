@@ -1,6 +1,6 @@
 # **Ethernet Subsystem (HSSI) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 15, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -32,7 +32,7 @@ For F-Tile, this subsystem IP provides Ethernet data rate profiles of 10Gbps, 25
 Precision Time Protocol (PTP). Quartus® Prime software version 23.2 supports
 only Media Access Control (MAC) and Physical Coding Sublayer (PCS) sub-profile.
 
-For more information please refer to the [Ethernet Subsystem FPGA IP User Guide](https://www.intel.com/content/www/us/en/docs/programmable/773413/23-4-24-0-0/introduction.html).
+For more information please refer to the [Ethernet Subsystem FPGA IP User Guide](https://docs.altera.com/r/docs/773413/current).
 
 ![agx7_ethernet_ss](images/agx7-Ethernet_SS.png)
 
@@ -40,7 +40,7 @@ For more information please refer to the [Ethernet Subsystem FPGA IP User Guide]
 
 The source code for this driver can be found at:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera/intel_fpga_hssiss.c](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera/intel_fpga_hssiss.c)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera/intel_fpga_hssiss.c](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera/intel_fpga_hssiss.c)
 
 ## **Driver Capabilities**
 
@@ -57,7 +57,7 @@ CONFIG_INTEL_FPGA_HSSISS
 
 Example Device tree location to configure the HSSI:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi)
 
 ![hssi_device_tree](images/hssi_device_tree.png)
 

@@ -1,6 +1,6 @@
 # **Watchdog Timers Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 15, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/watchdog/dw_wdt.c)
 
@@ -12,7 +12,7 @@ The watchdog timers are peripherals you can use to recover from system lockup th
 
 Each watchdog timer consists of a slave interface for control and status register (CSR) access, a register block, and a 32-bit down counter that operates on the slave interface clock (l4_sys_free_clk). A pause input, driven by the system manager, optionally pauses the counter when a CPU is being debugged.The watchdog timer drives an interrupt request to the MPU and a reset request to the reset manager.
 
-For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
+For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
 
 ![watchdog_timers_block_diagram](images/wdt_block_diagram.png){: style="height:450px"}
 

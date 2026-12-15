@@ -1,6 +1,6 @@
 # **A Modular Scatter-Gather DMA (mSGDMA) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 15, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -12,13 +12,13 @@ In a processor subsystem, data transfers between two memory spaces can happen fr
 
 ## **mSGDMA FPGA IP**
 
-The mSGDMA provides three configuration structures for handling data transfers: between the Avalon-MM to Avalon-MM, Avalon-MM to Avalon-ST, and Avalon-ST to Avalon-MM. The sub-core of the mSGDMA is instantiated automatically according to the structure configured for the mSGDMA use model. For more information on MSGDMA IP core please refer to [https://www.intel.com/content/www/us/en/docs/programmable/683130/23-1/modular-scatter-gather-dma-core.html](https://www.intel.com/content/www/us/en/docs/programmable/683130/23-1/modular-scatter-gather-dma-core.html).
+The mSGDMA provides three configuration structures for handling data transfers: between the Avalon-MM to Avalon-MM, Avalon-MM to Avalon-ST, and Avalon-ST to Avalon-MM. The sub-core of the mSGDMA is instantiated automatically according to the structure configured for the mSGDMA use model. For more information on MSGDMA IP core please refer to [https://docs.altera.com/r/docs/683130/current](https://docs.altera.com/r/docs/683130/current).
 
 ## **Driver Sources**
 
 The source code for this driver can be found at:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/dma/altera-msgdma.c](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/dma/altera-msgdma.c)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/dma/altera-msgdma.c](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/dma/altera-msgdma.c)
 
 ## **Driver Capabilities**
 
@@ -39,7 +39,7 @@ None Known
 
 ## **Example Designs**
 
-Moified version of MSGDMA driver is used in the [Agilex 7 SoC F-Tile Design Example for 25/10 GbE with IEEE1588PTP](https://www.rocketboards.org/foswiki/Projects/Agilex7SoCFTileDesignExampleWithIEEE1588PTP25GE) and also the source code is available at [https://github.com/altera-opensource/linux-socfpga/tree/socfpga-6.1.55-lts/drivers/net/ethernet/altera](https://github.com/altera-opensource/linux-socfpga/tree/socfpga-6.1.55-lts/drivers/net/ethernet/altera).
+Moified version of MSGDMA driver is used in the [Agilex 7 SoC F-Tile Design Example for 25/10 GbE with IEEE1588PTP](https://www.rocketboards.org/foswiki/Projects/Agilex7SoCFTileDesignExampleWithIEEE1588PTP25GE) and also the source code is available at [https://github.com/altera-fpga/linux-socfpga/tree/socfpga-6.1.55-lts/drivers/net/ethernet/altera](https://github.com/altera-fpga/linux-socfpga/tree/socfpga-6.1.55-lts/drivers/net/ethernet/altera).
 
 ![agx7-1588PTP-diagram](images/agx7-1588PTP-diagram.png)
 

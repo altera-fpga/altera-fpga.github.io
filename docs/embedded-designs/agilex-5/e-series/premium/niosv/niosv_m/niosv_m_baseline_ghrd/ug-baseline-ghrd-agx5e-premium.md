@@ -109,14 +109,47 @@ The following components are used in this design:
 - IO Debounce Logic
 
 ### Nios® V/m Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|1MB|On-Chip RAM|To store application|
-  |0x0011_0068|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x0011_0050|16|PIO 0|LED connections on board|
-  |0x0011_0040|16|PIO 1|LED connections on board|
-  |0x0011_0060|8|System ID|Hardware configuration system ID (0xa5)|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>1MB</td>
+    <td>On-Chip RAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0011_0068</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x0011_0050</td>
+    <td>16</td>
+    <td>PIO 0</td>
+    <td>LED connections on board</td>
+  </tr>
+  <tr>
+    <td>0x0011_0040</td>
+    <td>16</td>
+    <td>PIO 1</td>
+    <td>LED connections on board</td>
+  </tr>
+  <tr>
+    <td>0x0011_0060</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0xa5)</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

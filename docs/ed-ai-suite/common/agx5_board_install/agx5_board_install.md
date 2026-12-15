@@ -37,7 +37,7 @@ The following BIOS settings will need to be changed to support the Agilex 5 Modu
     |S4.1 & S4.2 (modular board)| OFF / OFF|ON — MSEL 1 Low, OFF — MSEL 1 High, *Note: If you want to control the configuration over BTS, set this switch to OFF state*|
     |S13.1 (carrier board)|ON|ON — PCIe edge clock, OFF — Clock from onboard Si52202|
 
-    Every other switch should be in its default position, as per the [Agilex 5 FPGA E-Series 065B Modular Development Kit User Guide](https://cdrdv2-public.intel.com/820978/ug-820977-820978.pdf), section **3.1 Default Settings**.
+    Every other switch should be in its default position, as per the [Agilex 5 FPGA E-Series 065B Modular Development Kit User Guide](https://docs.altera.com/r/docs/814550/current/agilex-5-fpga-e-series-065b-premium-development-kit-user-guide/overview), section **3.1 Default Settings**.
 
 
 2. Connect the development kit to host machine via PCIe Gen3 (or higher) slot.

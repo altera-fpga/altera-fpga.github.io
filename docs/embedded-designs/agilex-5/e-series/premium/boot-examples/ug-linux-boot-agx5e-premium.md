@@ -1,28 +1,32 @@
 
 
+
+
 ##  Introduction
 
-This page contains instructions on how to build Linux systems from separate components: Quartus Design, U-Boot, Arm Trusted Firmware, Linux kernel and device tree, Linux root filesystem. This is different from the HPS Baseline System Example Design, where all the software is built through Yocto. While the instructions use Yocto for building the root file system, alternatives could be used there, such as the buildroot utility for example.
+This page contains instructions on how to build Linux systems from separate components: Quartus Design, U-Boot, Arm Trusted Firmware, Linux kernel and device tree, Linux root filesystem. This is different from the HPS Baseline System Example Design, where all the software is built through Yocto. While the instructions use Buildroot for building the root file system, alternatives could be used there, such as the buildroot utility for example.
 
-The key differences versus the HPS Baseline System Example Design are:
+The key differences¹ versus the HPS Baseline System Example Design are:
 
  * Fabric is configured from U-Boot directly with the rbf file, with `fpga load` command, instead of using the `bootm` command with the core.rbf part of the kernel.itb file
  * Single image boot is disabled in U-Boot, and it boots directly with the slected boot source, not trying them all
- * The applications and drivers form `meta-intel-fpga-refdes` are not included. That includes acessing GPIOs in the fabric for LEDs, pushbuttons, dip switches, the webserver running on the board, etc.
+ * The applications and drivers from `meta-altera-fpga` and  `linux-refdesigns` are not included. That includes acessing GPIOs in the fabric for LEDs, pushbuttons, dip switches, the webserver running on the board, etc.
 
 The following scenarios are covered:
 
 * HPS Enablement Board: boot from SD card, and boot from QSPI
-* HPS NAND Board: boot from eMMC flash
+* HPS NAND Board: boot from eMMC flash 
 * HPS Test Board: boot from SD card
 
-The instructions on this page are based on the **HPS Baseline System Example Design User Guide: Agilex 5 FPGA E-Series 065B Premium Development Kit (ES)** page.
+**¹Note:** The Roll Your Own build flow includes their own key differences.
+
+The instructions on this page are based on the **HPS Baseline System Example Design User Guide: Agilex 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit${{ env.DEVKIT_SUFFIX }}** page.
 
 ### Prerequisites
 
 The following are required to be able to fully exercise the guides from this page:
 
-* [Altera&reg; Agilex&trade; 5 FPGA E-Series 065B Premium Development Kit(ES)](https://www.altera.com/products/devkit/po-3002/agilex-5-fpga-and-soc-e-series-premium-development-kit-es), ordering code DK-A5E065BB32AES1.
+* [Altera&reg; Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit${{ env.DEVKIT_SUFFIX }}](${{ env.DEVKIT_PROD_URL }}), ordering code ${{ env.DEVKIT_OPN }}.
   * HPS Enablement  Expansion Board. Included with the development kit
   * HPS NAND Board. Enables eMMC storage for HPS. Orderable separately
   * HPS Test Board. Supports SD card boot, and external Arm tracing. Orderable separately
@@ -34,51 +38,166 @@ The following are required to be able to fully exercise the guides from this pag
   * 64 GB of RAM or more
   * Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too
   * Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows)
-  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 
+  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 
   * TFTP server. This used to download the eMMC binaries to board to be flashed by U-Boot
 * Local Ethernet network, with DHCP server
 * Internet connection. For downloading the files.
 
 ### Component Versions
 
-Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 and the following software component versions integrate the 26.1.1 release. 
+Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 and the following software component versions integrate the 26.3 release. 
 
 **Note:** Regarding the Hardware Design components in the following table, only the device-specific one is used in this page.
 
 | Component                             | Location                                                     | Branch                       | Commit ID/Tag       |
 | :------------------------------------ | :----------------------------------------------------------- | :--------------------------- | :------------------ |
-| Agilex 3 Hardware Design | [https://github.com/altera-fpga/agilex3c-ed-gsrd](https://github.com/altera-fpga/agilex3c-ed-gsrd)    | main  | QPDS26.1.1_REL_GSRD_PR |
-| Agilex 5 Hardware Design - Include HPS Baseline System Example Design 2.0 baseline design + meta_custom | [https://github.com/altera-fpga/agilex5e-ed-gsrd](https://github.com/altera-fpga/agilex5e-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Agilex 7 Hardware Design          | [https://github.com/altera-fpga/agilex7f-ed-gsrd](https://github.com/altera-fpga/agilex7f-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Stratix 10 Hardware Design         | [https://github.com/altera-fpga/stratix10-ed-gsrd](https://github.com/altera-fpga/stratix10-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Arria 10 Hardware Design          | [https://github.com/altera-fpga/arria10-ed-gsrd](https://github.com/altera-fpga/arria10-ed-gsrd)  | main | QPDS26.1.1_REL_GSRD_PR |
-| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.20-lts | QPDS26.1.1_REL_GSRD_PR |
-| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.14.1   | QPDS26.1.1_REL_GSRD_PR |
-| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.04 | QPDS26.1.1_REL_GSRD_PR |
+| Agilex 27 Design  | [https://github.com/altera-fpga/agilex27-ed-hps-baseline](https://github.com/altera-fpga/agilex27-ed-hps-baseline)|           main           | QPDS26.3_REL_BASELINE_PR |
+| Agilex 3 Hardware Design | [https://github.com/altera-fpga/agilex3c-ed-gsrd](https://github.com/altera-fpga/agilex3c-ed-gsrd)    | main  | QPDS26.3_REL_BASELINE_PR |
+| Agilex 5 Hardware Design - Include HPS Baseline System Example Design 2.0 baseline design + meta_custom | [https://github.com/altera-fpga/agilex5-ed-hps-baseline](https://github.com/altera-fpga/agilex5-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Agilex 7 Hardware Design          | [https://github.com/altera-fpga/agilex7-ed-hps-baseline](https://github.com/altera-fpga/agilex7-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Stratix 10 Hardware Design         | [https://github.com/altera-fpga/stratix10-ed-hps-baseline](https://github.com/altera-fpga/stratix10-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Arria 10 Hardware Design          | [https://github.com/altera-fpga/arria10-ed-hps-baseline](https://github.com/altera-fpga/arria10-ed-hps-baseline)  | main | QPDS26.3_REL_BASELINE_PR |
+| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.37-lts | QPDS26.3_REL_BASELINE_PR |
+| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.15.0   | QPDS26.3_REL_BASELINE_PR |
+| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.07 | QPDS26.3_REL_BASELINE_PR |
 | Yocto Project                         | [https://git.yoctoproject.org/poky](https://git.yoctoproject.org/poky) | wrynose | latest              |
-| Yocto Project: meta-altera-fpga (for HPS Baseline System Example Design 2.0) | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.1.1_REL_GSRD_PR |
+| Yocto Project: meta-altera-fpga (for HPS Baseline System Example Design 2.0) | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.3_REL_BASELINE_PR |
 | Yocto Project: meta-intel-fpga (for HPS Legacy System Example Design) | [https://git.yoctoproject.org/meta-intel-fpga](https://git.yoctoproject.org/meta-intel-fpga) | wrynose | latest |
-| Yocto Project: meta-intel-fpga-refdes (for HPS Legacy System Example Design) | [https://github.com/altera-fpga/meta-intel-fpga-refdes](https://github.com/altera-fpga/meta-intel-fpga-refdes) | wrynose | QPDS26.1.1_REL_GSRD_PR |
-| HPS Legacy System Example Design | [https://github.com/altera-fpga/gsrd-socfpga](https://github.com/altera-fpga/gsrd-socfpga) | wrynose | QPDS26.1.1_REL_GSRD_PR |
+| Yocto Project: meta-intel-fpga-refdes (for HPS Legacy System Example Design) | [https://github.com/altera-fpga/meta-intel-fpga-refdes](https://github.com/altera-fpga/meta-intel-fpga-refdes) | wrynose | QPDS26.3_REL_BASELINE_PR |
+| HPS Legacy System Example Design | [https://github.com/altera-fpga/gsrd-socfpga](https://github.com/altera-fpga/gsrd-socfpga) | wrynose | QPDS26.3_REL_BASELINE_PR |
 | KAS | [https://github.com/siemens/kas/](https://github.com/siemens/kas/) | master | 5.4 |
 
 **Note:** The combination of the component versions indicated in the table above has been validated through the use cases described in this page and it is strongly recommended to use these versions together. If you decided to use any component with different version than the indicated, there is not warranty that this will work.
 
+**Note:** Starting from 26.3 Quartus release, the build of the Quartus projects in the System Example Designs are based only on Visual Designer Studio (VDS).<br>
+Please review the following KDB if you face Quartus design build problems when the RTL was generated with VDS:<br>
+[Why do Quartus® Prime Pro 26.3 and earlier fail to build a Agilex® 5/Agilex® 3/Agilex® 7 FPGA M-Series VDS based design whose RTL has been generated with VDS?](https://community.altera.com/kb/knowledge-base/why-do-quartus%C2%AE-prime-pro-26-3-and-earlier-fail-to-build-a-agilex%C2%AE-5agilex%C2%AE-3agi/357511).
+
 ### Development Kit
 
-Refer to **Development Kit** section in the **HPS Baseline System Example Design User Guide: Agilex 5 FPGA E-Series 065B Premium Development Kit (ES)** page for details about the board, including how to install the HPS Boards, and how to set MSEL dip-switches.
+Refer to **Development Kit** section in the **HPS Baseline System Example Design User Guide: Agilex 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit${{ env.DEVKIT_SUFFIX }}** page for details about the board, including how to install the HPS Boards, and how to set MSEL dip-switches.
 
 ### Release Notes
 
-Refer to [Release Notes](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.1.1_REL_GSRD_PR) for release readiness information and known issues.
+Refer to [Release Notes](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.3_REL_BASELINE_PR) for release readiness information and known issues.
+
+## Roll Your Own Example from SED 
+
+The "Roll Your Own" (RYO) enables you to build a Linux system without using Yocto. The RYO script is included as part of the System Example Design (SED) repository. This example demonstrates how to build  binaries from individual components as an alterantive method to the Yocto build supported by the SED. 
+
+The key differences versus the Yocto/Kas build flow are:
+
+* Each software component is built separately: ATF, U-Boot, Linux kernel, Linux root filesystem.
+* FPGA fabric is not configured.
+* The device tree from Linux kernel source code is used. This device tree does not enable IP from the FPGA fabric side.
+* Root filesystem is built with [Toybox](https://landley.net/toybox/).
+* Root filesystem is used as initramfs. That makes it immutable, changes are not saved.
+* Binaries are not included, just build instructions.
+
+The examples presented in this sections can be used as refernece for all other examples described in this page. 
+
+### RYO Boot from HPS Enablement Board
+
+This section build binaries (ATF, U-boot, Linux) for the HPS enablement board with the build script provided as part of the SED. The required tool chain is also set  up as part of the build script. 
+
+
+
+<h4>Boot from SD Card</h4>
+
+The overall build flow to obtain the binaries to boot from the SD Card is presented in the following diagram:
+
+![](images/agilex5-ryo-flow-sd.svg)
+
+**1\. Setup the environment**
+
+
+
+```bash
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_ryo.enablement
+mkdir ${{ env.RECIPE_PREFIX }}_ryo.enablement
+cd ${{ env.RECIPE_PREFIX }}_ryo.enablement
+export TOP_FOLDER=`pwd`
+```
+
+
+Enable Quartus tools to be called from command line:
+
+
+```bash
+source ~/altera_pro/26.3/qinit.sh
+```
+
+
+
+
+
+**2\. Build the Quartus design**
+
+
+
+```bash
+cd $TOP_FOLDER
+rm -rf agilex5_soc_devkit_sed_a55 && mkdir agilex5_soc_devkit_sed_a55 && cd agilex5_soc_devkit_sed_a55
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+unzip ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+rm -f ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+make baseline_a55-build
+```
+
+
+The following file is created:
+
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof`
+
+
+**3\. Build the binaries with RYO script**
+
+
+
+
+```bash
+cd $TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux
+./ryo_linux_sd.sh --jobs="$(nproc)"
+```
+
+The following files are created:
+
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/arm-trusted-firmware/build/agilex5/release/bl31.bin` - Arm Trusted Firmware BL31
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/u-boot-socfpga/spl/u-boot-spl-dtb.hex` - FSBL (U-Boot SPL)
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/u-boot-socfpga/u-boot.itb` - SSBL (U-Boot Proper)
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/linux-socfpga/arch/arm64/boot/Image` - Linux Kernel
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/linux-socfpga/arch/arm64/boot/dts/intel/socfpga_agilex5_socdk_a0.dtb` - Linux Device tree
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/sdcard.img` - SD Card Image
+
+
+**4\. Build the QSPI .jic**
+
+
+
+```bash
+cd $TOP_FOLDER
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.jic \
+-o device=MT25QU128 \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
+-o hps_path=$TOP_FOLDER/agilex5_soc_devkit_sed_a55/software/ryo_linux/build_output/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
+-o mode=ASX4 \
+-o hps=1
+```
+
+
+The following file is created:
+
+* `$TOP_FOLDER/ghrd.hps.jic`
+
+
 
 
 ## HPS Enablement Board
 
 This section demonstrates how to build a Linux system from separate components, targetting the HPS Enablement Board. Both booting from SD card and booting from QSPI are covered.
 
+### Boot from SD Card
 
-### Boot from SD Card 
 
 
 <h4>Setup Environment</h4>
@@ -88,9 +207,9 @@ This section demonstrates how to build a Linux system from separate components, 
 
 
 ```bash
-sudo rm -rf agilex5_boot.enablement
-mkdir agilex5_boot.enablement
-cd agilex5_boot.enablement
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_boot.enablement
+mkdir ${{ env.RECIPE_PREFIX }}_boot.enablement
+cd ${{ env.RECIPE_PREFIX }}_boot.enablement
 export TOP_FOLDER=`pwd`
 ```
 
@@ -113,7 +232,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -128,10 +247,10 @@ source ~/altera_pro/26.1.1/qinit.sh
 
 ```bash
 cd $TOP_FOLDER
-rm -rf agilex5_soc_devkit_ghrd_a55 && mkdir agilex5_soc_devkit_ghrd_a55 && cd agilex5_soc_devkit_ghrd_a55
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a5e065bb32aes1-enablement-baseline-a55.zip
-unzip dk-a5e065bb32aes1-enablement-baseline-a55.zip
-rm -f dk-a5e065bb32aes1-enablement-baseline-a55.zip
+rm -rf agilex5_soc_devkit_sed_a55 && mkdir agilex5_soc_devkit_sed_a55 && cd agilex5_soc_devkit_sed_a55
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+unzip ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+rm -f ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
 make baseline_a55-build
 pushd software/hps_debug && ./build.sh && popd
 quartus_pfg -c output_files/baseline_a55.sof \
@@ -143,11 +262,10 @@ cd ..
 
 The following files are created:
 
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd_a55/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55_hps_debug.sof`
 
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd_a55/output_files/baseline_a55_hps_debug.sof`
 
-**NOTE:** In this example we build the Quartus design using **a5ed065es-premium-devkit-oobe-baseline-a55.zip** which uses one of the **a55** cores (core 0) as the **boot core** . You can also start with the **a5ed065es-premium-devkit-oobe-baseline-a76.zip** to use one of the **a76** cores (core 2) as the **boot core**. In that case, the **make baseline_a76-build** command would be required to build the Quartus design producing the **baseline_a76.sof** file. 
 
 
 
@@ -158,7 +276,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware
 cd arm-trusted-firmware
 make -j 48 PLAT=agilex5 bl31 
 cd ..
@@ -177,7 +295,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -185,11 +303,10 @@ sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-
 sed -i 's/u-boot,spl-boot-order.*/u-boot\,spl-boot-order = \&mmc;/g' arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
 # disable NAND in the device tree
 sed -i '/&nand {/!b;n;c\\tstatus = "disabled";' arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
-# Prevent booting in the default mode SDR104 which is not supported by ES device
+# WA: Prevent booting in the default mode SDR104 which is not supported by ES device
 sed -i '/sd-uhs-sdr104/d'  arch/arm/dts/socfpga_agilex5_socdk.dts
 sed -i 's/sdhci-caps-mask.*/sdhci-caps-mask = <0x00002007 0x0000ff00>;/g' arch/arm/dts/socfpga_agilex5_socdk.dts
 sed -i '/sdhci-caps-mask/a \\tno-1-8-v;' arch/arm/dts/socfpga_agilex5_socdk.dts
-
 # link to atf
 ln -s ../arm-trusted-firmware/build/agilex5/release/bl31.bin 
 # create configuration custom file. 
@@ -253,9 +370,9 @@ The following files are created:
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd_a55/output_files/baseline_a55.sof ghrd.jic \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.jic \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0 \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o mode=ASX4 \
 -o hps=1
@@ -274,7 +391,7 @@ This is an optional step, in which you can build an HPS RBF file, which can be u
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd_a55/output_files/baseline_a55.sof ghrd.rbf \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.rbf \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o hps=1
 ```
@@ -292,13 +409,12 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga
 cd linux-socfpga
-# Prevent booting in the default mode SDR104 which is not supported by ES device
+# WA: Prevent booting in the default mode SDR104 which is not supported by ES device
 sed -i '/sd-uhs-sdr104/d' arch/arm64/boot/dts/intel/socfpga_agilex5_socdk.dts
 sed -i 's/sdhci-caps-mask.*/sdhci-caps-mask = <0x00002007 0x0000ff00>;/g' arch/arm64/boot/dts/intel/socfpga_agilex5_socdk.dts
 sed -i '/sdhci-caps-mask/a \\tno-1-8-v;' arch/arm64/boot/dts/intel/socfpga_agilex5_socdk.dts
-
 cat << EOF > config-fragment-agilex5
 # WA: Needed from 26.1.1 on for ES-14728 Won't be fixed
 # See https://community.altera.com/kb/knowledge-base/why-does-linux-fail-to-access-qspi-flash-components-across-all-supported-devices/356427
@@ -340,7 +456,7 @@ make -j 32 modules_install INSTALL_MOD_PATH=`pwd`/module_install_dir
 
 The built modules are created under the following directory:
 
-* `$TOP_FOLDER/linux-socfpga/module_install_dir
+* `$TOP_FOLDER/linux-socfpga/module_install_dir`
 
 
 <h4>Build Rootfs</h4>
@@ -352,17 +468,17 @@ cd $TOP_FOLDER
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
-# Use regilar prompt used in our devices root@<device>:~# instead of only #
+# Use regular prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
-# Adding applications that we normaly need
+# Adding applications that we normally need
 cat > configs/agilex5_defconfig <<EOT
 BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -399,7 +515,6 @@ cd ..
 mkdir rootfs && cd rootfs
 sudo tar xf $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz
 sudo cp -r $TOP_FOLDER/linux-socfpga/module_install_dir/lib/modules lib/
-# Needed to mount debugfs to get available /sys/kernel/debug features
 cat << EOF > ../S99mountSysKrnDbg.sh
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
@@ -503,7 +618,7 @@ mkdir $TOP_FOLDER/qspi-boot
 ```bash
 cd $TOP_FOLDER/qspi-boot
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -654,7 +769,9 @@ The following file is created:
 4\. Create U-Boot binary `u-boot.bin` with a size of exactly 2MB:
 
 
+
 ```bash
+cd $TOP_FOLDER/qspi-boot
 cp u-boot-socfpga/u-boot.itb .
 uboot_part_size=2*1024*1024
 uboot_size=`wc -c < u-boot.itb`
@@ -667,12 +784,13 @@ mv u-boot.itb u-boot.bin
 5\. Build the `rootfs.ubifs` file:
 
 
-
 ```bash
+cd $TOP_FOLDER/qspi-boot
 rm -rf rootfs rootfs.ubifs
 mkdir rootfs 
 tar -xzvf $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz -C rootfs
 cd rootfs
+sudo cp -r $TOP_FOLDER/linux-socfpga/module_install_dir/lib/modules lib/
 cat << EOF > ../S99mountSysKrnDbg.sh
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
@@ -681,7 +799,7 @@ cat << EOF > ../S99mountSysKrnDbg.sh
 # Provides: banner
 # Required-Start:
 # Required-Stop:
-# Default-Start:     S
+# Default-Start:     S
 # Default-Stop:
 ### END INIT INFO
 echo "Mounting debugfs..."
@@ -752,7 +870,7 @@ The following file is created:
 
 
 ```bash
-ln -s $TOP_FOLDER/agilex5_soc_devkit_ghrd_a55/output_files/baseline_a55.sof fpga.sof
+ln -s $TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof fpga.sof
 ln -s u-boot-socfpga/spl/u-boot-spl-dtb.hex spl.hex
 ln -s root.ubi hps.bin
 cat << EOF > flash_image.pfg
@@ -777,7 +895,7 @@ cat << EOF > flash_image.pfg
         <raw_file bitswap="1" type="RBF" id="Raw_File_2">hps.bin</raw_file>
     </raw_files>
     <flash_devices>
-        <flash_loader>A5ED065BB32AE6SR0</flash_loader>
+        <flash_loader>${{ env.DEVKIT_DEVICE_OPN }}</flash_loader>
         <flash_device type="MT25QU02G" id="Flash_Device_1">
             <partition reserved="1" fixed_s_addr="1" s_addr="0x00000000" e_addr="0x001FFFFF" fixed_e_addr="1" id="BOOT_INFO" size="0"/>
             <partition reserved="0" fixed_s_addr="0" s_addr="auto" e_addr="auto" fixed_e_addr="0" id="P1" size="0"/>
@@ -837,9 +955,10 @@ Note: You need to wipe the micro SD card or remove it from the board before star
 
 ## HPS NAND Board
 
-This section demonstrates how to build a Linux system from separate components, targetting the HPS NAND Board. Boot source is eMMC Flash.
+This section demonstrates how to build a Linux system from separate components, targeting the HPS NAND Board. Boot source is eMMC Flash.
 
 ### Boot from eMMC
+
 
 
 <h4>Setup Environment</h4>
@@ -849,9 +968,9 @@ This section demonstrates how to build a Linux system from separate components, 
 
 
 ```bash
-sudo rm -rf agilex5_boot.emmc
-mkdir agilex5_boot.emmc
-cd agilex5_boot.emmc
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_boot.emmc
+mkdir ${{ env.RECIPE_PREFIX }}_boot.emmc
+cd ${{ env.RECIPE_PREFIX }}_boot.emmc
 export TOP_FOLDER=`pwd`
 ```
 
@@ -874,7 +993,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -889,10 +1008,10 @@ source ~/altera_pro/26.1.1/qinit.sh
 
 ```bash
 cd $TOP_FOLDER
-rm -rf agilex5_soc_devkit_ghrd && mkdir agilex5_soc_devkit_ghrd && cd agilex5_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a5e065bb32aes1-emmc-baseline-a55.zip
-unzip dk-a5e065bb32aes1-emmc-baseline-a55.zip
-rm -f dk-a5e065bb32aes1-emmc-baseline-a55.zip
+rm -rf agilex5_soc_devkit_sed_a55 && mkdir agilex5_soc_devkit_sed_a55 && cd agilex5_soc_devkit_sed_a55
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
+unzip ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
+rm -f ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
 make baseline_a55-build
 pushd software/hps_debug && ./build.sh && popd
 quartus_pfg -c output_files/baseline_a55.sof \
@@ -903,8 +1022,10 @@ cd ..
 
 The following files are created:
 
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof`
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55_hps_debug.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55_hps_debug.sof`
+
+
 
 
 <h4>Build Arm Trusted Firmware</h4>
@@ -914,7 +1035,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware
 cd arm-trusted-firmware
 make -j 48 PLAT=agilex5 bl31 
 cd ..
@@ -933,12 +1054,12 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
 # only boot from SD, do not try QSPI and NAND
-sed -i 's/u-boot,spl-boot-order.*/u-boot\,spl-boot-order = \&mmc;/g' arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
+sed -i 's/u-boot,spl-boot-order.*/u-boot\,spl-boot-order = \&mmc;/g' arch/arm/dts/socfpga_agilex5_socdk_emmc-u-boot.dtsi
 # disable NAND in the device tree
 sed -i '/&nand {/!b;n;c\\tstatus = "disabled";' arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
 # swap gmac0 and gmac2
@@ -988,7 +1109,7 @@ CONFIG_SPI_FLASH_ISSI=y
 EOF
 # build U-Boot
 make clean && make mrproper
-make socfpga_agilex5_defconfig 
+make socfpga_agilex5_emmc_defconfig 
 # use created custom configuration file to merge with the default configuration obtained in .config file. 
 ./scripts/kconfig/merge_config.sh -O . -m .config config-fragment
 make -j 64
@@ -1007,13 +1128,12 @@ The following files are created:
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd.jic \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.jic \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0 \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o mode=ASX4 \
 -o hps=1
-
 ```
 
 The following file is created:
@@ -1028,7 +1148,7 @@ This is an optional step, in which you can build an HPS RBF file, which can be u
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd.rbf \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.rbf \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o hps=1
 ```
@@ -1045,11 +1165,18 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga
 cd linux-socfpga
-# WA: Adding no-1-8-v; to mmc node fix problem in 26.1 release 
+# WA: Adding no-1-8-v; to mmc node fix problem with ES Silicon which don't support the default HS modes
 sed -i '/mmc-hs200-1_8v;/a \\tno-1-8-v;' arch/arm64/boot/dts/intel/socfpga_agilex5_socdk_emmc.dts
-make defconfig 
+cat << EOF > config-fragment-agilex5
+# Enable Ethernet connectivity so we can get an IP address
+CONFIG_MARVELL_PHY=y
+EOF
+make defconfig
+# Apply custom Configs in file
+./scripts/kconfig/merge_config.sh -O ./ ./.config ./config-fragment-agilex5
+make oldconfig 
 make -j 64 Image && make intel/socfpga_agilex5_socdk_emmc.dtb
 ```
 
@@ -1096,17 +1223,17 @@ cd $TOP_FOLDER
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
-# Use regilar prompt used in our devices root@<device>:~# instead of only #
+# Use regular prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
-# Adding applications that we normaly need
+# Adding applications that we normally need
 cat > configs/agilex5_defconfig <<EOT
 BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -1143,6 +1270,7 @@ cd ..
 mkdir rootfs && cd rootfs
 sudo tar xf $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz
 sudo cp -r $TOP_FOLDER/linux-socfpga/module_install_dir/lib/modules lib/
+
 # Needed to mount debugfs to get available /sys/kernel/debug features
 cat << EOF > ../S99mountSysKrnDbg.sh
 #!/bin/sh
@@ -1194,7 +1322,7 @@ mkdir $TOP_FOLDER/helper-jic
 ```bash
 cd $TOP_FOLDER/helper-jic
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -1272,7 +1400,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER/helper-jic
 rm -f flash.pfg fpga.sof u-boot.bin spl.hex *.jic *.rbf
-ln -s $TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof fpga.sof
+ln -s $TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof fpga.sof
 ln -s u-boot-socfpga/u-boot.itb u-boot.bin
 ln -s u-boot-socfpga/spl/u-boot-spl-dtb.hex spl.hex
 cat << EOF > flash.pfg
@@ -1301,7 +1429,7 @@ cat << EOF > flash.pfg
             <partition reserved="0" fixed_s_addr="0" s_addr="auto" e_addr="auto" fixed_e_addr="0" id="P1" size="0"/>
             <partition reserved="0" fixed_s_addr="0" s_addr="0x00300000" e_addr="0x004CFFFF" fixed_e_addr="1" id="u-boot" size="0"/>
         </flash_device>
-        <flash_loader>A5ED065BB32AE5SR0</flash_loader>
+        <flash_loader>${{ env.DEVKIT_DEVICE_OPN }}</flash_loader>
     </flash_devices>
     <assignments>
         <assignment page="0" partition_id="P1">
@@ -1388,6 +1516,10 @@ quartus_pgm -c 1 -m jtag -o "pvi;ghrd.hps.jic"
 
 
 
+
+
+
+
 ## HPS Test Board
 
 This section demonstrates how to build a Linux system from separate components, targetting the HPS Test Board. Boot source is SD Card.
@@ -1402,9 +1534,9 @@ This section demonstrates how to build a Linux system from separate components, 
 
 
 ```bash
-sudo rm -rf agilex5_boot.test
-mkdir agilex5_boot.test
-cd agilex5_boot.test
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_boot.test
+mkdir ${{ env.RECIPE_PREFIX }}_boot.test
+cd ${{ env.RECIPE_PREFIX }}_boot.test
 export TOP_FOLDER=`pwd`
 ```
 
@@ -1427,7 +1559,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -1442,10 +1574,10 @@ source ~/altera_pro/26.1.1/qinit.sh
 
 ```bash
 cd $TOP_FOLDER
-rm -rf agilex5_soc_devkit_ghrd && mkdir agilex5_soc_devkit_ghrd && cd agilex5_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a5e065bb32aes1-test-baseline-a55.zip
-unzip dk-a5e065bb32aes1-test-baseline-a55.zip
-rm -f dk-a5e065bb32aes1-test-baseline-a55.zip
+rm -rf agilex5_soc_devkit_sed_a55 && mkdir agilex5_soc_devkit_sed_a55 && cd agilex5_soc_devkit_sed_a55
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-test-baseline-a55.zip
+unzip ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-test-baseline-a55.zip
+rm -f ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-test-baseline-a55.zip
 make baseline_a55-build
 pushd software/hps_debug && ./build.sh && popd
 quartus_pfg -c output_files/baseline_a55.sof \
@@ -1456,8 +1588,8 @@ cd ..
 
 The following files are created:
 
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof`
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55_hps_debug.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex5_soc_devkit_sed_a55/output_files/baseline_a55_hps_debug.sof`
 
 
 <h4>Build Arm Trusted Firmware</h4>
@@ -1467,7 +1599,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware
 cd arm-trusted-firmware
 make -j 48 PLAT=agilex5 bl31 
 cd ..
@@ -1486,7 +1618,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -1560,9 +1692,9 @@ The following files are created:
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd.jic \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.jic \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0 \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o mode=ASX4 \
 -o hps=1
@@ -1581,7 +1713,7 @@ This is an optional step, in which you can build an HPS RBF file, which can be u
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd.rbf \
+quartus_pfg -c agilex5_soc_devkit_sed_a55/output_files/baseline_a55.sof ghrd.rbf \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o hps=1
 ```
@@ -1599,7 +1731,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga
 cd linux-socfpga
 make defconfig 
 make -j 64 Image && make intel/socfpga_agilex5_socdk_debug.dtb
@@ -1642,13 +1774,13 @@ The built modules are created under the following directory:
 
 
 ```bash
-cd $TOP_FOLDER
+cd $TOP_FOLDER 
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
-# Use regilar prompt used in our devices root@<device>:~# instead of only #
+# Use regular prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
 # Adding applications that we normally need
 cat > configs/agilex5_defconfig <<EOT
@@ -1656,7 +1788,7 @@ BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -1699,10 +1831,10 @@ cat << EOF > ../S99mountSysKrnDbg.sh
 # SPDX-License-Identifier: GPL-2.0-only
 
 ### BEGIN INIT INFO
-# Provides: banner
+# Provides: banner
 # Required-Start:
 # Required-Stop:
-# Default-Start:     S
+# Default-Start:     S
 # Default-Stop:
 ### END INIT INFO
 echo "Mounting debugfs..."
@@ -1777,13 +1909,14 @@ Starting from 24.3.1 release, the Agilex™ 5 device is provided with the suppor
 
 In this boot flow, the BL2 (FSBL) is included in the bitstream together with the SDM FW and Quartus design (first phase only in HPS boot first mode). When booting from QSPI, this bitstream is stored in the QSPI memory. In this boot flow, the BL31 (Secure Monitor) is packed with the Linux kernel and device tree into a FIP format image. This format provides to ATF the information about the components included in the image in a partition header. The resulting FIP image is added to the final flash image used to boot from (QSPI, SDCard, NAND or eMMC). 
 
-When creating the flash image, it's necessary to provide the location in where ATF expects to find the FIP image (fip.bin). This is hardcoded in the ATF code (**plat/intel/soc/common/include/platform_def.h**) for each one of the flash devices in which this boot flow is supported as indicated in the next table:
+When creating the flash image, it's necessary to provide the location in where ATF expects to find the FIP image (fip.bin). This is hardcoded in the ATF code (**plat/altera/soc/common/include/platform_def.h**) for each one of the flash devices in which this boot flow is supported as indicated in the next table:
 
 | Flash Device | Definition | Location in Flash device |
 | :-- | :-- | :-- | 
 | QSPI | PLAT_QSPI_DATA_BASE | 0x3C00000 |
 | SDCard | PLAT_SDMMC_DATA_BASE | 0x0 |
 | eMMC | PLAT_SDMMC_DATA_BASE | 0x0 |
+
 
 The following sections provide instructions about how to generate the binaries to exercise this boot flow booting from different boot sources.  The instructions provided to build the binaries to boot form any flash device are expected to be executed togheter becuase therre are some dependencies among them. In all the cases the environment set up is needed. For dependencies, check at the beggining of each one of the sections.
 
@@ -1807,8 +1940,8 @@ Here we provide all the steps needed to create the binaries that allow you to ex
 
 
 ```bash
-sudo rm -rf agilex5_boot.atf2linux_sd_qspi
-mkdir agilex5_boot.atf2linux_sd_qspi && cd agilex5_boot.atf2linux_sd_qspi
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_boot.atf2linux_sd_qspi
+mkdir ${{ env.RECIPE_PREFIX }}_boot.atf2linux_sd_qspi && cd ${{ env.RECIPE_PREFIX }}_boot.atf2linux_sd_qspi
 export TOP_FOLDER=`pwd`
 ```
 
@@ -1830,7 +1963,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -1841,12 +1974,13 @@ source ~/altera_pro/26.1.1/qinit.sh
 
 
 
+
 ```bash
 cd $TOP_FOLDER
-rm -rf agilex5_soc_devkit_ghrd_sdqspi && mkdir agilex5_soc_devkit_ghrd_sdqspi && cd agilex5_soc_devkit_ghrd_sdqspi
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a5e065bb32aes1-enablement-baseline-a55.zip
-unzip dk-a5e065bb32aes1-enablement-baseline-a55.zip
-rm -f dk-a5e065bb32aes1-enablement-baseline-a55.zip
+rm -rf agilex5_soc_devkit_sed_a55_sdqspi && mkdir agilex5_soc_devkit_sed_a55_sdqspi && cd agilex5_soc_devkit_sed_a55_sdqspi
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+unzip ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+rm -f ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
 make baseline_a55-build
 pushd software/hps_debug && ./build.sh && popd
 quartus_pfg -c output_files/baseline_a55.sof \
@@ -1859,9 +1993,9 @@ cd ..
 
 The following file is created:
 
-* $TOP_FOLDER/agilex5_soc_devkit_ghrd_sdqspi/output_files/baseline_a55.sof
+* $TOP_FOLDER/agilex5_soc_devkit_sed_a55_sdqspi/output_files/baseline_a55.sof
 
-**NOTE:** In this example we build the Quartus design using **a5ed065es-premium-devkit-oobe-baseline-a55.zip** which uses one of the **a55** cores (core 0) as the **boot core** . You can also start with the **a5ed065es-premium-devkit-oobe-baseline-a76.zip** to use one of the **a76** cores (core 2) as the **boot core**. In that case, the **make baseline_a76-build** command would be required to build the Quartus design producing the **baseline_a76.sof** file. 
+
 
 <h4>Build Arm Trusted Firmware</h4>
 
@@ -1871,7 +2005,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware-sdcard
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-sdcard
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-sdcard
 cd arm-trusted-firmware-sdcard
 make realclean
 # Setting Bootsource as SDMMC
@@ -1894,7 +2028,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga-sdcard
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-sdcard
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-sdcard
 cd linux-socfpga-sdcard
 
 cat << EOF > config-fragment-agilex5
@@ -1973,13 +2107,13 @@ The built modules are created under the following directory:
 
 
 ```bash
-cd $TOP_FOLDER
+cd $TOP_FOLDER 
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
-# Use regilar prompt used in our devices root@<device>:~# instead of only #
+# Use regular prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
 # Adding applications that we normally need
 cat > configs/agilex5_defconfig <<EOT
@@ -1987,7 +2121,7 @@ BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -2014,19 +2148,20 @@ The following files are created:
 
 
 
+
 ```bash
 cd $TOP_FOLDER
 rm -rf jic_sdcard
 mkdir jic_sdcard && cd jic_sdcard
 # Convert fsbl
 aarch64-none-linux-gnu-objcopy -v -I binary -O ihex --change-addresses 0x00000000 $TOP_FOLDER/arm-trusted-firmware-sdcard/build/agilex5/release/bl2.bin fsbl.hex
-ln -s $TOP_FOLDER/agilex5_soc_devkit_ghrd_sdqspi/output_files/baseline_a55.sof baseline_a55.sof
+ln -s $TOP_FOLDER/agilex5_soc_devkit_sed_a55_sdqspi/output_files/baseline_a55.sof baseline_a55.sof
 # Create .jic file
 quartus_pfg -c baseline_a55.sof \
 design_atf.jic \
 -o hps_path=fsbl.hex \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0  \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }}  \
 -o mode=ASX4 \
 -o hps=1
 ```
@@ -2061,16 +2196,15 @@ mkdir rootfs && cd rootfs
 sudo tar -xf $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz
 sudo cp $TOP_FOLDER/jic_sdcard/design_atf.core.rbf root/
 sudo cp -r $TOP_FOLDER/linux-socfpga-sdcard/module_install_dir/lib/modules lib/
-# Needed to mount debugfs to get available /sys/kernel/debug features
 cat << EOF > ../S99mountSysKrnDbg.sh
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 
 ### BEGIN INIT INFO
-# Provides: banner
+# Provides: banner
 # Required-Start:
 # Required-Stop:
-# Default-Start:     S
+# Default-Start:     S
 # Default-Stop:
 ### END INIT INFO
 echo "Mounting debugfs..."
@@ -2083,6 +2217,7 @@ sudo python3 make_sdimage_p3.py -f \
 -P fip.bin,num=1,format=raw,size=64M,type=a2 \
 -P rootfs/*,num=2,format=ext3,size=448M \
 -s 512M -n sdimage_atf.img
+
 ```
 
 
@@ -2135,13 +2270,8 @@ NOTICE:  BL31: Initializing runtime services
 [   12.156912] socfpga-dwmac 10830000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
 [   18.401711] dw-apb-uart 10c02000.serial: failed to request DMA
 
-Poky (Yocto Project Reference Distro) 5.1.3 agilex5_dk_a5e065bb32aes1 /dev/ttyS0
-
-agilex5_dk_a5e065bb32aes1 login: root
-
-WARNING: Poky is a reference Yocto Project distribution that should be used for testing and development purposes only. It is recommended that you create your own distribution for production use.
-
-root@agilex5_dk_a5e065bb32aes1:~# 
+agilex5 login: root
+root@agilex5:~# 
 
 ```
 
@@ -2151,9 +2281,9 @@ This section provides instructions to build binaries to exercise ATF to Linux di
 
 **NOTE:** This section depends on some steps from the [ATF to Linux from SD Card](#atf-to-linux-from-sd-card) section. So, to build the binaries in this section, the instructions in the following sections need to be executed earlier:
 
-* Toolchain Setup  in [Boot from SD Card in ATF2Linux flow](#boot-from-sd-card_2)
-* Build Quartus Design in [Boot from SD Card in ATF2Linux flow](#boot-from-sd-card_2)
-* Build Linux File System  in [Boot from SD Card in ATF2Linux flow](#boot-from-sd-card_2) 
+* [Toolchain Setup (ATF-To-Linux)](#toolchain-setup-atf-to-linux)
+* [Build Quartus Design SD_QSPI (ATF-To-Linux)](#build-quartus-design-sd_qspi-atf-to-linux)
+* [Build Linux File System  (ATF-To-Linux)](#build-linux-file-system-atf-to-linux)
 
 ATF requires to be rebuilt to enable booting from QSPI by setting **SOCFPGA_BOOT_SOURCE_QSPI** to '1'. Linux also need to be rebuild since this time we are including a JFFS2 file system and since booting from QSPI we need to change some parameters in the device tree. The FIP image is created in the same way but this time the FIP image is put into the QSPI image using a specific .pfg file. In this .pfg file, we are indicating that the fip file will be located at **0x3C00000** location in the QSPI since this is also indicated by the **PLAT_QSPI_DATA_BASE** definition in the ATF.
 
@@ -2168,7 +2298,7 @@ ATF requires to be rebuilt to enable booting from QSPI by setting **SOCFPGA_BOOT
 cd $TOP_FOLDER
 # Building ATF
 rm -rf arm-trusted-firmware-qspi
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-qspi
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-qspi
 cd arm-trusted-firmware-qspi
 
 make realclean
@@ -2193,7 +2323,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga-qspi
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-qspi
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-qspi
 cd linux-socfpga-qspi
 
 ## Modify QSPI clock frequency to 50 MHz to match ATF and modify the QSPI partitions ranges to fit the current images
@@ -2292,7 +2422,7 @@ cat << EOF > qspi_flash_image_agilex5_boot.pfg
           <partition reserved="0" fixed_s_addr="0" s_addr="0x03C00000" e_addr="auto" fixed_e_addr="0" id="fip" size="0"/>
           <partition reserved="0" fixed_s_addr="0" s_addr="0x07000000" e_addr="auto" fixed_e_addr="0" id="Rootfs" size="0"/>
       </flash_device>
-      <flash_loader>A5ED065BB32AE6SR0</flash_loader>
+      <flash_loader>${{ env.DEVKIT_DEVICE_OPN }}</flash_loader>
   </flash_devices>
   <assignments>
       <assignment page="0" partition_id="P1">
@@ -2318,7 +2448,7 @@ $TOP_FOLDER/arm-trusted-firmware-qspi/build/agilex5/release/tools/fiptool/fiptoo
 --nt-fw-config $TOP_FOLDER/linux-socfpga-qspi/arch/arm64/boot/dts/intel/socfpga_agilex5_socdk_qspi_atfboot.dtb fip.bin
 
 # Create the jic file
-ln -s $TOP_FOLDER/agilex5_soc_devkit_ghrd_sdqspi/output_files/baseline_a55.sof baseline_a55.sof
+ln -s $TOP_FOLDER/agilex5_soc_devkit_sed_a55_sdqspi/output_files/baseline_a55.sof baseline_a55.sof
 ln -s $TOP_FOLDER/buildroot/output/images/rootfs.jffs2 rootfs.bin
 quartus_pfg -c qspi_flash_image_agilex5_boot.pfg
 
@@ -2370,16 +2500,11 @@ NOTICE:  BL31: Built : 13:04:57, Mar 25 2025
 [    9.565492] socfpga-dwmac 10830000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
 [   15.047704] dw-apb-uart 10c02000.serial: failed to request DMA
 
-Poky (Yocto Project Reference Distro) 5.1.3 agilex5_dk_a5e065bb32aes1 /dev/ttyS0
 
-agilex5_dk_a5e065bb32aes1 login: root
-
-WARNING: Poky is a reference Yocto Project distribution that should be used for testing and development purposes only. It is recommended that you create your own distribution for production use.
-
-root@agilex5_dk_a5e065bb32aes1:~# 
+agilex5 login: root
+root@agilex5:~# 
 
 ```
-
 
 **NOTE: ** In case you need a service from **/sys/kernel/debug** in Linux, you need to manually mount **debugfs**  with the following command:
 
@@ -2395,7 +2520,7 @@ mount -t debugfs none /sys/kernel/debug/
 
 This section provides instructions to build binaries to exercise ATF to Linux direct boot flow booting from a eMMC card.
 
-The Quartus design must be re-built as this time it's required a Quartus design specific to boot from eMMC.  ATF also requires to be rebuilt to enable booting from eMMC by setting SOCFPGA_BOOT_SOURCE_SDMMC to '1' and setting MMC_DEVICE_TYPE to '0' (eMMC used instead of SD Card). Linux also need to be re-built because we need to addapt the device tree to use the correct configuration to boot from eMMC. The FIP image and the eMMC image are created in the same way than for the SD Card use case.
+The Quartus design must be re-built as this time it's required a Quartus design specific to boot from eMMC.  ATF also requires to be rebuilt to enable booting from eMMC by setting SOCFPGA_BOOT_SOURCE_SDMMC to '1' and setting MMC_DEVICE_TYPE to '0' (eMMC used instead of SD Card). The FIP image and the eMMC image are created in the same way than for the SD Card use case.
 
    ![](images/ATF_Linux_Image_eMMC.jpg) 
 
@@ -2405,8 +2530,8 @@ The Quartus design must be re-built as this time it's required a Quartus design 
 
 
 ```bash
-sudo rm -rf agilex5_boot.atf2linux_emmc
-mkdir agilex5_boot.atf2linux_emmc && cd agilex5_boot.atf2linux_emmc
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_boot.atf2linux_emmc
+mkdir ${{ env.RECIPE_PREFIX }}_boot.atf2linux_emmc && cd ${{ env.RECIPE_PREFIX }}_boot.atf2linux_emmc
 export TOP_FOLDER=`pwd`
 ```
 
@@ -2428,7 +2553,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -2436,17 +2561,17 @@ source ~/altera_pro/26.1.1/qinit.sh
 
 
 
-<h4>Build Hardware Design</h4>
+<h4>Build Quartus Design</h4>
 
 
 
 
 ```bash
 cd $TOP_FOLDER
-rm -rf agilex5_soc_devkit_ghrd_emmc && mkdir agilex5_soc_devkit_ghrd_emmc && cd agilex5_soc_devkit_ghrd_emmc
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a5e065bb32aes1-emmc-baseline-a55.zip
-unzip dk-a5e065bb32aes1-emmc-baseline-a55.zip
-rm -f dk-a5e065bb32aes1-emmc-baseline-a55.zip
+rm -rf agilex5_soc_devkit_sed_a55_emmc && mkdir agilex5_soc_devkit_sed_a55_emmc && cd agilex5_soc_devkit_sed_a55_emmc
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
+unzip ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
+rm -f ${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip
 make baseline_a55-build
 pushd software/hps_debug && ./build.sh && popd
 quartus_pfg -c output_files/baseline_a55.sof \
@@ -2459,7 +2584,11 @@ cd ..
 
 The following file is created:
 
-* $TOP_FOLDER/agilex5_soc_devkit_ghrd_emmc/output_files/baseline_a55.sof
+* $TOP_FOLDER/agilex5_soc_devkit_sed_a55_emmc/output_files/baseline_a55.sof
+
+**NOTE:** In this example we build the Quartus design using **${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip** which uses one of the **a55** cores (core 0) as the **boot core** . You can also start with the **${{ env.DEVKIT_PREFIX }}-${{ env.DEVKIT_ID }}-emmc-baseline-a55.zip** to use one of the **a76** cores (core 2) as the **boot core**. In that case, the **make baseline_a76-build** command would be required to build the Quartus design producing the **baseline_a76.sof** file. 
+
+
 
 
 <h4>Build Arm Trusted Firmware</h4>
@@ -2471,11 +2600,10 @@ The following file is created:
 cd $TOP_FOLDER
 # Building ATF
 rm -rf arm-trusted-firmware-emmc
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-emmc
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-emmc
 cd arm-trusted-firmware-emmc
 # Indicate that we will boot from eMMC instead of SDCard
 sed -i 's/\#define MMC_DEVICE_TYPE.*/\#define MMC_DEVICE_TYPE						0  \/\* MMC = 0, SD = 1 \*\//g' plat/intel/soc/agilex5/include/socfpga_plat_def.h
-
 make realclean
 # Setting Bootsource as SDMMC
 make bl2 bl31 PLAT=agilex5 fiptool  ARM_LINUX_KERNEL_AS_BL33=1  PRELOADED_BL33_BASE=0x82000000 ARM_PRELOADED_DTB_BASE=0x90000000 SOCFPGA_BOOT_SOURCE_SDMMC=1
@@ -2499,10 +2627,10 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga-emmc
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-emmc
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-emmc
 cd linux-socfpga-emmc
 
-# WA: Adding no-1-8-v; to mmc node fix problem in 26.1 release
+# WA: Adding no-1-8-v; to mmc node fix problem with ES Silicon which don't support the default HS modes
 sed -i '/mmc-hs200-1_8v;/a \\tno-1-8-v;' arch/arm64/boot/dts/intel/socfpga_agilex5_socdk_emmc.dts
 cat << EOF > config-fragment-agilex5
 # Enable DHCP 
@@ -2581,13 +2709,13 @@ rm -rf jic_emmc
 mkdir jic_emmc && cd jic_emmc
 # Convert fsbl
 aarch64-none-linux-gnu-objcopy -v -I binary -O ihex --change-addresses 0x00000000 $TOP_FOLDER/arm-trusted-firmware-emmc/build/agilex5/release/bl2.bin fsbl.hex
-ln -s $TOP_FOLDER/agilex5_soc_devkit_ghrd_emmc/output_files/baseline_a55.sof baseline_a55.sof
+ln -s $TOP_FOLDER/agilex5_soc_devkit_sed_a55_emmc/output_files/baseline_a55.sof baseline_a55.sof
 # Create .jic file
 quartus_pfg -c baseline_a55.sof \
 emmc_atf.jic \
 -o hps_path=fsbl.hex \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0  \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }}  \
 -o mode=ASX4 \
 -o hps=1
 ```
@@ -2606,13 +2734,13 @@ The following files are created:
 
 
 ```bash
-cd $TOP_FOLDER
+cd $TOP_FOLDER 
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
-# Use regilar prompt used in our devices root@<device>:~# instead of only #
+# Use regular prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
 # Adding applications that we normally need
 cat > configs/agilex5_defconfig <<EOT
@@ -2620,7 +2748,7 @@ BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -2636,7 +2764,7 @@ make -j 64
 
 The following file is created:
 
-* $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz 
+* $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz
 
 <h4>Build eMMC Image</h4>
 
@@ -2662,16 +2790,15 @@ mkdir rootfs && cd rootfs
 sudo tar -xf $TOP_FOLDER/buildroot/output/images/rootfs.tar.gz
 sudo cp $TOP_FOLDER/jic_emmc/emmc_atf.core.rbf root/
 sudo cp -r $TOP_FOLDER/linux-socfpga-emmc/module_install_dir/lib/modules lib/
-# Needed to mount debugfs to get available /sys/kernel/debug features
 cat << EOF > ../S99mountSysKrnDbg.sh
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 
 ### BEGIN INIT INFO
-# Provides: banner
+# Provides: banner
 # Required-Start:
 # Required-Stop:
-# Default-Start:     S
+# Default-Start:     S
 # Default-Stop:
 ### END INIT INFO
 echo "Mounting debugfs..."
@@ -2780,11 +2907,10 @@ NOTICE:  BL31: Built : 20:10:21, Jul 31 2025
 [    9.345961] socfpga-dwmac 10810000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
 [   15.171626] dw-apb-uart 10c02000.serial: failed to request DMA
 
-Poky (Yocto Project Reference Distro) 5.1.4 agilex5_dk_a5e065bb32aes1 /dev/ttyS0
-
-agilex5_dk_a5e065bb32aes1 login: 
+agilex5 login: 
 
 ```
+
 
 ## Reconfiguring Core Fabric from U-Boot
 The HPS (Legacy and Baseline) System Example Design configures the FPGA core fabric only once by U-boot during the Linux launch using the **bootm** command. In the bootloaders build flow, the reconfiguration is done in the U-Boot Shell through the **fpga load** command.
@@ -2861,14 +2987,35 @@ vi linux-socfpga/arch/arm64/boot/dts/intel/overlay.dts
 
 The explanation of the keywords:
 
-| Keyword | Meaning |
-| :-- | :-- |
-| fragment@0 | Node Name of the Overlay |
-| target-path | Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c |
-| fragment@0 <br>#address-cells<br>#size-cells | This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors |
-| \_\_overlay__ <br>#address-cells<br>#size-cells | These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi |
-| firmware-name = "overlay.rbf" | The fabric's file name |
-|||
+<table class="extended-table">
+  <tr>
+    <th>Keyword</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>fragment@0</td>
+    <td>Node Name of the Overlay</td>
+  </tr>
+  <tr>
+    <td>target-path</td>
+    <td>Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c</td>
+  </tr>
+  <tr>
+    <td>fragment@0 <br>#address-cells<br>#size-cells</td>
+    <td>This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors</td>
+  </tr>
+  <tr>
+    <td>\_\_overlay__ <br>#address-cells<br>#size-cells</td>
+    <td>These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi</td>
+  </tr>
+  <tr>
+    <td>firmware-name = "overlay.rbf"</td>
+    <td>The fabric's file name</td>
+  </tr>
+  <tr>
+    <td colspan="2"></td>
+  </tr>
+</table>
 
 
 2\. Add the newly created overlay file **overlay.dtb** into the Makefile:
@@ -3038,4 +3185,5 @@ You are responsible for safety of the overall system, including compliance with 
 <sup>&copy;</sup> Altera Corporation.  Altera, the Altera logo, and other Altera marks are trademarks of Altera Corporation.  Other names and brands may be claimed as the property of others. 
 
 OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of the Khronos Group™. 
+
 

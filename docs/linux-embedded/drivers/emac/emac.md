@@ -1,6 +1,6 @@
 # **Ethernet Media Access Controller (EMAC) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 15, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -43,7 +43,7 @@ which can be accessed by the on-board Arm processors.
 
 The EMAC is an integration of the Synopsys Ethernet XGMAC IP with the SMTG hub and
 external memory. The EMAC can be accessed from HPS or FPGA fabric over an AXI
-interface. For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
+interface. For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
 
 * IEEE 1588-2008 Advanced Timestamp: Precision Time Protocol (PTP), 2-steps, PTP offload and timestamping
 * IEEE 802.1AS: Timing and synchronization
@@ -60,7 +60,7 @@ interface. For more information please refer to the [Agilex 5 Hard Processor Sys
 
 ## **Driver Sources**
 
-The source code for this driver can be found at [https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/net/ethernet/stmicro/stmmac/](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/net/ethernet/stmicro/stmmac/).  
+The source code for this driver can be found at [https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/net/ethernet/stmicro/stmmac/](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/net/ethernet/stmicro/stmmac/).  
 
 ## **Driver Capabilities**
 
@@ -78,7 +78,7 @@ CONFIG_STMMAC_ETH
 
 ## **Device Tree**
 
-Example Device tree location: [https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+Example Device tree location: [https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
 
 ![gmac_device_tree](images/gmac_device_tree.png)
 

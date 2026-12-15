@@ -10,12 +10,12 @@ Documentation for the FPGA AI Suite is split across a few publications. Use the 
 
 | Title and Description | Link |
 |----------------------|------|
-| **Release Notes**<br>Provides late-breaking information about the FPGA AI Suite including new features, important bug fixes, and known issues. | [Link](https://www.intel.com/content/www/us/en/docs/programmable/772497/2025-3/version-release-notes.html) |
-| **Getting Started Guide**<br>Get up and running with the FPGA AI Suite by learning how to initialize your compiler environment and reviewing the various design examples and tutorials provided with the FPGA AI Suite | [Link](https://www.intel.com/content/www/us/en/docs/programmable/768970/2025-1/getting-started-guide.html) |
-| **AN 1008: Using the FPGA AI Suite Docker Image**<br>Describes how to install and run the FPGA AI Suite Docker image with a Docker client running on a Microsoft* Windows* system. The containerized FPGA AI Suite enables easy and quick access to the various tools in FPGA AI Suite. | [Link](https://www.intel.com/content/www/us/en/docs/programmable/820119/2025-1/using-the-docker-image-overview.html) |
-| **IP Reference Manual**<br>Provides an overview of the FPGA AI Suite IP and the parameters you can set to customize it. This document also covers the FPGA AI Suite IP generation utility. | [Link](https://www.intel.com/content/www/us/en/docs/programmable/768974/2025-1/reference-manual.html) |
-| **Compiler Reference Manual**<br>Describes the use modes of the graph compiler (`dla_compiler`). It also provides details about the compiler command options and the format of compilation inputs and outputs. | [Link](https://www.intel.com/content/www/us/en/docs/programmable/768972/2025-1/compiler-reference-manual.html) |
-| **Design Examples User Guide**<br>Describes the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel Distribution of OpenVINO toolkit, and various development boards (depending on the design example). | [Link](https://www.intel.com/content/www/us/en/docs/programmable/848957/2025-1/design-examples-user-guide.html) |
+| **Release Notes**<br>Provides late-breaking information about the FPGA AI Suite including new features, important bug fixes, and known issues. | [Link](https://docs.altera.com/r/docs/772497/current) |
+| **Getting Started Guide**<br>Get up and running with the FPGA AI Suite by learning how to initialize your compiler environment and reviewing the various design examples and tutorials provided with the FPGA AI Suite | [Link](https://docs.altera.com/r/docs/768970/current) |
+| **AN 1008: Using the FPGA AI Suite Docker Image**<br>Describes how to install and run the FPGA AI Suite Docker image with a Docker client running on a Microsoft* Windows* system. The containerized FPGA AI Suite enables easy and quick access to the various tools in FPGA AI Suite. | [Link](https://docs.altera.com/r/docs/820119/current) |
+| **IP Reference Manual**<br>Provides an overview of the FPGA AI Suite IP and the parameters you can set to customize it. This document also covers the FPGA AI Suite IP generation utility. | [Link](https://docs.altera.com/r/docs/768974/current) |
+| **Compiler Reference Manual**<br>Describes the use modes of the graph compiler (`dla_compiler`). It also provides details about the compiler command options and the format of compilation inputs and outputs. | [Link](https://docs.altera.com/r/docs/768972/current) |
+| **Design Examples User Guide**<br>Describes the design and implementation for accelerating AI inference using the FPGA AI Suite, Intel Distribution of OpenVINO toolkit, and various development boards (depending on the design example). | [Link](https://docs.altera.com/r/docs/848957/current) |
 
 # 2. FPGA AI Suite Design Examples
 
@@ -39,9 +39,9 @@ The following is a comprehensive list of the available FPGA AI Suite Design Exam
 |---------|-------------|-------------------|------|--------|---------|---------------------------|---------------------------|
 | PCIe-Attached | Agilex 7 | External host processor | DDR | M2M | agx7_de10_pcie | [Terasic DE10-Agilex Development Board (DE10-Agilex-B2E2)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=142&No=1252&PartNo=2#contents) |
 | PCIe-Attached|Agilex 7 |External host processor |DDR |M2M | agx7_iseries_ofs_pcie | [Agilex 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/a1jui0000049utmmam/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile) |
-| PCIe-Attached|Agilex 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Intel FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://www.intel.com/content/www/us/en/content-details/779620/a-smartnic-for-accelerating-communications-and-networking-workloads.html) |
-| Hostless DDR-Free | Agilex 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.intel.com/content/www/us/en/products/details/fpga/development-kits/agilex/agi027.html) |
-| Hostless JTAG Attached | Agilex 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.intel.com/content/www/us/en/products/details/fpga/development-kits/agilex/a5e065b-modular.html) |
+| PCIe-Attached|Agilex 7 |External host processor |DDR |M2M | agx7_n6001_ofs_pcie | [Intel FPGA SmartNIC N6001-PL Platform (without Ethernet controller)](https://docs.altera.com/v/u/docs/779620/a-smartnic-for-accelerating-communications-and-networking-workloads) |
+| Hostless DDR-Free | Agilex 7 | Hostless | DDR-Free | Direct | agx7_iseries_ddrfree | [Agilex 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)](https://www.altera.com/products/devkit/po-3247/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile-rev-b) |
+| Hostless JTAG Attached | Agilex 5 |Hostless | DDR | M2M | agx5e_modular_jtag | [Agilex 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit) |
 | SoC | Agilex 7 | On-device HPS | DDR | M2M and S2M | agx7_soc_m2m<br>agx7_soc_s2m | [Agilex 7 FPGA I-Series Transceiver-SoC Development Kit (DK-SIAGI027FC)](https://www.altera.com/products/devkit/a1jui0000049utnmam/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile) |
 |SoC | Arria 10 |On-device HPS |DDR |M2M and S2M | a10_soc_m2m<br>a10_soc_s2m | [Arria 10 SX SoC FPGA Development Kit (DK-SOC-10AS066S)](https://www.altera.com/products/devkit/a1jui0000049utgmam/arria-10-sx-soc-development-kit) |
 |SoC | Agilex 5 |On-device HPS |DDR |M2M and S2M | agx5_soc_m2m<br>agx5_soc_s2m | [Agilex 5 FPGA E-Series 065B Modular Development Kit (MK-A5E065BB32AES1)](https://www.altera.com/products/devkit/a1jui0000049utbmam/agilex-5-fpga-and-soc-e-series-development-kit-modular) |
@@ -87,7 +87,7 @@ The FPGA AI Suite Open FPGA Stack (OFS) for PCIe-attach design examples demonstr
 * Agilex 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)
 * Intel FPGA SmartNIC N6001-PL Platform (without Ethernet controller)
 
-**Tip:** N6001-PL SmartNIC boards are available through ODM partners. For more information, including ordering information, refer to the [SmartNIC N6000-PL product brief](https://cdrdv2-public.intel.com/779620/fpga-smartnic-n6000-pl-platform-product-brief.pdf).
+**Tip:** N6001-PL SmartNIC boards are available through ODM partners. For more information, including ordering information, refer to the [SmartNIC N6000-PL product brief](https://docs.altera.com/v/u/docs/779620/a-smartnic-for-accelerating-communications-and-networking-workloads).
 
 Use this document to help you understand how to create the OFS for PCIe-attach design example with the targeted FPGA AI Suite architecture and number of instances and compiling the design for use with the Intel FPGA Basic Building Blocks (BBBs) system.
 
@@ -116,7 +116,7 @@ The DDR-Free design example is implemented with the following components:
 * Agilex 7 FPGA I-Series Development Kit ES2 (DK-DEV-AGI027RBES)
 * Sample hardware and software systems that illustrate the use of these components
 
-For more details about DDR-free operation, refer to [DDR-Free Operation](https://www.intel.com/content/www/us/en/docs/programmable/768974/2025-1/ddr-free-operation.html) in the [FPGA AI Suite IP Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/768974/2025-1/reference-manual.html).
+For more details about DDR-free operation, refer to [DDR-Free Operation](https://docs.altera.com/r/docs/768974/2025.1/fpga-ai-suite-ip-reference-manual/ddr-free-operation) in the [FPGA AI Suite IP Reference Manual](https://docs.altera.com/r/docs/768974/2025.1/fpga-ai-suite-ip-reference-manual/fpga-ai-suite-ip-reference-manual).
 
 The design example build scripts in [Building the FPGA AI Suite Runtime]() let you choose from a variety of architecture files and build your own bitstreams, provided that you have a license permitting bitstream generation.
 

@@ -1,0 +1,15 @@
+# Development kit definition for DK-A5E013BM16AEA. Pulled in by pages through env_add_from in their config.yml.
+# Only values that are identical for every page of this kit belong here.
+env:
+  DEVKIT_NAME: 'Agilex™ 5 FPGA E-Series 013B Development Kit'
+  DEVKIT_VARIANT: '013B'
+  DEVKIT_VARIANT_L: '013b'
+  DEVKIT_DEVICE_OPN: 'A5ED013BM16AE4SCS'
+  DEVKIT_PROD_URL: 'https://www.altera.com/products/devkit/po-3196/agilex-5-fpga-e-series-013b-development-kit'
+  DEVKIT_ID: 'a5e013bm16aea'
+  DEVKIT_PREFIX: 'dk'
+  DEVKIT_BASE_DESIGN: 'dk-a5e013bm16aea'
+  DEVKIT_SUFFIX: ''
+  DEVKIT_SLUG: '013B'
+  DEVKIT_SLUG_L: '013b'
+  RECIPE_PREFIX: 'agilex5_013b'

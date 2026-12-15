@@ -1,6 +1,6 @@
 # **Host Attach Memory Subsystem IP Driver**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 15, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/memory/dfl-emif.c?h=master)
 
@@ -25,7 +25,7 @@ The memory subsystem IP provides the following components:
 * A memory controller that implements all the memory commands and protocol-level requirements.
 * A soft logic adapter to boost memory throughput by traffic shaping.
 
-The memory subsystem supports DDR4 and DIMMs. For more information about this IP, please refer to the [Agilex 7 F-Series and I-Series FPGA Memory Subsystem IP User Guide](https://www.intel.com/content/www/us/en/docs/programmable/789389).
+The memory subsystem supports DDR4 and DIMMs. For more information about this IP, please refer to the [Agilex 7 F-Series and I-Series FPGA Memory Subsystem IP User Guide](https://docs.altera.com/r/docs/789389/current).
 
 ![](./images/agx7_mem_ss.png)
 
