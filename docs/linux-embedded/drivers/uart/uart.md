@@ -1,6 +1,6 @@
 # **UART Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/tty/serial/8250/8250_dw.c)
 
@@ -12,7 +12,7 @@ The Hard Processor System (HPS) provides two UART controllers for asynchronous s
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![uart_diagram](images/uart_diagram.png){: style="height:450px;width:450px"}
 

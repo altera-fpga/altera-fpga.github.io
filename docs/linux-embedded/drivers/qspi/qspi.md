@@ -1,6 +1,6 @@
 # **QSPI Driver for Hard Processor System (HPS)**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -19,7 +19,7 @@ The Quad Serial Peripheral Interface (QSPI) driver manages the QSPI controller i
 * Programmable write-protected regions
 * Programmable delays between transactions
 
-To find out more about the QSPI controller within the HPS please refer to the [Altera® Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346). 
+To find out more about the QSPI controller within the HPS please refer to the [Altera® Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current). 
 
 ## **Driver Capabilities**
 
@@ -28,7 +28,7 @@ To find out more about the QSPI controller within the HPS please refer to the [A
 
 ## **Driver Sources**
 
-The source code for this driver can be found at [https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/spi/spi-cadence-quadspi.c](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/spi/spi-cadence-quadspi.c).
+The source code for this driver can be found at [https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/spi/spi-cadence-quadspi.c](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/drivers/spi/spi-cadence-quadspi.c).
 
 ## **Kernel Configurations**
 
@@ -46,7 +46,7 @@ In Linux you can select the QSPI erase sector size to be 4 KB or 64 KB using **C
 
 Example Device tree location:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
 
 ![qspi_device_tree](images/qspi_device_tree.png)
 
@@ -122,7 +122,7 @@ Observe that the 0x108d2000 address corresponds to the address of the QSPI contr
    Copied 65536 bytes from address 0x0bdf0000 in flash to read.img
    ```
 
-7. Compare the data read in **read.img** file against the random data writen stored in the **empty.img** file. Observed that no output indicates that the files match.
+7. Compare the data read in **read.img** file against the random data written stored in the **empty.img** file. Observed that no output indicates that the files match.
 
    ```
    root@testsocfpga:~# diff -q empty.img read.img

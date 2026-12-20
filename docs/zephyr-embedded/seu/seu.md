@@ -1,6 +1,6 @@
 **Single Error Upset (SEU) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [In Progress](https://github.com/zephyrproject-rtos/zephyr/pull/67097)
 
@@ -10,7 +10,7 @@ Last updated: **October 06, 2026**
 
 The SEU driver is meticulously crafted to fulfill a dual purpose within its operational framework. Its primary function lies in promptly detecting and reporting single event upsets errors to users. Additionally, this subsystem offers a streamlined mechanism for the deliberate insertion of errors.
 
-For more information, please refer to the [Agilex5 SEU Mitigation](https://www.intel.com/content/www/us/en/docs/programmable/813649/24-1/seu-mitigation-overview-fm-sm.html).
+For more information, please refer to the [Agilex5 SEU Mitigation](https://docs.altera.com/r/docs/813649/current).
 
 ## **Driver Sources**
 

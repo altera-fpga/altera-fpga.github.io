@@ -1,6 +1,6 @@
 # **General Purpose I/O Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpio/gpio-dwapb.c)
 
@@ -10,7 +10,7 @@ Last updated: **October 06, 2026**
 
 The Hard Processor System (HPS) provides two General-Purpose I/O (GPIO) interface modules.
 
-The GPIO interface supports Digital debounce, configurable interrupt mode, and has up to 48 dedicated I/O pins. For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
+The GPIO interface supports Digital debounce, configurable interrupt mode, and has up to 48 dedicated I/O pins. For more information please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
 
 The figure below shows a block diagram of the GPIO interface:
 

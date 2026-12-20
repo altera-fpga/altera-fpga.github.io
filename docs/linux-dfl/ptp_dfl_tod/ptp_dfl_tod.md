@@ -1,6 +1,6 @@
 # **Ethernet IEEE 1588 Time of Day Clock FPGA IP Driver for Host Attach**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/ptp/ptp_dfl_tod.c?h=master)
 
@@ -10,7 +10,7 @@ This page provides an overview of the Time-of-day driver for the Time of Day Clo
 
 ## **Time of Day Clock FPGA IP**
 
-The Time-of-day (TOD) Clock streams 96-bit and 64-bit time-of-day to one or more timestamping units in an IEEE 1588v2 solution. For information regarding this soft IP core, please refer to the [Ethernet Design Example Components User Guide](https://www.intel.com/content/www/us/en/docs/programmable/683044/latest/time-of-day-clock.html).
+The Time-of-day (TOD) Clock streams 96-bit and 64-bit time-of-day to one or more timestamping units in an IEEE 1588v2 solution. For information regarding this soft IP core, please refer to the [Ethernet Design Example Components User Guide](https://docs.altera.com/r/docs/683044/current).
 
 ![](images/tod-block-diagram.png){: style="height:500px"}
 

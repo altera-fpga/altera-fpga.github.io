@@ -33,9 +33,9 @@ The OpenOCD included with Quartus 26.1 has the following known issues:
 
 The following are needed:
 
-* [Agilex 5 FPGA E-Series 065A Premium Development Kit](https://www.altera.com/products/devkit/po-3285/agilex-5-fpga-e-series-065a-premium-development-kit), ordering code DK-A5E065AB32AEA. Other Agilex 5 development boards will also work in the same manner, but the instructions for building the binaries would need to be modified to target a different board. The `agilex5.cfg` file and the instructions would remain unchanged.
+* [Agilex 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit](${{ env.DEVKIT_PROD_URL }}), ordering code ${{ env.DEVKIT_OPN }}. Other Agilex 5 development boards will also work in the same manner, but the instructions for building the binaries would need to be modified to target a different board. The `agilex5.cfg` file and the instructions would remain unchanged.
 * Host PC with Linux (Ubuntu 22.04 was used, but others should work too)
-* Quartus Pro 26.1.1 (or just Quartus Pro Programmer 26.1.1). Quartus versions prior to 26.1 contained an older version of OpenOCD which did not support debugging HPS on Agilex 3.
+* Quartus Pro 26.3 (or just Quartus Pro Programmer 26.3). Quartus versions prior to 26.1 contained an older version of OpenOCD which did not support debugging HPS on Agilex 3.
 * `gdb-multiarch` tool (installed with `sudo apt-install gdb-multiarch ` on Ubuntu)
 * Network access, for downloading the sources while building the binaries
 
@@ -50,9 +50,9 @@ Build the binaries necessary to boot U-Boot and Linux. We need them built locall
 # -----------------------------------------------------------------------------
 # Create top folder
 # -----------------------------------------------------------------------------
-sudo rm -rf openocd.agilex5-065a-pdk
-mkdir openocd.agilex5-065a-pdk
-cd openocd.agilex5-065a-pdk
+sudo rm -rf openocd.agilex5-${{ env.DEVKIT_VARIANT_L }}-pdk
+mkdir openocd.agilex5-${{ env.DEVKIT_VARIANT_L }}-pdk
+cd openocd.agilex5-${{ env.DEVKIT_VARIANT_L }}-pdk
 export TOP_FOLDER=`pwd`
 
 # -----------------------------------------------------------------------------
@@ -70,21 +70,21 @@ export CROSS_COMPILE=aarch64-none-linux-gnu-
 # -----------------------------------------------------------------------------
 # Add Quartus tools to PATH
 # -----------------------------------------------------------------------------
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 
 # -----------------------------------------------------------------------------
 # Get precompiled SOF
 # -----------------------------------------------------------------------------
 cd $TOP_FOLDER
 rm -f *.sof
-wget https://releases.rocketboards.org/2026.08/gsrd/agilex5_dk_a5e065ab32aea_gsrd.baseline-a55/baseline_a55.sof
+wget https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/baseline_a55.sof
 
 # -----------------------------------------------------------------------------
 # Build atf
 # -----------------------------------------------------------------------------
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware
 cd arm-trusted-firmware
 make -j 48 PLAT=agilex5 bl31 
 cd ..
@@ -94,7 +94,7 @@ cd ..
 # -----------------------------------------------------------------------------
 cd $TOP_FOLDER
 rm -rf u-boot-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga
 cd u-boot-socfpga 
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
 sed -i 's/u-boot,spl-boot-order.*/u-boot\,spl-boot-order = \&mmc;/g' arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
@@ -151,7 +151,7 @@ cd $TOP_FOLDER
 rm -f *.jic *.rbf
  quartus_pfg -c baseline_a55.sof ghrd.jic \
 -o device=MT25QU128 \
--o flash_loader=A5ED065AB32AE1V \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga/spl/u-boot-spl-dtb.hex \
 -o mode=ASX4 \
 -o hps=1
@@ -161,7 +161,7 @@ rm -f *.jic *.rbf
 # -----------------------------------------------------------------------------
 cd $TOP_FOLDER
 rm -rf linux-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-opensource/linux-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga
 cd linux-socfpga
 make clean
 make defconfig
@@ -182,7 +182,7 @@ make intel/socfpga_agilex5_socdk.dtb
 # -----------------------------------------------------------------------------
 cd $TOP_FOLDER
 rm -f console-image-minimal-agilex5e.rootfs.tar.gz
-wget https://releases.rocketboards.org/2026.08/gsrd/agilex5_dk_a5e065ab32aea_gsrd.baseline-a55/console-image-minimal-agilex5e.rootfs.tar.gz
+wget https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/console-image-minimal-agilex5e.rootfs.tar.gz
 
 # -----------------------------------------------------------------------------
 # Create SD card image
@@ -612,7 +612,7 @@ SOCFPGA_AGILEX5 #
 4\. Run `jtagconfig` to confirm a JTAG connection is established:
 ```bash
 $ jtagconfig
-1) Agilex 5E065A Premium DK on grayling-15.an.altera.com [1-3.1]
+1) Agilex 5E${{ env.DEVKIT_VARIANT }} Premium DK on grayling-15.an.altera.com [1-3.1]
   4BA06477   ARM_CORESIGHT_SOC_600
   4364F0DD   A5EC065(AB32A|BB32A)/..
   020D10DD   VTAP10
@@ -638,7 +638,7 @@ Info : Application name is OpenOCD.20260422225332
 Info : No cable specified, so will be searching for cables
 
 Info : At present, The first hardware cable will be used [1 cable(s) detected]
-Info : Cable 1: device_name=(null), hw_name=Agilex 5E065A Premium DK, server=grayling-15.an.altera.com, port=1-3.1, chain_id=0x6349a8040990, persistent_id=16777217, chain_type=0, features=34816, server_version_info=Version 26.1.0 Build 110 03/26/2026 SC Pro Edition
+Info : Cable 1: device_name=(null), hw_name=Agilex 5E${{ env.DEVKIT_VARIANT }} Premium DK, server=grayling-15.an.altera.com, port=1-3.1, chain_id=0x6349a8040990, persistent_id=16777217, chain_type=0, features=34816, server_version_info=Version 26.1.0 Build 110 03/26/2026 SC Pro Edition
 Info : TAP position 0 (4BA06477) has 0 SLD nodes
 Info : TAP position 1 (4364F0DD) has 0 SLD nodes
 Info : TAP position 2 (20D10DD) has 5 SLD nodes
@@ -896,7 +896,7 @@ root@agilex5e:~#
 4\. Run `jtagconfig` to confirm a JTAG connection is established:
 ```bash
 $ jtagconfig
-1) Agilex 5E065A Premium DK on grayling-15.an.altera.com [1-3.1]
+1) Agilex 5E${{ env.DEVKIT_VARIANT }} Premium DK on grayling-15.an.altera.com [1-3.1]
   4BA06477   ARM_CORESIGHT_SOC_600
   4364F0DD   A5EC065(AB32A|BB32A)/..
   020D10DD   VTAP10
@@ -927,7 +927,7 @@ Info : Listening on port 4444 for telnet connections
 Info : Application name is OpenOCD.20260423210509
 Info : No cable specified, so will be searching for cables
 Info : At present, The first hardware cable will be used [1 cable(s) detected]
-Info : Cable 1: device_name=(null), hw_name=Agilex 5E065A Premium DK, server=grayling-15.an.altera.com, port=1-3.1, chain_id=0x59a2dbc0dbe0, persistent_id=16777217, chain_type=1, features=34816, server_version_info=Version 26.1.0 Build 110 03/26/2026 SC Pro Edition
+Info : Cable 1: device_name=(null), hw_name=Agilex 5E${{ env.DEVKIT_VARIANT }} Premium DK, server=grayling-15.an.altera.com, port=1-3.1, chain_id=0x59a2dbc0dbe0, persistent_id=16777217, chain_type=1, features=34816, server_version_info=Version 26.1.0 Build 110 03/26/2026 SC Pro Edition
 Info : TAP position 0 (4BA06477) has 0 SLD nodes
 Info : TAP position 1 (4364F0DD) has 3 SLD nodes
 Info :     node  0 idcode=08986E00 position_n=0

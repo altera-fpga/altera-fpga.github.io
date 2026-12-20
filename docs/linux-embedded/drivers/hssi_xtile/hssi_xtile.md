@@ -1,6 +1,6 @@
 # **Ethernet Subsystem Altera® FPGA IP Tile Specific Ethernet MAC Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -12,15 +12,15 @@ The Ethernet MAC driver is used to manage the configuration parameters of the pa
 
 ## **F-tile and E-tile FPGA IP**
 
-To get more information on F-tile Hard IP please refer to the [F-tile Architecture and PMA and FEC Direct PHY IP User Guide](https://www.intel.com/content/www/us/en/docs/programmable/683872/23-4-4-7-0/f-tile-overview.html).
+To get more information on F-tile Hard IP please refer to the [F-tile Architecture and PMA and FEC Direct PHY IP User Guide](https://docs.altera.com/r/docs/683872/current).
 
-And for E-tile Hard IP please refer to the [E-Tile Hard IP User Guide: E-Tile Hard IP for Ethernet and E-Tile CPRI PHY IPs](https://www.intel.com/content/www/us/en/docs/programmable/683468/23-2/intel-fpga-ip-overview.html).
+And for E-tile Hard IP please refer to the [E-Tile Hard IP User Guide: E-Tile Hard IP for Ethernet and E-Tile CPRI PHY IPs](https://docs.altera.com/r/docs/683468/current).
 
 ## **Driver Sources**
 
 The source code to generate `intel_fpga_hssi_xtile.o` can be found at the following directory location:
 
-[https://github.com/altera-opensource/linux-socfpga/tree/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera](https://github.com/altera-opensource/linux-socfpga/tree/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera)
+[https://github.com/altera-fpga/linux-socfpga/tree/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera](https://github.com/altera-fpga/linux-socfpga/tree/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/ethernet/altera)
 
 ```mermaid
 graph TD;
@@ -47,7 +47,7 @@ CONFIG_INTEL_FPGA_HSSI_XTILE
 
 Example of Device tree location to configure the hssi_xtile: 
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_25g_2port_ptp.dtsi)
 
 ## **Known Issues**
 

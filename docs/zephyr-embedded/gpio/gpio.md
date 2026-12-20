@@ -1,6 +1,6 @@
 # **General Purpose I/O Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -22,7 +22,7 @@ All the design contained of this document is referred from “Synopsys GPIO Data
 * Hardware Control Mode : If a signal is configured for hardware control, an external auxiliary hardware-signal controls the direction of the port. For the SM, Auxiliary H/W support is not enabled.
 
 For More information please refer to the following link:
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ## **Features**
 
@@ -32,7 +32,7 @@ For More information please refer to the following link:
 
 ## **Driver Sources**
 
-The source code for this driver can be found at [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/gpio/gpio_intel_socfpga.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/gpio/gpio_intel_socfpga.c).
+The source code for this driver can be found at [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/gpio/gpio_intel_socfpga.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/gpio/gpio_intel_socfpga.c).
 
 ## **Driver Capabilities**
 
@@ -50,12 +50,12 @@ No additional Kernel configurations needed to enable GPIO driver functionality.
 
 Example Device tree location:
 
-[https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi)
+[https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi)
 
 ![gpio_device_tree](images/gpio_device_tree.png)
 ## **Driver Sample**
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky).
 
 The most relevant files are:
 1. Project yml -> sample.yml:
@@ -120,7 +120,7 @@ CONFIG_GPIO=y
   5 CONFIG_PRINTK=y
                    
 ```
-5. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky/src/main.c).
+5. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/basic/blinky/src/main.c).
 
 ## **Steps to build**
 

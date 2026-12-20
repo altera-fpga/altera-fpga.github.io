@@ -1,6 +1,6 @@
 # **I3C Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/i3c/master/dw-i3c-master.c)
 
@@ -18,7 +18,7 @@ I3C master controller slave DMA is not be supported even though I3C also support
 
 The I3C interface is a high-bandwidth bus interface for connecting peripherals to HPS. The I3C interface is intended to improve upon the features of the I2C interface, while preserving backward compatibility. This interface is targeted for applications such as event camera sensors which require I3C interface capability.
 
-The hard processor system (HPS) provides two I3C controllers to enable system software to communicate serially with I3C buses. For information regarding this soft IP core, please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
+The hard processor system (HPS) provides two I3C controllers to enable system software to communicate serially with I3C buses. For information regarding this soft IP core, please refer to the [Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
 
 ![I3C_System_Level_Integration_Diagram](images/I3C_System_Level_Integration_Diagram.png){: style="height:450px;width:450px"}
 

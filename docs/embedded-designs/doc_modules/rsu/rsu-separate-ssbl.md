@@ -22,7 +22,7 @@ In order to configure U-Boot to support one U-Boot image per bitstream, the foll
 CONFIG_SOCFPGA_RSU_MULTIBOOT=y
 ```
 
-This configuration option is defined in [https://github.com/altera-opensource/u-boot-socfpga/blob/socfpga_v2023.04/arch/arm/mach-socfpga/Kconfig](https://github.com/altera-opensource/u-boot-socfpga/blob/socfpga_v2023.04/arch/arm/mach-socfpga/Kconfig) as follows.
+This configuration option is defined in [https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2023.04/arch/arm/mach-socfpga/Kconfig](https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2023.04/arch/arm/mach-socfpga/Kconfig) as follows.
 
 ```bash
 config SOCFPGA_RSU_MULTIBOOT

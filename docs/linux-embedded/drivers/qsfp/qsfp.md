@@ -1,6 +1,6 @@
 # **QSFP Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -12,7 +12,7 @@ The QSFP driver is responsible for interacting with the onboard QSFP module. It 
 
 ## **Driver Sources**
 
-The source code for this driver can be found at [https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/phy/qsfp.c](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/phy/qsfp.c).
+The source code for this driver can be found at [https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/phy/qsfp.c](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/drivers/net/phy/qsfp.c).
 
 ## **Driver Capabilities**
 
@@ -29,7 +29,7 @@ CONFIG_QSFP
 
 Example Device tree location:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_10g_2port_ptp.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_10g_2port_ptp.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_10g_2port_ptp.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-5.15.90-lts-ftile-1588ptp/arch/arm64/boot/dts/intel/fm87_ftile_10g_2port_ptp.dtsi)
 
 ![qsfp_device_tree](images/qsfp_device_tree.png)
 

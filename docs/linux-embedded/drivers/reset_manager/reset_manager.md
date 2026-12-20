@@ -1,6 +1,6 @@
 # **Reset Manager Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: Not Upstreamed
 
@@ -13,9 +13,9 @@ The reset manager generates module reset signals based on reset requests from va
 The HPS contains multiple reset domains. Each reset domain can be reset
 independently. A reset can be initiated externally, internally, or through software.  For more information about the reset manager, please refer to:
 
-* Agilex™ 3: [Altera® Agilex™ 3 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/848530).
-* Agilex™ 5: [Altera® Agilex™ 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
-* Agilex™ 7: [Altera® Agilex™ 7 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/683567).
+* Agilex™ 3: [Altera® Agilex™ 3 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/848530/current).
+* Agilex™ 5: [Altera® Agilex™ 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
+* Agilex™ 7: [Altera® Agilex™ 7 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/683567/current).
 
 ![reset_manager_diagram](images/A5_RSTMGR_block_diagram.png){: style="height:450px;width:450px"}
 
@@ -23,7 +23,7 @@ independently. A reset can be initiated externally, internally, or through softw
 
 The source code for this driver can be found at:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/drivers/reset/reset-simple.c](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/drivers/reset/reset-simple.c)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/drivers/reset/reset-simple.c](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/drivers/reset/reset-simple.c)
 
 ## **Driver Capabilities**
 
@@ -31,7 +31,7 @@ The source code for this driver can be found at:
 * Support Assert and De-assert of the reset signal.
 * Monitor the status of the reset signal.
 
-For reset manager capabilities in different devices, please refer to [Differences Among Altera® SoC Device Families](https://www.intel.com/content/www/us/en/docs/programmable/683648/current/hps-reset-manager-differences.html)
+For reset manager capabilities in different devices, please refer to [Differences Among Altera® SoC Device Families](https://docs.altera.com/r/docs/683648/current/differences-among-altera-soc-device-families)
 
 ## **Kernel Configurations**
 
@@ -43,7 +43,7 @@ CONFIG_RESET_SIMPLE
 
 Example Device tree location for reset signal parameter for Agilex™ 5 device:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
 
 ```bash
   rst: rstmgr@10d11000 {
@@ -55,7 +55,7 @@ Example Device tree location for reset signal parameter for Agilex™ 5 device:
 
 Also dt-bindings can be found at:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/include/dt-bindings/reset/altr%2Crst-mgr-s10.h](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.12.43-lts/include/dt-bindings/reset/altr%2Crst-mgr-s10.h)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/include/dt-bindings/reset/altr%2Crst-mgr-s10.h](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.12.43-lts/include/dt-bindings/reset/altr%2Crst-mgr-s10.h)
 
 ## **Test Procedures**
 

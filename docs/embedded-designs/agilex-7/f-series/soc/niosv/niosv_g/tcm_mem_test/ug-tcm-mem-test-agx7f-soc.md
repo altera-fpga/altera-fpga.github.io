@@ -114,19 +114,77 @@ The following components are used in this design:
 - Reset Source (Reset Release IP and FPGA Reset Pin at PIN_G52)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0004_0000|256KB|Instruction TCM|Not used in this design|
-  |0x0008_0000|256KB|Data TCM|Test Memory 1|
-  |0x0010_0000|1MB|On-Chip RAM|To store application|
-  |0x0021_0040|64|Performance Counter IP|To count the clock cycles needed for each test memories|
-  |0x0021_00a0|32|Interval Timer|As system clock timer|
-  |0x0021_00d0|8|System ID|Hardware configuration system ID (0x0)|
-  |0x0021_00d8|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x1000_0000|1MB|Cached On-Chip RAM|Test Memory 3|
-  |0x3000_0000|1MB|Uncached On-Chip RAM|Test Memory 2|
-  |0x8000_0000|2GB|DDR4 EMIF Controller|The 1st 1GB space is cached, while the 2nd 1GB space is uncached.</br>Also refer as Test Memory 5 & 4 respectively|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0004_0000</td>
+    <td>256KB</td>
+    <td>Instruction TCM</td>
+    <td>Not used in this design</td>
+  </tr>
+  <tr>
+    <td>0x0008_0000</td>
+    <td>256KB</td>
+    <td>Data TCM</td>
+    <td>Test Memory 1</td>
+  </tr>
+  <tr>
+    <td>0x0010_0000</td>
+    <td>1MB</td>
+    <td>On-Chip RAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0021_0040</td>
+    <td>64</td>
+    <td>Performance Counter IP</td>
+    <td>To count the clock cycles needed for each test memories</td>
+  </tr>
+  <tr>
+    <td>0x0021_00a0</td>
+    <td>32</td>
+    <td>Interval Timer</td>
+    <td>As system clock timer</td>
+  </tr>
+  <tr>
+    <td>0x0021_00d0</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0x0)</td>
+  </tr>
+  <tr>
+    <td>0x0021_00d8</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x1000_0000</td>
+    <td>1MB</td>
+    <td>Cached On-Chip RAM</td>
+    <td>Test Memory 3</td>
+  </tr>
+  <tr>
+    <td>0x3000_0000</td>
+    <td>1MB</td>
+    <td>Uncached On-Chip RAM</td>
+    <td>Test Memory 2</td>
+  </tr>
+  <tr>
+    <td>0x8000_0000</td>
+    <td>2GB</td>
+    <td>DDR4 EMIF Controller</td>
+    <td>The 1st 1GB space is cached, while the 2nd 1GB space is uncached.</br>Also refer as Test Memory 5 & 4 respectively</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

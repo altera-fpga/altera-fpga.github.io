@@ -1,6 +1,6 @@
 # **UART Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/serial/uart_ns16550.c)
 
@@ -25,7 +25,7 @@ The below diagram represents block diagram of the UART controller connected with
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ## **Features**
 * Programmable character properties, such as number of data bits per character, optional parity bits, and number of stop bits.
@@ -73,7 +73,7 @@ Example Device tree location to configure the uart:
 ## **Driver Sample**
 
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot).
 
 The most relevant files are:
 1. Project yml -> sample.yml:
@@ -101,7 +101,7 @@ The most relevant files are:
   2 CONFIG_UART_INTERRUPT_DRIVEN=y
 ```
 
-3. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot/src/main.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot/src/main.c).
+3. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot/src/main.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/uart/echo_bot/src/main.c).
 
 ## **Steps to build**
 

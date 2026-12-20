@@ -44,7 +44,7 @@ The details of TSN is not in the scope of this document. Here are some reference
 
 ### TSN HPS RGMII System Example Design Overview
 
-The Time Sensitive Network (TSN) through Hard Processor System (HPS) IO System Example Design (SED) is a reference design running on the Agilex&trade; 5 E-Series 065B Premium Development Kit.  
+The Time Sensitive Network (TSN) through Hard Processor System (HPS) IO System Example Design (SED) is a reference design running on the Agilex&trade; 5 E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit.  
 This System Example Design comprises the following components:
 
 * Hardware Reference Design (GHRD)
@@ -60,29 +60,29 @@ TSN Solution Architecture for this SED is illustrated as:
 ![TSN Solution Arch - HPS IO](./images/tsncfg1_soln_arch.png)
 
 >[Note:]
->This is a pre-production release of Agilex&trade; 5 TSN HPS RGMII System Example Design, on Agilex&trade; 5 FPGA E-Series 065B Premium Development Kit with speed grade -6S. This corresponds to Engineering Samples Silicon quality.
+>This is a pre-production release of Agilex&trade; 5 TSN HPS RGMII System Example Design, on Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit with speed grade -6S. This corresponds to Engineering Samples Silicon quality.
 
 
 ### Prerequisites
 
-This system example design is based on the [Agilex 5 E-Series Premium Development Kit GSRD](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/). It is recommended that you familiarize yourself with the GSRD development flow before proceeding with this design.
+This system example design is based on the [Agilex 5 E-Series Premium Development Kit GSRD](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/). It is recommended that you familiarize yourself with the GSRD development flow before proceeding with this design.
 The TSN through HPS IO System Example Design will be implemented on the HPS Enablement Expansion Board (also referred as HPS Daughter Card), which is included with the development kit.
 
 #### Development Kit
 
-This Example Design targets the Agilex 5 FPGA E-Series 065B Premium Development Kit, utilizing the HPS. 
-Refer to [GSRD\#Development Kit](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium#development-kit) for details about the board, including how to install the HPS Daughter Card.
+This Example Design targets the Agilex 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit, utilizing the HPS. 
+Refer to [GSRD\#Development Kit](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/#development-kit) for details about the board, including how to install the HPS Daughter Card.
 
-* Altera&reg; Agilex&trade; 5 FPGA E-Series 065B Premium Development Kit
+* Altera&reg; Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit
 * HPS Enablement Expansion Board. Included with the development kit.
 * Mini USB Cable
 * Micro USB Cable
 * Ethernet Cable
 * Micro SD card and USB card writer
 
-**Altera&reg; Agilex&trade; 5 FPGA E-Series 065B Premium Development Kit:**
+**Altera&reg; Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit:**
 
-![Agilex 5 FPGA E-Series 065B Premium Development Kit](images/agilex5-premium-devkit-es.png)
+![Agilex 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit](images/agilex5-premium-devkit-es.png)
 
 **HPS Enablement Expandsion Board Card:**
 
@@ -97,8 +97,8 @@ Host PC with:
 *   Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too.
 *   Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows)
 *   Altera&reg; Quartus&reg; Prime Pro Edition version. Used to recompile the hardware design. If only writing binaries is required, then the smaller Altera&reg; Quartus&reg; Prime Pro Edition Programmer is sufficient.
-*   The prebuilt binaries were built using Altera&reg; Quartus&reg; 26.1.1
-*   The instructions for rebuilding the binaries use Altera&reg; Quartus&reg; 26.1.1
+*   The prebuilt binaries were built using Altera&reg; Quartus&reg; 26.3
+*   The instructions for rebuilding the binaries use Altera&reg; Quartus&reg; 26.3
 *   Local Ethernet network, with DHCP server
 *   Internet connection. For downloading the files, especially when rebuilding the GSRD.
 
@@ -107,11 +107,11 @@ Host PC with:
 
 This page documents content testing with prebuild binaries flow and testing with complete flow.
 
-* See [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/)
+* See [HPS GSRD User Guide for the Agilex™ 5 E-Series Premium Dev Kit](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/)
   
   * See Prerequisites
-  * See [Prebuild Binaries](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#prebuilt-binaries) 
-  * See Component Versions 
+  * See [Prebuild Binaries](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/#prebuilt-binaries)
+  * See Component Versions
   * See Exercise-prebuilt-binaries
 
 ## TSN RGMII Architecture
@@ -135,25 +135,70 @@ This system example design showcases Ethernet design through the HPS IO on the H
 There are two ways to test the design based on use case.
     <a id="UserFlow1"></a>
 
-* User Flow 1: [Testing with Prebuilt Binaries](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#exercise-prebuilt-binaries)
+* User Flow 1: [Testing with Prebuilt Binaries](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/#exercise-prebuilt-binaries)
 
     <a id="UserFlow2"></a>
 
-* User Flow 2: [Testing Complete Flow](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/#rebuild-binaries-using-legacy-yocto-build-script)
+* User Flow 2: [Testing Complete Flow Rebuilt Binaries](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/gsrd/ug-gsrd-agx5e-${{ env.DEVKIT_SLUG }}/#rebuild-binaries)
 >[Note:]
 >Please refer to "Exercise Prebuilt Binaries" to program the binaries
 
-
-| User Flow | Description | Required for [Userflow#1](#UserFlow1) | Required for [Userflow#2](#UserFlow2) |
-| --- | --- | --- | --- |
-|Environment Setup|Tools Download and Installation|Yes|Yes|
-||Install dependencies for SW compilation|No|Yes|
- |Compilation|Simulation|No|No|
-||Hardware Compilation|No|Yes|
-||Software Compilation|No|Yes|
-|Programming|Programming the binaries|Yes|Yes|
-||[Linux boot](#linux-boot)|Yes|Yes|
-|Testing|[Run Test Application](#testing)|Yes|Yes|
+<table class="extended-table">
+  <tr>
+    <th>User Flow</th>
+    <th>Description</th>
+    <th>Required for [Userflow#1](#UserFlow1)</th>
+    <th>Required for [Userflow#2](#UserFlow2)</th>
+  </tr>
+  <tr>
+    <td>Environment Setup</td>
+    <td>Tools Download and Installation</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Install dependencies for SW compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Compilation</td>
+    <td>Simulation</td>
+    <td>No</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Hardware Compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>Software Compilation</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Programming</td>
+    <td>Programming the binaries</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>[Linux boot](#linux-boot)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Testing</td>
+    <td>[Run Test Application](#testing)</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+</table>
 
 
 #### Linux Boot
@@ -162,6 +207,7 @@ There are two ways to test the design based on use case.
 2. Set MSEL dipswitch SW27 to ASX4 (QSPI): OFF-ON-ON-OFF
 3. Power up the board
 4. Wait for Linux to boot, use `root` as user name, and no password will be requested.
+
 ___
 
 ### Testing
@@ -263,11 +309,11 @@ Once the test is completed, copy the following files from Board B (listener) to 
 
 Import 'afpkt-rxtstamps.txt' and 'afxdp-rxtstamps.txt' to excel in 2 seperate sheets.
 
-<img src="https://altera-fpga.github.io/rel-26.1.1/embedded-designs/doc_modules/tsn/images/1_excelview.png" alt="Import.txt File"  width="800">
+<img src="https://altera-fpga.github.io/rel-26.3/embedded-designs/doc_modules/tsn/images/1_excelview.png" alt="Import.txt File"  width="800">
 
 Plot Column 1 for each sheets using Scatter chart,
 
-<img src="https://altera-fpga.github.io/rel-26.1.1/embedded-designs/doc_modules/tsn/images/2_excelview.png" alt="Plot Scatter Chart"  width="800">
+<img src="https://altera-fpga.github.io/rel-26.3/embedded-designs/doc_modules/tsn/images/2_excelview.png" alt="Plot Scatter Chart"  width="800">
 
 
 This will generate plot for AFPKT and AFXDP with latency(on Y-axis) against packet count (on X-axis).
@@ -371,3 +417,4 @@ You are responsible for safety of the overall system, including compliance with 
 <sup>&copy;</sup> Altera Corporation.  Altera, the Altera logo, and other Altera marks are trademarks of Altera Corporation.  Other names and brands may be claimed as the property of others. 
 
 OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of the Khronos Group™. 
+

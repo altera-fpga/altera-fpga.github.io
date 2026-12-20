@@ -1,6 +1,6 @@
 # **SPI Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/spi)
 
@@ -15,7 +15,7 @@ The DMA controller interface is integrated with the HPS DMA controller.
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![spi_diagram](images/spi_diagram.png){: style="height:450px;width:450px"}
 
@@ -96,7 +96,7 @@ spi0: spi@10da4000 {
 ## **Test Procedure**
 The **spidev_test** tool can be used to demonstrate the SPI capabilities on Linux. This application can be made available for Linux in any of the following ways:
 
-- **From GSRD build flow:** Include this application during **Customize Yocto** stage by adding **spidev_test** to the list of tools in the [packagegroup-dev-tools-essential.bb](https://github.com/altera-opensource/meta-intel-fpga-refdes/blob/master/recipes-images/packagegroups/packagegroup-dev-tools-essential.bb) Yocto recipe.
+- **From GSRD build flow:** Include this application during **Customize Yocto** stage by adding **spidev_test** to the list of tools in the [packagegroup-dev-tools-essential.bb](https://github.com/altera-fpga/meta-intel-fpga-refdes/blob/master/recipes-images/packagegroups/packagegroup-dev-tools-essential.bb) Yocto recipe.
 - **From the Linux Boot example build flow:** Include this application during the **Build Rootfs** stage by adding  **spidev_test** to the list of applications to be included in the file system defined with the **CORE_IMAGE_EXTRA_INSTALL** configuration.
 
 The **spidev_test** application depends on the **drivers/spi/spidev.c** driver to access the SPI devices throught regular userspace I/O calls. This driver is built through the **CONFIG_SPI_SPIDEV** kernel configuration. This driver also must be enabled in the device tree through the **spidev** node  as shown next. This is already done in the **arch/arm64/boot/dts/intel/socfpga_agilex5_socdk_debug.dts** file.

@@ -1,6 +1,6 @@
 # **Interrupt controller (GICv3) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/irqchip/irq-gic-v3.c)
 
@@ -10,7 +10,7 @@ Last updated: **October 06, 2026**
 
 The interrupt controller driver handles general initialization of the interrupt controller in the HPS.
 
-The Arm&reg; Generic Interrupt Controller (GIC) handles interrupts from peripherals to the cores and between cores. To find out more about the features and functions of the GIC controller, please refer to [Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+The Arm&reg; Generic Interrupt Controller (GIC) handles interrupts from peripherals to the cores and between cores. To find out more about the features and functions of the GIC controller, please refer to [Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![ir1_gic_v3_diagram](images/A5_GIC_system_integration.png)
 

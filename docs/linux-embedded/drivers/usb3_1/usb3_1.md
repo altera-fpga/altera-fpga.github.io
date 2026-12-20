@@ -1,6 +1,6 @@
 # **USB 3.1 Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/usb/dwc3)
 
@@ -16,7 +16,7 @@ The HPS provides a single instance of a USB 3.1 Gen 1 controller that supports b
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![usb3_1_diagram](images/usb3_1_diagram.png){: style="height:450px;width:450px"}
 
@@ -52,7 +52,7 @@ Example Device tree location to configure the usb3_1:
 
 1\. The default Device Tree configures the USB3_1 in Host Mode: (dr_mode = "host";)
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.1.55-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
 
 ```
 		usb31: usb1@11000000 {

@@ -1,6 +1,6 @@
 # **Altera Error Detection and Correction (EDAC) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/edac/altera_edac.c)
 
@@ -10,10 +10,10 @@ Last updated: **October 06, 2026**
 
 The Altera Error Detection and Correction (EDAC) driver supports use of the Error Checking and Correction (ECC) Controller in the HPS.  The ECC controllers are implemented in different components in the HPS including on-chip RAM, USB OTG 2.0 and 3.1, SDM QSPI, SDRAM, IO96B, SDMMC and Ethernet MACs in the HPS.  To find out more about the ECC controller please refer to the device specific Hard Processor Technical Reference Manual.
 
-* [Agilex™ 3 Hard Processor Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/848530)
-* [Agilex™ 5 Hard Processor Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
-* [Agilex™ 7 Hard Processor Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/683567/)
-* [Stratix® 10 Hard Processor Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/683222)
+* [Agilex™ 3 Hard Processor Technical Reference Manual](https://docs.altera.com/r/docs/848530/current)
+* [Agilex™ 5 Hard Processor Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
+* [Agilex™ 7 Hard Processor Technical Reference Manual](https://docs.altera.com/r/docs/683567/current)
+* [Stratix® 10 Hard Processor Technical Reference Manual](https://docs.altera.com/r/docs/683222/current)
 
 ![ecc_ctlr](images/Agilex5_ECC_Ctrl_Diagram.png){: style="height:500px"}
 
@@ -60,15 +60,15 @@ There are independent Kernel configuration for each of the components in whcih t
 
 ![CRAM SEU Hardware configuration](images/edac_cram_seu_hw_cfg.png)
 
-**(3) Note:** For Agilex™ 7 CRAM SEU Data Injection, please refer to [4.7. Fault Injection and Read EMQ via HPS](https://www.intel.com/content/www/us/en/docs/programmable/683128/25-3/fault-injection-and-read-emq-via-hps.html). For Agilex™ 5 and Agilex™ 3 the similar documentation will be available soon.
+**(3) Note:** For Agilex™ 7 CRAM SEU Data Injection, please refer to [4.7. Fault Injection and Read EMQ via HPS](https://docs.altera.com/r/docs/683128/current). For Agilex™ 5 and Agilex™ 3 the similar documentation will be available soon.
 
 The reference device tree for each one of the devices includes the configuration for the ECC manager and the supported components. This configuration is under the **eccmgr** node. 
 
 
 
-* Agilex™ 5/Agilex™ 3: [socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.20-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
-* Agilex™ 7: [socfpga_agilex.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.20-lts/arch/arm64/boot/dts/intel/socfpga_agilex.dtsi)
-* Stratix® 10: [socfpga_stratix10.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.20-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi)
+* Agilex™ 5/Agilex™ 3: [socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.37-lts/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+* Agilex™ 7: [socfpga_agilex.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.37-lts/arch/arm64/boot/dts/intel/socfpga_agilex.dtsi)
+* Stratix® 10: [socfpga_stratix10.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga-6.18.37-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi)
 
 
 ## **Test Procedure**
@@ -192,7 +192,7 @@ The following captures demonstrate an example of retreiven the error count.
 
 ## **Known Issues**
 
- * The ECC error injection for OCRAM component in Agilex™ 5 is only supported in production devices. For Engineering samples ECC error injection is not suppoered. This is documented as an Errata in [2.1.9. The On-Chip RAM Error Check and Correction (ECC) error injection will not work when using the Linux Altera EDAC driver](https://www.intel.com/content/www/us/en/docs/programmable/825514/current/the-on-chip-ram-error-check-and-correction.html).
+ * The ECC error injection for OCRAM component in Agilex™ 5 is only supported in production devices. For Engineering samples ECC error injection is not suppoered. This is documented as an Errata in [2.1.9. The On-Chip RAM Error Check and Correction (ECC) error injection will not work when using the Linux Altera EDAC driver](https://docs.altera.com/r/docs/825514/current/agilextm-5-es-device-errata-and-user-guidelines).
 
 ## Notices & Disclaimers
 

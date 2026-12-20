@@ -1,6 +1,6 @@
 # **I2C Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/i2c?h=master)
 
@@ -16,7 +16,7 @@ Each I2C controller must be programmed to operate in either master or slave mode
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![i2c_block_diagram](./images/i2c_block_diagram.png){: style="height:450px;width:450px"}
 

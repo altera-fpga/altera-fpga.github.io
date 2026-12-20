@@ -1,6 +1,6 @@
 # **System Memory Management Unit (SMMU) Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: [Upstreamed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/iommu/arm/arm-smmu-v3)
 
@@ -18,7 +18,7 @@ SMMU registers are configured through ARM Trusted firmware (ATF) BL31 SMC calls 
 
 For More information please refer to the following link:
 
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![smmu_block_diagram](images/A5_SMMU_top_level_SMMU.png){: style="height:450px"}
 
@@ -46,7 +46,7 @@ CONFIG_ARM_SMMU_V3
 
 Example Device tree location to configure the smmu:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/socfpga_agilex5-ES_RC/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-opensource/linux-socfpga/blob/socfpga_agilex5-ES_RC/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
+[https://github.com/altera-fpga/linux-socfpga/blob/socfpga_agilex5-ES_RC/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/socfpga_agilex5-ES_RC/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi)
 
 ![smmu_device_tree](images/smmu_device_tree.png)
 

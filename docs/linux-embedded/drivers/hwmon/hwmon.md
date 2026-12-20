@@ -1,6 +1,6 @@
 # **Altera® Hardware Monitor Driver for Hard Processor System**
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**:  Not Upstreamed
 
@@ -21,7 +21,7 @@ The Hard Processor System (HPS) is also capable of retrieve the voltage and temp
 
 The source code for this driver can be found at:
 
-[https://github.com/altera-opensource/linux-socfpga/blob/HEAD/drivers/hwmon/soc64-hwmon.c](https://github.com/altera-opensource/linux-socfpga/blob/HEAD/drivers/hwmon/soc64-hwmon.c)
+[https://github.com/altera-fpga/linux-socfpga/blob/HEAD/drivers/hwmon/soc64-hwmon.c](https://github.com/altera-fpga/linux-socfpga/blob/HEAD/drivers/hwmon/soc64-hwmon.c)
 
 ## **Driver Capabilities**
 

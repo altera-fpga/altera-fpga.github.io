@@ -1,7 +1,7 @@
 # **DMA Driver for Hard Processor System**
 
 
-Last updated: **October 06, 2026** 
+Last updated: **December 20, 2026** 
 
 **Upstream Status**: No
 
@@ -13,10 +13,10 @@ DMA Controller controls the transfer of data between I/O devices and memory with
 
 The hard processor system (HPS) provides two DMA Controllers based on the Synopsis-Designware IP.
 
-For more information please refer to the [Altera® Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346).
+For more information please refer to the [Altera® Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current).
 
 ## **Driver Sources**
-The source code for this driver can be found at [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/dma/dma_dw_axi.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/dma/dma_dw_axi.c).
+The source code for this driver can be found at [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/dma/dma_dw_axi.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/dma/dma_dw_axi.c).
 
 ## **Driver Capabilities**
 
@@ -64,7 +64,7 @@ status = "disabled";
 
 ## **Driver Sample**
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/).
 
 The most relevant files are:
 
@@ -115,7 +115,7 @@ The most relevant files are:
   9 };
       
 ```           
-4. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/src/main.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/src/main.c).
+4. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/src/main.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/dma/mem_to_mem/src/main.c).
 
 ## **Steps to build**
 
