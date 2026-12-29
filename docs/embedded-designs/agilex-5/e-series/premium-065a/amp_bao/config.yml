@@ -1,0 +1,6 @@
+env:
+  DEVKIT_OPN: 'DK-A5E065AB32AEA'
+  AMP_BAO_HAS_LARGE_RAM: 'true'
+  PUBLISHED: 'true'
+env_add_from:
+  - docs/embedded-designs/devkits/${{ env.DEVKIT_OPN }}.yml

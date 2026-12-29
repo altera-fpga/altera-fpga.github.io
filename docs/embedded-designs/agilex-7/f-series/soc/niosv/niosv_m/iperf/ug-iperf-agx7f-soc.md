@@ -132,19 +132,77 @@ The following components are used in this design:
 - Reset Output (Reset SGMII PHY)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|1.9MB|On-Chip RAM|To store application|
-  |0x0021_0000|8KB|Descriptor Memory|To store mSGDMA descriptor|
-  |0x0021_2000|1KB|Triple Speed Ethernet|To access the TSE IP configuration register space|
-  |0x0021_2440|32|TX mSGDMA Prefetcher|To access the TX mSGDMA Prefetcher configuration register space|
-  |0x0021_2460|32|TX mSGDMA|To access the TX mSGDMA Dispatcher configuration register space|
-  |0x0021_2480|32|RX mSGDMA Prefetcher|To access the RX mSGDMA Prefetcher configuration register space|
-  |0x0021_24A0|32|RX mSGDMA|To access the RX mSGDMA Dispatcher configuration register space|
-  |0x0021_24C0|16|Parallel IO|For LED control. Not used in this example|
-  |0x0021_24D0|8|System ID|Hardware configuration system ID (0xFACECAFE)|
-  |0x0021_24D8|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>1.9MB</td>
+    <td>On-Chip RAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0021_0000</td>
+    <td>8KB</td>
+    <td>Descriptor Memory</td>
+    <td>To store mSGDMA descriptor</td>
+  </tr>
+  <tr>
+    <td>0x0021_2000</td>
+    <td>1KB</td>
+    <td>Triple Speed Ethernet</td>
+    <td>To access the TSE IP configuration register space</td>
+  </tr>
+  <tr>
+    <td>0x0021_2440</td>
+    <td>32</td>
+    <td>TX mSGDMA Prefetcher</td>
+    <td>To access the TX mSGDMA Prefetcher configuration register space</td>
+  </tr>
+  <tr>
+    <td>0x0021_2460</td>
+    <td>32</td>
+    <td>TX mSGDMA</td>
+    <td>To access the TX mSGDMA Dispatcher configuration register space</td>
+  </tr>
+  <tr>
+    <td>0x0021_2480</td>
+    <td>32</td>
+    <td>RX mSGDMA Prefetcher</td>
+    <td>To access the RX mSGDMA Prefetcher configuration register space</td>
+  </tr>
+  <tr>
+    <td>0x0021_24A0</td>
+    <td>32</td>
+    <td>RX mSGDMA</td>
+    <td>To access the RX mSGDMA Dispatcher configuration register space</td>
+  </tr>
+  <tr>
+    <td>0x0021_24C0</td>
+    <td>16</td>
+    <td>Parallel IO</td>
+    <td>For LED control. Not used in this example</td>
+  </tr>
+  <tr>
+    <td>0x0021_24D0</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0xFACECAFE)</td>
+  </tr>
+  <tr>
+    <td>0x0021_24D8</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

@@ -17,13 +17,13 @@
  - Terasic’s Atum A3 Nano (Atum Nios® V Starter Kit), ordering code Atum-A3-Nano(Atum-Nios® V). </br> Refer to the board documentation for more information about the development kit.
  - Type-C USB Cable. Included with the development kit.
  - Host PC with 64 GB of RAM. Less will be fine for only exercising the prebuilt binaries, and not rebuilding the design.
- - Quartus® Prime Pro Edition Software version 26.1
+ - Quartus® Prime Pro Edition Software version 26.1.1
  - Ashling* RiscFree* IDE for Altera® FPGAs
  
 ### Release Contents  
 
 Every Nios V processor design example is maintained based on this folder structure. </br>
-Here is the Github link to root directory of this design example: [**Nios® V/g TinyML LiteRT Example Design Github link**](https://github.com/altera-fpga/agilex3c-nios-ed/tree/rel/26.1/terasic_atum_a3_nano/niosv_g/niosv_g_tinyml_liteRT)
+Here is the Github link to root directory of this design example: [**Nios® V/g TinyML LiteRT Example Design Github link**](https://github.com/altera-fpga/agilex3-ed-niosv/tree/rel/26.1.1/terasic_atum_a3_nano/niosv_g/niosv_g_tinyml_liteRT)
 
 ```mermaid 
 ---
@@ -84,7 +84,7 @@ C <--> W
 
 ### Nios® V/g Processor IP
 - General-purpose 32-bit CPU for high performance applications with larger logic area utilization.
-- Implements RV32IMZicsr_Zicbom instruction set (optionally with “F” and "Smclic" extension) instruction set.
+- Implements RV32IMZicsr_Zicbom (optionally with “F” and "Smclic" extension) instruction set.
 - Supports five-stages pipelined datapath.
 - It is a customizable soft-core processor, that can be tailored to meet specific application requirements, providing flexibility and scalability in embedded system designs.
  
@@ -102,12 +102,35 @@ The following components are used in this design:
 - Reset Source (Reset Release IP)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0008_0440|8|System ID|Hardware configuration system ID (0x0)|
-  |0x0008_0448|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x0400_0000|64MB|Opencore SDRAM|To store application|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0008_0440</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0x0)</td>
+  </tr>
+  <tr>
+    <td>0x0008_0448</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x0400_0000</td>
+    <td>64MB</td>
+    <td>Opencore SDRAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 
@@ -117,13 +140,13 @@ Refer to [Atum A3 Nano Getting Started Guide](https://www.terasic.com.tw/cgi-bin
 
 ## Environment Setup
 
-Download the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE for Altera® FPGAs (software version 26.1) from the [Quartus® Prime Design Software - Download](https://www.altera.com/products/development-tools/quartus#download) from Altera website. </br>
+Download the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE for Altera® FPGAs (software version 26.1.1) from the [Quartus® Prime Design Software - Download](https://www.altera.com/products/development-tools/quartus#download) from Altera website. </br>
 Follow the on-screen instructions to complete the installation process.
 
 Next, set up the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE tools in the PATH.
 ```console
-export QUARTUS_ROOTDIR=~/altera_pro/26.1/quartus/
-export PATH=$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/linux64:$QUARTUS_ROOTDIR/../qsys/bin:$QUARTUS_ROOTDIR/../riscfree/RiscFree:$QUARTUS_ROOTDIR/../niosv/bin/$PATH
+export QUARTUS_ROOTDIR=~/altera_pro/26.1.1/quartus/
+export PATH=$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/linux64:$QUARTUS_ROOTDIR/../qsys/bin:$QUARTUS_ROOTDIR/../riscfree/RiscFree:$QUARTUS_ROOTDIR/../niosv/bin/:$PATH
 ```
 
 ## Exercising Prebuilt Binaries
@@ -164,7 +187,7 @@ niosv-download -g ready_to_test/tflite_app.elf -c 1
 ```
 
 ### Run Serial Console
-You may proceed to to display the application printouts, and verify the design.
+You may proceed to display the application printouts, and verify the design.
 
 ```console
 juart-terminal -d 1 -c 1 -i 0 
@@ -251,7 +274,7 @@ niosv-download -g sw/tflite_app/build/Release/tflite_app.elf -c 1
 ```
 
 ### Run Serial Console
-You may proceed to to display the application printouts, and verify the design.
+You may proceed to display the application printouts, and verify the design.
 
 ```console
 juart-terminal -d 1 -c 1 -i 0 

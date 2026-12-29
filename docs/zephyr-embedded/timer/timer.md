@@ -11,7 +11,7 @@ The hard processor system (HPS) provides four 32-bit general-purpose timers. The
 Each timer can operate in one-shot mode (alarm mode) or periodic mode.
 
 For more information, please refer to the following link:
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346/24-1/hard-processor-system-technical-reference.html)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![timer_block_diagram](images/timer_block_diagram.png)
 
@@ -39,7 +39,7 @@ Device tree location to configure the timer:[https://github.com/zephyrproject-rt
 ![timer_device_tree](images/timer_device_tree.png)
 ## **Driver Sample**
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm).
 
 The most relevant files are:
 1. Project yml -> sample.yml:
@@ -91,7 +91,7 @@ The most relevant files are:
   8         status = "okay";
   9 };
 ```
-4. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm/src/main.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm/src/main.c).
+4. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm/src/main.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/counter/alarm/src/main.c).
 
 ## **Steps to build**
 

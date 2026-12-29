@@ -14,7 +14,7 @@ The following diagram shows the Reset Manager connectivity with Agilex5 HPS.
 
 
 For more information, please refer to the following link:
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346/24-1/hard-processor-system-technical-reference.html)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 
 

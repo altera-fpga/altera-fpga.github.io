@@ -19,11 +19,11 @@ Refer to the [GitHub repository](https://github.com/altera-fpga/agilex7-ed-pcie-
   * PCI Express NVMe Gen 5.0 x4 M.2 SSD[^1]
   * PCIe Gen5 capable x4 U.2 to M.2 Adapter
   * PCIe Gen5 MCIO x4 for U.2 2x2 Dual Port[^2]
-- [Pre-compiled Software/Firmware](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/tag/26.1).
+- [Pre-compiled Software/Firmware](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/tag/26.3-1).
 
 - Tools and software.
   * System with supported Linux distribution with Ubuntu 22.04 (LTS)
-  * Intel ® Quartus ®Prime Design Suite software 26.1 version 
+  * Intel ® Quartus ®Prime Design Suite software 26.3 version 
   * Serial terminal application such as Putty
 
 
@@ -43,26 +43,32 @@ Refer to the [GitHub repository](https://github.com/altera-fpga/agilex7-ed-pcie-
 
 * [Multi Channel DMA IP for PCI Express User Guide](https://docs.altera.com/r/docs/683821/25.3.1/multi-channel-dma-ip-for-pci-express-user-guide/before-you-begin)
 
-* [R-Tile Avalon ® Streaming IP for PCI Express](https://docs.altera.com/r/docs/683501/26.1/r-tile-avalon-streaming-ip-for-pci-express-user-guide/about-the-r-tile-avalon-streaming-ip-for-pci-express)
+* [R-Tile Avalon ® Streaming IP for PCI Express](https://docs.altera.com/r/docs/683501/26.1.1/r-tile-avalon-streaming-ip-for-pci-express-user-guide/about-the-r-tile-avalon-streaming-ip-for-pci-express)
 
  
 ## Release Content
 
-Release note and pre-build binaries can be found in the [GitHub repository](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/tag/26.1)
+Release note and pre-build binaries can be found in the [GitHub repository](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/tag/26.3-1)
 
-The pre-build binaries [Agilex-7_M-series_Rtile_artifacts.zip](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/download/26.1/Agilex-7_M-series_Rtile_artifacts.zip) contain the files below.
+The pre-build binaries [Agilex7_Mseries_Rtile_Q26.3_binaries.zip](https://github.com/altera-fpga/agilex7-ed-pcie-rp/releases/download/26.3-1/Agilex7_Mseries_Rtile_Q26.3_artifacts.zip) contain the files below.
 
-* ghrd.core.rbf
-* ghrd.hps.rbf
+* baseline.core.rbf
+* console-image-minimal-agilex7m.rootfs.cpio
+* Image
 * Image.lzma
-* kernal.itb
-* sdimage.tar.gz
-* socfpga_agilex7_socdk.dtb
+* kernel.itb
+* sdimage.tar
+* socfpga_agilex7m_socdk_pcie_root_port.dtb
+* top.core.rbf
+* top.hps.rbf
+* top.sof
+* top_hps_auto.sof
 * u-boot.itb
+* u-boot-spl-dtb.hex
 
 ## Hardware Description
 
-![image-20241214093228785](images/RPDiagram.png)
+![image-20241214093228785](images/RP_Block_Diagram.png)
 
 
 ### Memory Map
@@ -74,16 +80,59 @@ The pre-build binaries [Agilex-7_M-series_Rtile_artifacts.zip](https://github.co
 |0xA0000000      |2M            |PCIe HIP Reconfig|Avalon MM Slave of PCIe HIP Reconfiguration port|
 
 #### HPS LWH2F Memory Map
-| Address Offset | Size (Bytes) | Peripheral      | Remarks         |
-|----------------|--------------|-----------------|-----------------|
-|0xF9000000      |8             |System ID        |Hardware configuration system ID|
-|0xF9000200      |16            |CCT              |	Cache Coherent Translator |
-|0xF9010000      |16k           |CS               |Avalon MM Slave of PCIe Configuration Slave port (14b address space)|
-|0xF9018000      |128           |MSI-to-GIC Vector||
-|0xF9018080      |16            |MSI-to-GIC CSR   |Avalon MM Slave of MSI-to-GIC CSR port|
-|0xF90180A0      |32            |Performance Counter|Hardware timer for benchmarking purposes|
-|0xF90180C0      |1k           |AVMM CS Cpl TimeOut & System level Reg. map |Error registers along with Timeout values |
+<div class="hps-lwh2f-memory-map" markdown="1">
 
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Remarks</th>
+  </tr>
+  <tr>
+    <td>0xF9000000</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID</td>
+  </tr>
+  <tr>
+    <td>0xF9000210</td>
+    <td>16</td>
+    <td>CCT</td>
+    <td>Cache Coherent Translator</td>
+  </tr>
+  <tr>
+    <td>0xF9010000</td>
+    <td>16k</td>
+    <td>CS</td>
+    <td>Avalon MM Slave of PCIe Configuration Slave port (14b address space)</td>
+  </tr>
+  <tr>
+    <td>0xF9018000</td>
+    <td>128</td>
+    <td colspan="2">MSI-to-GIC Vector</td>
+  </tr>
+  <tr>
+    <td>0xF9018080</td>
+    <td>16</td>
+    <td>MSI-to-GIC CSR</td>
+    <td>Avalon MM Slave of MSI-to-GIC CSR port</td>
+  </tr>
+  <tr>
+    <td>0xF90180A0</td>
+    <td>32</td>
+    <td>Performance Counter</td>
+    <td>Hardware timer for benchmarking purposes</td>
+  </tr>
+  <tr>
+    <td>0xF90180C0</td>
+    <td>1k</td>
+    <td>AVMM CS Cpl TimeOut & System level Reg. map</td>
+    <td>Error registers along with Timeout values</td>
+  </tr>
+</table>
+
+</div>
 
 #### MCDMA BAM interface
 | Address Offset | Size (Bytes) | Peripheral      | Remarks         |
@@ -96,150 +145,195 @@ The pre-build binaries [Agilex-7_M-series_Rtile_artifacts.zip](https://github.co
 
 Here are the steps to build either HW and SW files:
 
-- [SW_Readme](https://github.com/altera-fpga/agilex7-ed-pcie-rp/blob/main/src/sw/README.md)
-- [HW_Readme](https://github.com/altera-fpga/agilex7-ed-pcie-rp/tree/main/src/hw)
+- [SW_Readme](https://github.com/altera-fpga/agilex7-ed-pcie-rp/blob/rel/26.3/dk-dev-agm039fes-oobe/pcie-rp/software/yocto_linux/README.md)
+- [HW_Readme](https://github.com/altera-fpga/agilex7-ed-pcie-rp/blob/rel/26.3/dk-dev-agm039fes-oobe/pcie-rp/syn/README.md)
 
-Both links show how to build the files needed for the project, according with the [Altera® SoC FPGA Golden Software Reference Design (GSRD)](https://github.com/altera-opensource/gsrd-socfpga)
+Both links show how to build the files needed for the project, according with the [Altera® SoC FPGA Golden Software Reference Design (GSRD)](https://github.com/altera-fpga/gsrd-socfpga)
 
 ### Setting up the environment
 
 ```bash
  git clone https://github.com/altera-fpga/agilex7-ed-pcie-rp.git
  cd agilex7-ed-pcie-rp
- git checkout dev/rel/26.1
+ git checkout 26.3-1
  export TOP_FOLDER=`pwd`
 ```
 
-Download the compiler toolchain, add it to the PATH variable, to be used by the GHRD makefile to build the HPS Debug FSBL:
-
-```bash
-cd $TOP_FOLDER
-wget https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1/binrel/\
-arm-gnu-toolchain-14.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
-tar xf arm-gnu-toolchain-14.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
-rm -f arm-gnu-toolchain-14.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
-export PATH=`pwd`/arm-gnu-toolchain-14.3.rel1-x86_64-aarch64-none-linux-gnu/bin/:$PATH
-export ARCH=arm64
-export CROSS_COMPILE=aarch64-none-linux-gnu-
-```
 
 ### Building the Hardware Files
 
 Enable Quartus tools to be called from command line:
 
 ```bash
-export QUARTUS_ROOTDIR=~/altera_pro/26.1/quartus/
+export QUARTUS_ROOTDIR=~/altera_pro/26.3/quartus/
 export PATH=$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/linux64:$QUARTUS_ROOTDIR/../qsys/bin:$PATH
 ```
 
 Building the Hardware files:
 
 ```bash
-cd $TOP_FOLDER/src/hw/ag7m039_devkit/syn/
+cd $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/syn/
 make all
 ```
 
 ### Building the Software Files
 
-Building the Software files:
+This flow uses the SOF from the hardware build above (`syn/output_files/top.sof`), or an existing compiled SOF.
+
+
+#### 1. Building the Yocto SD Image from an Existing SOF
 
 ```bash
-cd $TOP_FOLDER/src/sw/
-. agilex7_dk_dev_agm039fes-rped-build.sh
-build_setup
+cd $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/
+mkdir -p output_files
+cp $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/syn/output_files/top.sof $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/output_files/baseline.sof
+make dk-dev-agm039fes-oobe-baseline-pcie-rp-software-yocto_linux_sd-build-sw
 ```
 
-Perform Yocto bitbake to generate binaries:
+This build generates:
+- `output_files/baseline.core.rbf`: a core-only RBF made before Yocto (`hps_core_only=ON`). It doesn't need the SPL hex.
+- `software/yocto_linux/build/tmp/deploy/images/agilex7m/kernel.itb`
+- `software/yocto_linux/build/tmp/deploy/images/agilex7m/gsrd-console-image-agilex7m.rootfs.wic`
+- `software/yocto_linux/build/tmp/deploy/images/agilex7m/u-boot-spl-dtb.hex`
+
+> If the build fails with file-lock or resource errors, set `BB_NUMBER_THREADS=8` and `PARALLEL_MAKE=-j8`. Keep the BitBake TMPDIR on local ext4/xfs, not NFS.
+
+#### 2. Generate the programming files (after Yocto)
+
+Run from the project root:
 
 ```bash
-bitbake_image
+cd $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp
+make sd-postprocess
 ```
 
-Package binaries into build folder:
+This step reads Yocto's `u-boot-spl-dtb.hex`, puts the FSBL into the SOF, and creates the HPS/core RBF pair:
+- `ghrd.hps.rbf`
+- `ghrd.core.rbf`
 
+For reference, it runs this `quartus_pfg` command:
 ```bash
-package
+quartus_pfg -c -o hps=ON \
+  -o hps_path=u-boot-spl-dtb.hex \
+  baseline_yocto_linux_sd.sof ghrd.rbf
 ```
 
-Generate the Programming file
+> Note: `baseline.core.rbf` (core-only, made before Yocto) is not the same as the `ghrd.hps.rbf` / `ghrd.core.rbf` pair (made after Yocto). Use the pair for HPS-first boot.
 
+#### 3. Package the release artifacts
 ```bash
-cd $TOP_FOLDER/src/hw/ag7m039_devkit/syn/
-quartus_pfg -c -o hps=on -o hps_path=../../../sw/agilex7_dk_dev_agm039fes-rped-rootfs/tmp/deploy/images/agilex7_dk_dev_agm039fes/u-boot-spl-dtb.hex output_files/top.sof output_files/top.rbf
+make dk-dev-agm039fes-oobe-baseline-pcie-rp-install
 ```
+
+| Location | Contents |
+|---|---|
+| `install/binaries/` | SOF, reports, and revision-level binaries |
+| `install/binaries/software/yocto_linux_sd/` | WIC archive, kernel, U-Boot, SPL, HPS/core RBF |
+| `install/artifacts/software/yocto_linux_sd/` | Detailed U-Boot and image build artifacts |
+| `software/yocto_linux/build/tmp/deploy/images/agilex7m/` | Raw Yocto deploy outputs |
+
+> When you publish `gsrd-console-image-agilex7m.rootfs.wic`, dereference the symlinks first.
+
+
+
+
 
 ### Adding PCIe root port in dts
 
-Refer to [socfpga_agilex_pcie_root_port.dtsi](https://github.com/altera-fpga/linux-socfpga/blob/QPDS26.1_REL_GSRD_PR/arch/arm64/boot/dts/intel/socfpga_agilex_pcie_root_port.dtsi) for adding PCIe Root Port bindings to your custom DTS.
-
 ## Running the System Example Design
 
-Write the $TOP_FOLDER/src/sw/agilex7_dk_dev_agm039fes-rped-images/gsrd-console-image-agilex7.wic. SD card image to the micro SD card using the included USB writer in the host computer:
+Write the SD card image `gsrd-console-image-agilex7m.rootfs.wic` to the microSD card. It is generated in `$TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/software/yocto_linux/build/tmp/deploy/images/agilex7m/`.
 
-* On Linux, use the `dd` utility as shown next:
+* On Linux, use the `dd` utility:
 
 ```bash
-# Determine the device asociated with the SD card on the host computer.	
+# Go to the folder that contains the image
+cd $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/software/yocto_linux/build/tmp/deploy/images/agilex7m/
+# Find the device for the SD card on the host computer (for example /dev/sdX)
 cat /proc/partitions
-# This will return for example /dev/sdx
-# Use dd to write the image in the corresponding device
-sudo dd if=gsrd-console-image-agilex7.wic of=/dev/sdx bs=1M
+# Unmount any mounted partitions of the card
+sudo umount /dev/sdX*
+# Write the image
+sudo dd if=gsrd-console-image-agilex7m.rootfs.wic of=/dev/sdX bs=4M status=progress conv=fsync
 # Flush the changes to the SD card
 sync
 ```
 
-* On Windows, use the Win32DiskImager program, available at [https://sourceforge.net/projects/win32diskimager](https://sourceforge.net/projects/win32diskimager). For this, first rename the gsrd-console-image-agilex7.wic to an .img file (sdcard.img for example) and write the image as shown in the next figure:
+* On Windows, use [Win32DiskImager](https://sourceforge.net/projects/win32diskimager). First rename `gsrd-console-image-agilex7m.rootfs.wic` to an `.img` file (for example `sdcard.img`), then write it as shown below:
 
 ![](images/win32diskimager.png)
 
-Program the development kit with $TOP_FOLDER/src/hw/ag7m039_devkit/syn/output_files/top.hps.rbf file.
+Program the development kit with the `ghrd.hps.rbf` file. `make sd-postprocess` generates it, and the `-install` step copies it to `install/binaries/software/yocto_linux_sd/`:
 
 ```bash
-quartus_pgm -c 1 -m jtag -o p;ghrd.hps.rbf@1
+cd $TOP_FOLDER/dk-dev-agm039fes-oobe/pcie-rp/install/binaries/software/yocto_linux_sd/
+jtagconfig
+quartus_pgm -c 1 -m jtag -o "p;ghrd.hps.rbf@1"
 ```
 
-Open the Putty serial terminal, it will show the board boot-up process.
+> By default, the board boots from SD using `kernel.itb#board-0`. Use `board-2` only when the matching core RBF was loaded separately. If you load the core manually, run bridge enable before booting Linux.
 
-Execute the `lspci` command to display information about all PCI devices on the system
+Open a serial terminal (for example PuTTY) to see the board boot.
+
+### Linux and PCIe/NVMe Validation
 
 ```bash
-        root@agilex7dkdevagm039fes:~# lspci
+uname -a
+cat /etc/os-release
+lspci
 ```
 
-There you will see both PCIe devices Rootport(00:00.0) & End Point(01:00.0)
+`lspci` shows the Root Port (`00:00.0`) and the Endpoint (`01:00.0`). For details on the Root Port and link status:
 
-Run the following command to retrieve detailed information about the PCIe Root Port:
 ```bash
-        lspci -vvv
+lspci -vvv
+dmesg | grep -Ei 'pcie|pci|nvme|aer|error'
+nvme list
+cat /proc/interrupts | grep -i nvme
+nvme smart-log /dev/nvme0
 ```
 
-### fio transactions
+Expected results:
+- **Link:** Root Port and NVMe enumerate, the expected speed and width are negotiated (Gen5 x4), a BAR is assigned, and the driver is bound.
+- **Interrupts:** MSI/MSI-X vectors increase under I/O, with no synchronous aborts or unexpected completions.
+- **Errors:** AER `UESta`/`CESta` stay clear before and after the direct-I/O tests.
 
-Recommended command to perform write transactions on an NVMe SSD:
+### fio Transactions
+
+> **Warning:** fio write tests to `/dev/nvme0n1` overwrite all data on the SSD.
+>
+> Use `--direct=1` for PCIe/NVMe throughput. Buffered fio results include page-cache performance.
+
+Write and verify data integrity:
 
 ```bash
-        fio --filename=/dev/nvme0n1 --rw=write --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=num_of_job
+fio --name=verify --filename=/dev/nvme0n1 --rw=write --verify=crc32c --direct=1 --bs=1M --size=2G --iodepth=16
 ```
 
-Recommended command to perform read transactions on an NVMe SSD:
+Write throughput:
 
 ```bash
-        fio --filename=/dev/nvme0n1 --rw=read --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=num_of_job
+fio --filename=/dev/nvme0n1 --rw=write --direct=1 --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=<num_of_jobs>
+```
+
+Read throughput:
+
+```bash
+fio --filename=/dev/nvme0n1 --rw=read --direct=1 --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=<num_of_jobs>
 ```
 
 #### Note
 
-```bash
-    You could change the parameters ==--size=**xG**== with 2G or 8G, ==--rw=**x**== with write or read, ==--numjobs=**x**== with values 4, 8, 16 or 20, i.e.:
+You can change `--size` (2G or 8G), `--rw` (write or read), and `--numjobs` (4, 8, 16, or 20). For example:
 
-    * fio --filename=/dev/nvme0n1 --rw= ==**write**== --gtod_reduce=1 --blocksize=64k --size= ==**2G**== --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs= ==**4**==
-    
-    * fio --filename=/dev/nvme0n1 --rw= ==**read**== --gtod_reduce=1 --blocksize=64k --size= ==**2G**== --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs= ==**8**==
-    
-    * fio --filename=/dev/nvme0n1 --rw= ==**write**== --gtod_reduce=1 --blocksize=64k --size= ==**8G**== --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs= ==**16**==
-    
-    * fio --filename=/dev/nvme0n1 --rw= ==**read**== --gtod_reduce=1 --blocksize=64k --size= ==**8G**== --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs= ==**20**==
+```bash
+fio --filename=/dev/nvme0n1 --rw=write --direct=1 --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=4
+fio --filename=/dev/nvme0n1 --rw=read  --direct=1 --gtod_reduce=1 --blocksize=64k --size=2G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=8
+fio --filename=/dev/nvme0n1 --rw=write --direct=1 --gtod_reduce=1 --blocksize=64k --size=8G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=16
+fio --filename=/dev/nvme0n1 --rw=read  --direct=1 --gtod_reduce=1 --blocksize=64k --size=8G --iodepth=2 --group_reporting --name=myjob --ioengine=libaio --numjobs=20
 ```
+
+
 
 
 ## Notices & Disclaimers

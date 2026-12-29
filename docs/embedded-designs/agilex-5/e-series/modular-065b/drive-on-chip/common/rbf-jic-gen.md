@@ -55,7 +55,7 @@ In the log, look for the property `"HPS/FPGA configuration order"` SET TO `"HPS_
 
 <br>
 
-![hps-first](/rel-26.1.1/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/common/images/hps-first.png){:style="display:block; margin-left:auto; margin-right:auto"}
+![hps-first](/rel-26.3/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/common/images/hps-first.png){:style="display:block; margin-left:auto; margin-right:auto"}
 <center>
 
 **HPS First SOF file.**
@@ -79,7 +79,7 @@ and `top.hps.jic` execute:
     -o hps=1
     ```
 === "Agilex™ 3"
-    For [Agilex™ 3 FPGA and SoC C-Series Development Kit]
+    For [Agilex™ 3 FPGA and SoC C-Series Development Kit](https://www.altera.com/products/devkit/a1jui000004kfuxma0/agilex-3-fpga-and-soc-c-series-development-kit)
     ```bash
     quartus_pfg -c top.sof top.jic \
     -o device=MT25QU512 \
@@ -103,7 +103,7 @@ In the log, look for the property `"HPS/FPGA configuration order"` SET TO `"AFTE
 
 <br>
 
-![fpga-first](/rel-26.1.1/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/common/images/fpga-first.png){:style="display:block; margin-left:auto; margin-right:auto"}
+![fpga-first](/rel-26.3/embedded-designs/agilex-5/e-series/modular-065b/drive-on-chip/common/images/fpga-first.png){:style="display:block; margin-left:auto; margin-right:auto"}
 <center>
 
 **FPGA First SOF file.**
@@ -123,7 +123,7 @@ specifically the file `u-boot-spl-dtb.hex`. To generate the `top.jic` execute:
     -o mode=ASX4 \
     ```
 === "Agilex™ 3"
-    For [Agilex™ 3 FPGA and SoC C-Series Development Kit]
+    For [Agilex™ 3 FPGA and SoC C-Series Development Kit](https://www.altera.com/products/devkit/a1jui000004kfuxma0/agilex-3-fpga-and-soc-c-series-development-kit)
     ```bash
     quartus_pfg -c top.sof top.jic \
     -o device=MT25QU512 \

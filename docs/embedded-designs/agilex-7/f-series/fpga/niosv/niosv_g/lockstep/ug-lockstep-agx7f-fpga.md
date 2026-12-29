@@ -137,21 +137,72 @@ The following components are used in this design:
 - Reset Source (Reset Release IP)
 
 ### Lockstep Processor Instance 0 Address Map Details (target-system)
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|256KB|On-Chip RAM Instance 1|To store application|
-  |0x0005_0050|16|Reset Acknowledgement PIO|To report its activity|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>256KB</td>
+    <td>On-Chip RAM Instance 1</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0005_0050</td>
+    <td>16</td>
+    <td>Reset Acknowledgement PIO</td>
+    <td>To report its activity</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ### System Supervisor Instance 1 Address Map Details (system-supervisor)
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|256KB|On-Chip RAM Instance 0|To store application|
-  |0x0005_0040|8|JTAG UART Instance 1|Communication between a host PC and the System Supervisor|
-  |0x0005_0050|16|Reset Acknowledgement PIO|To check Lockstep processor's activity|
-  |0x0005_0060|16|Reset Request PIO|Resets the Lockstep Processor|
-  |0x0006_0000|64KB|Lockstep Processor|Access the Lockstep-related CSRs|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>256KB</td>
+    <td>On-Chip RAM Instance 0</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0005_0040</td>
+    <td>8</td>
+    <td>JTAG UART Instance 1</td>
+    <td>Communication between a host PC and the System Supervisor</td>
+  </tr>
+  <tr>
+    <td>0x0005_0050</td>
+    <td>16</td>
+    <td>Reset Acknowledgement PIO</td>
+    <td>To check Lockstep processor's activity</td>
+  </tr>
+  <tr>
+    <td>0x0005_0060</td>
+    <td>16</td>
+    <td>Reset Request PIO</td>
+    <td>Resets the Lockstep Processor</td>
+  </tr>
+  <tr>
+    <td>0x0006_0000</td>
+    <td>64KB</td>
+    <td>Lockstep Processor</td>
+    <td>Access the Lockstep-related CSRs</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

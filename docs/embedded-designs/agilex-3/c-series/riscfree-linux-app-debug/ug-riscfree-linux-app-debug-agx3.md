@@ -27,8 +27,8 @@ The following are needed:
 
 * [Agilex 3 FPGA and SoC C-Series Development Kit](https://www.altera.com/products/devkit/po-3000/agilex-3-fpga-and-soc-c-series-development-kit), ordering code DK-A3W135BM16AEA. Other Agilex 3 development boards will also work in the same manner, just that other set HPS Baseline System Example Design binaries will be used.
 * Host PC with Linux (Ubuntu 22.04 was used, but others should work too)
-* Quartus Pro 26.1.1 (or just Quartus Pro standalone Programmer 26.1.1).
-* Ashling RiscFree bundled with Quartus Pro 26.1.1 (can be installed and use with just the standalone Programmer)
+* Quartus Pro 26.3 (or just Quartus Pro standalone Programmer 26.3).
+* Ashling RiscFree bundled with Quartus Pro 26.3 (can be installed and use with just the standalone Programmer)
 * Network access, for downloading the sources while building the binaries
 
 ## Instructions
@@ -41,9 +41,9 @@ Create a folder to contain all the example files:
 
 
 ```bash
-sudo rm -rf riscfree-linux-app-debug
-mkdir riscfree-linux-app-debug
-cd riscfree-linux-app-debug
+sudo rm -rf agilex3_riscfree.sd
+mkdir agilex3_riscfree.sd
+cd agilex3_riscfree.sd
 export TOP_FOLDER=`pwd`
 ```
 
@@ -67,16 +67,16 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
 
 
-Sdd RiscFree to the system PATH:
+Add RiscFree to the system PATH:
 
 ```bash
- export PATH="$HOME/altera_pro/26.1.1/riscfree/RiscFree/:$PATH"
+ export PATH="$HOME/altera_pro/26.3/riscfree/RiscFree/:$PATH"
 ```
 
 
@@ -90,9 +90,9 @@ Sdd RiscFree to the system PATH:
 
 ```bash
 cd $TOP_FOLDER
-wget https://releases.rocketboards.org/2026.08/gsrd/agilex3_gsrd.baseline/sdimage.tar.gz
+wget https://releases.rocketboards.org/2026.10/gsrd/agilex3_gsrd.baseline/sdimage.tar.gz
 tar xf sdimage.tar.gz
-wget https://releases.rocketboards.org/2026.08/gsrd/agilex3_gsrd.baseline/ghrd.hps.jic
+wget https://releases.rocketboards.org/2026.10/gsrd/agilex3_gsrd.baseline/ghrd.hps.jic
 ```
 
 
@@ -204,6 +204,8 @@ ${CROSS_COMPILE}gcc -g3 -O0 -static -o application application.c
 ```
 
 
+
+
 The following options are used:
 
 | Option | Explanation |
@@ -297,7 +299,7 @@ $ RiscFree -data workspace&
 
 ![](images/debug-config-6.png)
 
-15\. Browse to `~/altera_pro/26.1.1/riscfree/toolchain/Arm/aarch64-none-linux-gnu/bin/` then select `aarch64-none-linux-gnu-gdb` and click **Open**:
+15\. Browse to `~/altera_pro/26.3/riscfree/toolchain/Arm/aarch64-none-linux-gnu/bin/` then select `aarch64-none-linux-gnu-gdb` and click **Open**:
 
 ![](images/debug-config-7.png)
 

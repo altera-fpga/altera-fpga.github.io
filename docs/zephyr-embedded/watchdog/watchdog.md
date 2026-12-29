@@ -10,7 +10,7 @@ The watchdog timer is used mainly to recover from system lockup that might be ca
 The hard processor system (HPS) provides five Watchdog Timers based on synopsis designware.
 
 For more information, please refer to the following link:
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![watchdog_block_diagram](images/watchdog_block_diagram.png)
 
@@ -41,7 +41,7 @@ Device tree location to configure the Watchdog:[https://github.com/zephyrproject
 ## **Driver Sample**
 
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog).
 
 The most relevant files are:
 1. Project yml -> sample.yml:
@@ -102,7 +102,7 @@ The most relevant files are:
  17         status = "okay";
  18 };             
 ```
-5. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog/src/main.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog/src/main.c).
+5. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog/src/main.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/watchdog/src/main.c).
 ## **Steps to build**
 
 

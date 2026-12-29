@@ -1,12 +1,10 @@
 
 
-# HPS Baseline System Example Design User Guide for the Agilex™ 5 FPGA E-Series 065B Modular Development Kit (ES)
-
-## Introduction
+##  Introduction
 
 ### HPS Baseline System Example Design Overview
 
-The HPS Baseline System Example Design (formerly known as "GSRD" or "Golden System Reference Design") is a reference design running on the Agilex&trade; 5 E-Series 065B Modular Development Kit(ES).
+The HPS Baseline System Example Design (formerly known as "GSRD" or "Golden System Reference Design") is a reference design running on the Agilex&trade; 5 FPGA and SoC E-Series ${{ env.DEVKIT_VARIANT }} Modular Development Kit${{ env.DEVKIT_SUFFIX }}.
 
 The HPS Baseline System Example Design is comprised of the following components:
 
@@ -20,9 +18,9 @@ The HPS Baseline System Example Design is comprised of the following components:
 
 ### Prerequisites
 
-The following are required to be able to fully exercise the Agilex  5 E-Series 065B Modular Development Kit(ES) HPS Baseline System Example Design:
+The following are required to be able to fully exercise the Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Modular Development Kit${{ env.DEVKIT_SUFFIX }} HPS Baseline System Example Design:
 
-* Altera&reg; Agilex&trade; 5 FPGA E-Series 065B Modular Development Kit, ordering code MK-A5E065BB32AES1. Refer to [board documentation](https://www.altera.com/products/devkit/po-3001/agilex-5-fpga-and-soc-e-series-modular-development-kit-es) for more information about the development kit.
+* Altera&reg; Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Modular Development Kit${{ env.DEVKIT_SUFFIX }}, ordering code ${{ env.DEVKIT_OPN }}. Refer to [board documentation](${{ env.DEVKIT_PROD_URL }}) for more information about the development kit.
   * Power supply
   * 2 x Micro USB Cable
   * Ethernet Cable
@@ -31,57 +29,66 @@ The following are required to be able to fully exercise the Agilex  5 E-Series 0
   * 64 GB of RAM. Less will be fine for only exercising the binaries, and not rebuilding the HPS Baseline System Example Design.
   * Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too
   * Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows)
-  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 
+  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 
 * Local Ethernet network, with DHCP server
 * Internet connection. For downloading the files, especially when rebuilding the HPS Baseline System Example Design.
 
 ### Prebuilt Binaries
 
-The Agilex 5 Modular Development Kit HPS Baseline System Example Design binaries are located at [https://releases.rocketboards.org/2026.08/](https://releases.rocketboards.org/2026.08/):
+The Agilex 5 Modular Development Kit HPS Baseline System Example Design binaries are located at [https://releases.rocketboards.org/2026.10/](https://releases.rocketboards.org/2026.10/):
 
 Boot Source | Link |
-| ---------------------- | -- |
-| SD Card | [https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.08/gsrd/aagilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/) |
-| QSPI | [https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/](https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/) |
+<table class="extended-table">
+  <tr>
+    <td>SD Card</td>
+    <td>[https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/](https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/)</td>
+  </tr>
+  <tr>
+    <td>QSPI</td>
+    <td>[https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/](https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/)</td>
+  </tr>
+</table>
 
-> *Note*: The HPS Baseline System Example Design release for the HPS Enablement Board comes in two versions: one which uses a Cortex-A55 as the boot core, and one which uses a Cortex-A76 as the boot core. The rest of the functionality is the same, and all cores are enabled in Linux by default. The instructions on how to exercise the binaries are the same for both versions. And the instructions for rebuilding the binaries are similar, just using a different version of the GHRD which has the respective option selected. 
 
 ### Component Versions
 
-Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 and the following software component versions integrate the 26.1.1 release. 
+Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 and the following software component versions integrate the 26.3 release. 
 
 
 | Component                             | Location                                                     | Branch                       | Commit ID/Tag       |
 | :------------------------------------ | :----------------------------------------------------------- | :--------------------------- | :------------------ |
-| Agilex 5 Design | [https://github.com/altera-fpga/agilex5e-ed-gsrd](https://github.com/altera-fpga/agilex5e-ed-gsrd) | main                    | QPDS26.1.1_REL_GSRD_PR |
-| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.20-lts | QPDS26.1.1_REL_GSRD_PR |
-| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.14.1   | QPDS26.1.1_REL_GSRD_PR |
-| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.04 | QPDS26.1.1_REL_GSRD_PR |
+| Agilex 5 Design | [https://github.com/altera-fpga/agilex5-ed-hps-baseline](https://github.com/altera-fpga/agilex5-ed-hps-baseline) | main                    | QPDS26.3_REL_BASELINE_PR |
+| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.37-lts | QPDS26.3_REL_BASELINE_PR |
+| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.15.0   | QPDS26.3_REL_BASELINE_PR |
+| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.07 | QPDS26.3_REL_BASELINE_PR |
 | Yocto Project                         | [https://git.yoctoproject.org/poky](https://git.yoctoproject.org/poky) | wrynose | latest              |
-| Yocto meta-altera-fpga Layer | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.1.1_REL_GSRD_PR |
+| Yocto meta-altera-fpga Layer | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.3_REL_BASELINE_PR |
 | KAS | [https://github.com/siemens/kas/](https://github.com/siemens/kas/) | master | 5.4 |
 
 **Note:** The combination of the component versions indicated in the table above has been validated through the use cases described in this page and it is strongly recommended to use these versions together. If you decided to use any component with different version than the indicated, there is not warranty that this will work.
 
+**Note:** Starting from 26.3 Quartus release, the build of the Quartus projects in the System Example Designs are based only on Visual Designer Studio (VDS).<br>
+Please review the following KDB if you face Quartus design build problems when the RTL was generated with VDS:<br>
+[Why do Quartus® Prime Pro 26.3 and earlier fail to build a Agilex® 5/Agilex® 3/Agilex® 7 FPGA M-Series VDS based design whose RTL has been generated with VDS?](https://community.altera.com/kb/knowledge-base/why-do-quartus%C2%AE-prime-pro-26-3-and-earlier-fail-to-build-a-agilex%C2%AE-5agilex%C2%AE-3agi/357511).
+
 ### Release Notes
 
-See [https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.1.1_REL_GSRD_PR](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.1.1_REL_GSRD_PR)
+See [https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.3_REL_BASELINE_PR](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.3_REL_BASELINE_PR)
 
 ### Development Kit
 
-This release targets the Agilex 5 FPGA E-Series 065B Modular Development Kit. It is composed of a carrier board which offers additional connectivity, and a SOM board which contains the FPGA part, HPS DDRAM and all other required circuitry. Refer to [board documentation](https://www.altera.com/products/devkit/po-3001/agilex-5-fpga-and-soc-e-series-modular-development-kit-es) for more information about the development kit.
+This release targets the ${{ env.DEVKIT_NAME }}. It is composed of a carrier board which offers additional connectivity, and a SOM board which contains the FPGA part, HPS DDRAM and all other required circuitry. Refer to [board documentation](${{ env.DEVKIT_PROD_URL }}) for more information about the development kit.
 
-![](images/agilex5-modular-devkit-es.png)
+![](images/agilex5-modular-devkit.png)
 
 <h4>Changing MSEL</h4>
 
-MSEL signals instruct the FPGA device on which configuration scheme to use. Configuration schemes used by the scenarios presented in this guide are JTAG and ASx4 (QSPI). MSEL is changed through dipswitch S4 on the top left cornet of the SOM board. Only change the settings while the board is powered off.
+MSEL signals instruct the FPGA device on which configuration scheme to use. Configuration schemes used by the scenarios presented in this guide are JTAG and ASx4 (QSPI). MSEL is changed through dipswitch S1 on the top left corner of the SOM board. Only change the settings while the board is powered off.
 
 The MSEL settings are:
 
-* JTAG: SW4[2:1]=OFF:OFF
-* ASx4 (QSPI): SW4[2:1]=ON:ON
-
+* JTAG: SW1[2:1]=OFF:OFF
+* ASx4 (QSPI): SW1[2:1]=ON:ON
 
 ### GHRD Overview
 
@@ -224,9 +231,9 @@ Notes:
 <hr/>
 <h4 id="write-sd-card-image">Write SD Card</h4>
 
-1\. Download SD card image from the prebuilt binaries [https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/sdimage.tar.gz](https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/sdimage.tar.gz) and extract the archive, obtaining the file `gsrd-console-image-agilex5_devkit.wic`.
+1\. Download SD card image from the prebuilt binaries [https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/sdimage.tar.gz](https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/sdimage.tar.gz) and extract the archive, obtaining the file `gsrd-console-image-agilex5e.rootfs.wic`.
 
-2\. Write the gsrd-console-image-agilex5_devkit.wic. SD card image to the micro SD card using the included USB writer in the host computer:
+2\. Write the gsrd-console-image-agilex5e.rootfs.wic SD card image to the micro SD card using the included USB writer in the host computer:
 
 - On Linux, use the `dd` utility as shown next:
 ```bash
@@ -234,11 +241,11 @@ Notes:
 cat /proc/partitions
 # This will return for example /dev/sdx
 # Use dd to write the image in the corresponding device
-sudo dd if=gsrd-console-image-agilex5_devkit.wic of=/dev/sdx bs=1M
+sudo dd if=gsrd-console-image-agilex5e.rootfs.wic of=/dev/sdx bs=1M
 # Flush the changes to the SD card
 sync
 ```
-- On Windows, use the Win32DiskImager program, available at [https://sourceforge.net/projects/win32diskimager](https://sourceforge.net/projects/win32diskimager). For this, first rename the gsrd-console-image-agilex5_devkit.wic to an .img file (sdcard.img for example) and write the image as shown in the next figure:
+- On Windows, use the Win32DiskImager program, available at [https://sourceforge.net/projects/win32diskimager](https://sourceforge.net/projects/win32diskimager). For this, first rename the gsrd-console-image-agilex5e.rootfs.wic to an .img file (sdcard.img for example) and write the image as shown in the next figure:
 
 ![](images/win32diskimager.png) 
 
@@ -246,13 +253,13 @@ sync
 
 1\. Power down board
 
-2\. Set MSEL dipswitch S4 on SOM to JTAG: OFF-OFF
+2\. Set MSEL dipswitch S1 on SOM to JTAG: OFF-OFF
 
 3\. Power up the board
 
 4\. Download and extract the JIC image, then write it to QSPI
 ```bash
-wget https://releases.rocketboards.org/2026.08/gsrd/agilex5_mk_a5e065bb32aes1_gsrd.baseline-a55/ghrd.hps.jic
+wget https://releases.rocketboards.org/2026.10/gsrd/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_gsrd.baseline-a55/ghrd.hps.jic
 jtagconfig --setparam 1 JtagClock 16M
 quartus_pgm -c 1 -m jtag -o "pvi;ghrd.hps.jic"
 ```
@@ -261,7 +268,7 @@ quartus_pgm -c 1 -m jtag -o "pvi;ghrd.hps.jic"
 
 1\. Power down board
 
-2\. Set MSEL dipswitch S4 on SOM to ASX4 (QSpI): ON-ON
+2\. Set MSEL dipswitch S1 on SOM to ASX4 (QSPI): ON-ON
 
 3\. Power up the board
 
@@ -359,13 +366,13 @@ Either write 1MB of zeroes at the beginning of the SD card, or remove the SD car
 
 1\. Power down board
 
-2\. Set MSEL dipswitch S4 on SOM to JTAG: OFF-OFF
+2\. Set MSEL dipswitch S1 on SOM to JTAG: OFF-OFF
 
 3\. Power up the board
 
 4\. Download and extract the JIC image, then write it to QSPI:
 ```bash
-wget https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/qspi_boot.hps.jic
+wget https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/qspi_boot.hps.jic
 jtagconfig --setparam 1 JtagClock 16M
 quartus_pgm -c 1 -m jtag -o "pvi;qspi_boot.hps.jic"
 ```
@@ -374,7 +381,7 @@ quartus_pgm -c 1 -m jtag -o "pvi;qspi_boot.hps.jic"
 
 1\. Power down board
 
-2\. Set MSEL dipswitch S4 on SOM to ASX4 (QSpI): ON-ON
+2\. Set MSEL dipswitch S1 on SOM to ASX4 (QSPI): ON-ON
 
 3\. Power up the board
 
@@ -396,17 +403,15 @@ quartus_pgm -c 1 -m jtag -o "pvi;qspi_boot.hps.jic"
 
 ## Rebuild Binaries Using Kas
 
-This section presents how to rebuild the binaries for the HPS Enablement board, with Yocto, using Kas.
+This section presents how to rebuild the binaries for this development kit, with Yocto, using Kas.
 
 Kas is a Python-based lightweight build orchestration layer on top of BitBake/Yocto. Kas allows you to define your build environment in a YAML manifest, so you can perform checkout, environment setup, configuration, and build invocation with a single command. Kas provides a more maintainable build description, it offers improved reproducibility, reduced setup friction, and a clearer abstraction for managing multiple layers, revisions, and configuration fragments.
 
-The software source code is released inside the [software/yocto_linux](https://github.com/altera-fpga/agilex5e-ed-gsrd/tree/QPDS26.1.1_REL_GSRD_PR/a5ed065es-modular-devkit-som/baseline-a55/software/yocto_linux) . Accessing the link will display a README page with details on how the GSRD 2.0 is organized around the Kas tool.
+The software source code for this System Example Design is released inside the [software/yocto_linux](https://github.com/altera-fpga/agilex5-ed-hps-baseline/tree/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}/baseline-a55/software/yocto_linux) directory. Accessing the link will display a README page with details on the Kas tool.
 
 For more details about Kas, refer to the official documentation at [https://kas.readthedocs.io/en/latest/](https://kas.readthedocs.io/en/latest/).
 
 ### Kas Build Prerequisites
-
-The same [prerequisites](#yocto-build-prerequisites) as for regular Yocto build are required. 
 
 1\. Make sure you have Yocto system requirements met: [https://docs.yoctoproject.org/scarthgap/ref-manual/system-requirements.html#supported-linux-distributions](https://docs.yoctoproject.org/scarthgap/ref-manual/system-requirements.html#supported-linux-distributions).
 
@@ -447,9 +452,9 @@ sudo apt-get install python3-newt python3.10-venv
 
 
 ```bash
-sudo rm -rf agilex5_baseline.mdk_sd
-mkdir agilex5_baseline.mdk_sd
-cd agilex5_baseline.mdk_sd
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_base.sd
+mkdir ${{ env.RECIPE_PREFIX }}_base.sd
+cd ${{ env.RECIPE_PREFIX }}_base.sd
 export TOP_FOLDER=`pwd`
 ```
 
@@ -458,7 +463,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -473,19 +478,18 @@ source ~/altera_pro/26.1.1/qinit.sh
 ```bash
 cd $TOP_FOLDER
 rm -rf agilex5_soc_devkit_ghrd && mkdir agilex5_soc_devkit_ghrd && cd agilex5_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/mk-a5e065bb32aes1-baseline-a55.zip
-unzip mk-a5e065bb32aes1-baseline-a55.zip
-rm -f mk-a5e065bb32aes1-baseline-a55.zip
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+unzip ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+rm -f ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
 make baseline_a55-build
-make baseline_a55-install-core-rbf
-cd ..
+make baseline_a55-install
 ```
 
 
 The following files are created:
 
 * `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof`
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf`
+* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf`
 
 
 
@@ -511,8 +515,8 @@ pip install kconfiglib
 
 
 ```bash
-cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf \
-   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/baseline_a55_hps_debug.core.rbf
+cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf \
+   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/
 ```
 
 
@@ -542,13 +546,14 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="$BB_ENV_PASSTHROUGH_ADDITIONS PARALLEL_MAKE
 <h5>Build QSPI Image</h5>
 
 
+
 ```bash
 cd $TOP_FOLDER
 rm -f baseline_a55.hps.jic baseline_a55.core.rbf
 quartus_pfg \
 -c agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof baseline_a55.jic \
 -o device=MT25QU128 \
--o flash_loader=A5ED065BB32AE6SR0 \
+-o flash_loader=${{ env.DEVKIT_DEVICE_OPN }} \
 -o hps_path=agilex5_soc_devkit_ghrd/software/yocto_linux/build/tmp/deploy/images/agilex5e/u-boot-spl-dtb.hex \
 -o mode=ASX4 \
 -o hps=1
@@ -557,7 +562,7 @@ quartus_pfg \
 
 The following file is created:
 
-* `$TOP_FOLDER/baseline.hps.jic`
+* `$TOP_FOLDER/baseline_a55.hps.jic`
 
 
 
@@ -572,9 +577,9 @@ The following file is created:
 
 
 ```bash
-sudo rm -rf agilex5_baseline.mdk_qspi
-mkdir agilex5_baseline.mdk_qspi
-cd agilex5_baseline.mdk_qspi
+sudo rm -rf ${{ env.RECIPE_PREFIX }}_base.qspi
+mkdir ${{ env.RECIPE_PREFIX }}_base.qspi
+cd ${{ env.RECIPE_PREFIX }}_base.qspi
 export TOP_FOLDER=`pwd`
 ```
 
@@ -583,7 +588,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -599,11 +604,11 @@ source ~/altera_pro/26.1.1/qinit.sh
 ```bash
 cd $TOP_FOLDER
 rm -rf agilex5_soc_devkit_ghrd && mkdir agilex5_soc_devkit_ghrd && cd agilex5_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex5e-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/mk-a5e065bb32aes1-baseline-a55.zip
-unzip mk-a5e065bb32aes1-baseline-a55.zip
-rm -f mk-a5e065bb32aes1-baseline-a55.zip
+wget https://github.com/altera-fpga/agilex5-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+unzip ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
+rm -f ${{ env.DEVKIT_BASE_DESIGN }}-baseline-a55.zip
 make baseline_a55-build
-make baseline_a55-install-core-rbf
+make baseline_a55-install
 cd ..
 ```
 
@@ -611,7 +616,7 @@ cd ..
 The following files are created:
 
 * `$TOP_FOLDER/agilex5_soc_devkit_ghrd/output_files/baseline_a55.sof`
-* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf`
+* `$TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf`
 
 
 
@@ -636,8 +641,8 @@ pip install kconfiglib
 
 
 ```bash
-cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf \
-   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/baseline_a55_hps_debug.core.rbf
+cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf \
+   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/
 ```
 
 
@@ -673,12 +678,12 @@ mkdir qspi_boot
 cd qspi_boot
 ```
 
-2\. Get the `ubinize_nor.cfg` file which contains the details on how to build the `root.ubi` volume, and `agilex5_devkit_flash_image_hps.pfg` which contains the instructions for Programming File Generator on how to create the .jic filem and the `uboot.env` containing the U-Boot environment:
+2\. Get the `ubinize_nor.cfg` file which contains the details on how to build the `root.ubi` volume, and `qspi_boot.pfg` which contains the instructions for Programming File Generator on how to create the .jic filem and the `uboot.env` containing the U-Boot environment:
 
 ```bash
-wget https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/ubinize_nor.cfg
-wget https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/qspi_boot.pfg
-wget https://releases.rocketboards.org/2026.08/qspi/agilex5_mk_a5e065bb32aes1_qspi.baseline-a55/uboot.env
+wget https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/ubinize_nor.cfg
+wget https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/qspi_boot.pfg
+wget https://releases.rocketboards.org/2026.10/qspi/agilex5_${{ env.DEVKIT_PREFIX }}_${{ env.DEVKIT_ID }}_qspi.baseline-a55/uboot.env
 ```
 
 3\. Link to the files that are needed from building the hardware design, and yocto:
@@ -723,20 +728,18 @@ The `kas.yml` file is the central configuration file used by Kas to define all c
 
 Kas also offers Kconfig-based customizations to provide a flexible and user-friendly configuration experience. This enables you to select repositories, layers, and build targets through a structured menu interface instead of editing YAML files directly. This approach combines the clarity and reproducibility of Kas with the modular configurability of the Linux kernel’s Kconfig system, making it easier to tailor builds for different platforms or use cases while maintaining a consistent and automated setup.
 
-Review the kas.yml file, the Kconfig options and associated documentation at [https://github.com/altera-fpga/agilex5e-ed-gsrd/tree/QPDS26.1.1_REL_GSRD_PR/a5ed065es-modular-devkit-som/baseline-a55/software/yocto_linux](https://github.com/altera-fpga/agilex5e-ed-gsrd/tree/QPDS26.1.1_REL_GSRD_PR/a5ed065es-modular-devkit-som/baseline-a55/software/yocto_linux).
+Review the kas.yml file, the Kconfig options and associated documentation at [https://github.com/altera-fpga/agilex5-ed-hps-baseline/tree/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}/baseline-a55/software/yocto_linux](https://github.com/altera-fpga/agilex5-ed-hps-baseline/tree/QPDS26.3_REL_BASELINE_PR/${{ env.DEVKIT_BASE_DESIGN }}/baseline-a55/software/yocto_linux).
 
-In the build instructions presented, we did not use the Kconfig options, only the default options from `kas.yml` were used. This section shows how you can use `kas menu` to customize the build.
-
-When using `kas menu`, the initial settings from `kas.yml` are customized with the user selected options through Kconfig, and are saved to a file called `.config.yaml` which is then used for build purposes.
+This section shows how you can use `kas menu` to customize the build. When using `kas menu`, the initial settings from `kas.yml` are customized with the user selected options through Kconfig, and are saved to a file called `.config.yaml` which is then used for build purposes.
 
 
 1\. Build the hardware design as mentioned before. Note the same hardware design is used for both booting from SD card and booting from QSPI.
 
-2\. Copy the core.rbf file to where Kas needs it to be. Note that the filename when using Kconfig is different than when using the `kas.yml` alone (`top.core.rbf` vs `ghrd.core.rbf`)
+2\. Copy the core.rbf file to where Kas needs it to be:
 
 ```bash
-cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf \
-   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/top.core.rbf
+cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf \
+   $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/
 ```
 
 3\. Create an enter a new Python virtual environment, not to interfere with the current system Python packages:
@@ -774,21 +777,18 @@ kas menu
 ![](images/kas-4-networking.png)
 
 
-9\. Go to **Altera Linux Applications** screen and select the desired applications:
 
-![](images/kas-5-altera-linux-applications.png)
+10\. Go to **Altera Linux Applications** screen and select the desired applications:
 
-10\. Go to **Example Applications** screen and select what you need:
+![](images/kas-6-altera-linux-applications.png)
 
-![](images/kas-6-example-applications.png)
+11\. Go to **Example Applications** screen and select what you need:
 
-11\. Once you have selected all the options you want, you can clik the **Build** button to start the build process:
+![](images/kas-7-example-applications.png)
 
-![](images/kas-7-build.png)
+12\. Once you have selected all the options you want, you can clik the **Build** button to start the build process:
 
-
-See below the locations where different components selected above are located in the generated filesystem:
-
+![](images/kas-8-build.png)
 
 #### Build Kas Interactively
 
@@ -800,7 +800,7 @@ In addition to using `kas build` to build Yocto based on the `kas.yml` and `kas 
 2\. Copy the core.rbf file to where bitbake needs it to be. 
 
 ```bash
-cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/ghrd.core.rbf \
+cp $TOP_FOLDER/agilex5_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf \
    $TOP_FOLDER/agilex5_soc_devkit_ghrd/software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/
 ```
 
@@ -833,6 +833,8 @@ bitbake core-image-minimal
 bitbake console-image-minimal
 bitbake gsrd-console-image
 ```
+
+
 
 #### Update kernel.itb File
 
@@ -983,7 +985,6 @@ The **wic** command allows you to inspect the content of a SD Card image, delete
    ```
 
 **NOTE**: The **wic** application also allows you to modify any image with compatible vfat and ext* type partitions which also covers images used for **eMMC** boot flow.
-
 
 ## Notices & Disclaimers
 

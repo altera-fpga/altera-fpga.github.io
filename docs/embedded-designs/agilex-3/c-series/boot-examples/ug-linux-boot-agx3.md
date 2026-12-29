@@ -17,57 +17,62 @@ The following scenarios are covered:
 *  Boot from QSPI
 
 
-The instructions on this page are based on the [HPS Baseline System Example Design: Agilex™ 3 FPGA and SoC C-Series](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3/).
+The instructions on this page are based on the [HPS Baseline System Example Design: Agilex™ 3 FPGA and SoC C-Series](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3/).
 
 ### Prerequisites
 
 The following are required to be able to fully exercise the guides from this page:
 
-* [Altera&reg; Agilex&trade; 3 FPGA C-Series Development Kit](https://www.intel.com/content/www/us/en/products/details/fpga/development-kits/agilex/a3y135b.html), ordering code DK-A3Y135BM16AEA.
-  * Type-C USB Cable
-  * Ethernet Cable
-  * Micro SD card and USB card writer. Included with the development kit
+* [Altera&reg; Agilex&trade; 3 FPGA C-Series Development Kit](https://www.altera.com/products/devkit/a1jui000004kfuxma0/agilex-3-fpga-and-soc-c-series-development-kit), ordering code DK-A3Y135BM16AEA.
+  * Type-C USB Cable.
+  * Ethernet Cable.
+  * Micro SD card and USB card writer. Included with the development kit.
 * Host PC with
-  * 64 GB of RAM or more
-  * Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too
-  * Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows)
-  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 
-  * TFTP server. This used to download the eMMC binaries to board to be flashed by U-Boot
-* Local Ethernet network, with DHCP server
+  * 64 GB of RAM or more.
+  * Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too.
+  * Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows).
+  * Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 .
+  * TFTP server. This used to download the eMMC binaries to board to be flashed by U-Boot.
+* Local Ethernet network, with DHCP server.
 * Internet connection. For downloading the files.
 
 ### Component Versions
 
-Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1 and the following software component versions integrate the 26.1.1 release. 
+Altera&reg; Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3 and the following software component versions integrate the 26.3 release. 
 
 **Note:** Regarding the Hardware Design components in the following table, only the device-specific one is used in this page.
 
 | Component                             | Location                                                     | Branch                       | Commit ID/Tag       |
 | :------------------------------------ | :----------------------------------------------------------- | :--------------------------- | :------------------ |
-| Agilex 3 Hardware Design | [https://github.com/altera-fpga/agilex3c-ed-gsrd](https://github.com/altera-fpga/agilex3c-ed-gsrd)    | main  | QPDS26.1.1_REL_GSRD_PR |
-| Agilex 5 Hardware Design - Include HPS Baseline System Example Design 2.0 baseline design + meta_custom | [https://github.com/altera-fpga/agilex5e-ed-gsrd](https://github.com/altera-fpga/agilex5e-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Agilex 7 Hardware Design          | [https://github.com/altera-fpga/agilex7f-ed-gsrd](https://github.com/altera-fpga/agilex7f-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Stratix 10 Hardware Design         | [https://github.com/altera-fpga/stratix10-ed-gsrd](https://github.com/altera-fpga/stratix10-ed-gsrd) | main | QPDS26.1.1_REL_GSRD_PR |
-| Arria 10 Hardware Design          | [https://github.com/altera-fpga/arria10-ed-gsrd](https://github.com/altera-fpga/arria10-ed-gsrd)  | main | QPDS26.1.1_REL_GSRD_PR |
-| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.20-lts | QPDS26.1.1_REL_GSRD_PR |
-| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.14.1   | QPDS26.1.1_REL_GSRD_PR |
-| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.04 | QPDS26.1.1_REL_GSRD_PR |
+| Agilex 27 Design  | [https://github.com/altera-fpga/agilex27-ed-hps-baseline](https://github.com/altera-fpga/agilex27-ed-hps-baseline)|           main           | QPDS26.3_REL_BASELINE_PR |
+| Agilex 3 Hardware Design | [https://github.com/altera-fpga/agilex3c-ed-gsrd](https://github.com/altera-fpga/agilex3c-ed-gsrd)    | main  | QPDS26.3_REL_BASELINE_PR |
+| Agilex 5 Hardware Design - Include HPS Baseline System Example Design 2.0 baseline design + meta_custom | [https://github.com/altera-fpga/agilex5-ed-hps-baseline](https://github.com/altera-fpga/agilex5-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Agilex 7 Hardware Design          | [https://github.com/altera-fpga/agilex7-ed-hps-baseline](https://github.com/altera-fpga/agilex7-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Stratix 10 Hardware Design         | [https://github.com/altera-fpga/stratix10-ed-hps-baseline](https://github.com/altera-fpga/stratix10-ed-hps-baseline) | main | QPDS26.3_REL_BASELINE_PR |
+| Arria 10 Hardware Design          | [https://github.com/altera-fpga/arria10-ed-hps-baseline](https://github.com/altera-fpga/arria10-ed-hps-baseline)  | main | QPDS26.3_REL_BASELINE_PR |
+| Linux                                 | [https://github.com/altera-fpga/linux-socfpga](https://github.com/altera-fpga/linux-socfpga) | socfpga-6.18.37-lts | QPDS26.3_REL_BASELINE_PR |
+| Arm Trusted Firmware                  | [https://github.com/altera-fpga/arm-trusted-firmware](https://github.com/altera-fpga/arm-trusted-firmware) | socfpga_v2.15.0   | QPDS26.3_REL_BASELINE_PR |
+| U-Boot                                | [https://github.com/altera-fpga/u-boot-socfpga](https://github.com/altera-fpga/u-boot-socfpga) | socfpga_v2026.07 | QPDS26.3_REL_BASELINE_PR |
 | Yocto Project                         | [https://git.yoctoproject.org/poky](https://git.yoctoproject.org/poky) | wrynose | latest              |
-| Yocto Project: meta-altera-fpga (for HPS Baseline System Example Design 2.0) | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.1.1_REL_GSRD_PR |
+| Yocto Project: meta-altera-fpga (for HPS Baseline System Example Design 2.0) | [https://github.com/altera-fpga/meta-altera-fpga](https://github.com/altera-fpga/meta-altera-fpga) | wrynose | QPDS26.3_REL_BASELINE_PR |
 | Yocto Project: meta-intel-fpga (for HPS Legacy System Example Design) | [https://git.yoctoproject.org/meta-intel-fpga](https://git.yoctoproject.org/meta-intel-fpga) | wrynose | latest |
-| Yocto Project: meta-intel-fpga-refdes (for HPS Legacy System Example Design) | [https://github.com/altera-fpga/meta-intel-fpga-refdes](https://github.com/altera-fpga/meta-intel-fpga-refdes) | wrynose | QPDS26.1.1_REL_GSRD_PR |
-| HPS Legacy System Example Design | [https://github.com/altera-fpga/gsrd-socfpga](https://github.com/altera-fpga/gsrd-socfpga) | wrynose | QPDS26.1.1_REL_GSRD_PR |
+| Yocto Project: meta-intel-fpga-refdes (for HPS Legacy System Example Design) | [https://github.com/altera-fpga/meta-intel-fpga-refdes](https://github.com/altera-fpga/meta-intel-fpga-refdes) | wrynose | QPDS26.3_REL_BASELINE_PR |
+| HPS Legacy System Example Design | [https://github.com/altera-fpga/gsrd-socfpga](https://github.com/altera-fpga/gsrd-socfpga) | wrynose | QPDS26.3_REL_BASELINE_PR |
 | KAS | [https://github.com/siemens/kas/](https://github.com/siemens/kas/) | master | 5.4 |
 
 **Note:** The combination of the component versions indicated in the table above has been validated through the use cases described in this page and it is strongly recommended to use these versions together. If you decided to use any component with different version than the indicated, there is not warranty that this will work.
 
+**Note:** Starting from 26.3 Quartus release, the build of the Quartus projects in the System Example Designs are based only on Visual Designer Studio (VDS).<br>
+Please review the following KDB if you face Quartus design build problems when the RTL was generated with VDS:<br>
+[Why do Quartus® Prime Pro 26.3 and earlier fail to build a Agilex® 5/Agilex® 3/Agilex® 7 FPGA M-Series VDS based design whose RTL has been generated with VDS?](https://community.altera.com/kb/knowledge-base/why-do-quartus%C2%AE-prime-pro-26-3-and-earlier-fail-to-build-a-agilex%C2%AE-5agilex%C2%AE-3agi/357511).
+
 ### Development Kit
 
-Refer to [Development Kit](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3) for details about the board.
+Refer to [Development Kit](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-3/c-series/gsrd/ug-gsrd-agx3) for details about the board.
 
 ### Release Notes
 
-Refer to [Release Notes](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.1.1_REL_GSRD_PR) for release readiness information and known issues.
+Refer to [Release Notes](https://github.com/altera-fpga/gsrd-socfpga/releases/tag/QPDS26.3_REL_BASELINE_PR) for release readiness information and known issues.
 
 
 ## HPS Enablement Board
@@ -110,7 +115,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -126,18 +131,18 @@ source ~/altera_pro/26.1.1/qinit.sh
 ```bash
 cd $TOP_FOLDER
 rm -rf agilex3_soc_devkit_ghrd && mkdir agilex3_soc_devkit_ghrd && cd agilex3_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex3c-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/dk-a3w135bm16aea-baseline.zip
+wget https://github.com/altera-fpga/agilex3-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/dk-a3w135bm16aea-baseline.zip
 unzip dk-a3w135bm16aea-baseline.zip
 rm -f dk-a3w135bm16aea-baseline.zip
 make baseline-build
-make baseline-install-core-rbf
+make baseline-install
 cd ..
 ```
 
 The following files are created:
 
-* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline.sof`
-* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/install/binaries/ghrd.core.rbf`
+* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf`
 
 
 <h4>Build Arm Trusted Firmware</h4>
@@ -147,7 +152,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware
 cd arm-trusted-firmware
 make -j 48 PLAT=agilex3 bl31
 cd ..
@@ -166,7 +171,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf u-boot-socfpga_sd
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga u-boot-socfpga_sd
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga u-boot-socfpga_sd
 cd u-boot-socfpga_sd 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -235,7 +240,7 @@ The following files are created:
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex3_soc_devkit_ghrd/output_files/baseline.sof ghrd_sd.jic \
+quartus_pfg -c agilex3_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd_sd.jic \
 -o device=QSPI512 \
 -o flash_loader=A3CW135BM16AE6S \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga_sd/spl/u-boot-spl-dtb.hex \
@@ -256,7 +261,7 @@ This is an optional step, in which you can build an HPS RBF file, which can be u
 
 ```bash
 cd $TOP_FOLDER
-quartus_pfg -c agilex3_soc_devkit_ghrd/output_files/baseline.sof ghrd_sd.rbf \
+quartus_pfg -c agilex3_soc_devkit_ghrd/output_files/baseline_a55.sof ghrd_sd.rbf \
 -o hps_path=$TOP_FOLDER/u-boot-socfpga_sd/spl/u-boot-spl-dtb.hex \
 -o hps=1
 ```
@@ -274,7 +279,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga
 cd linux-socfpga
 cat << EOF > config-fragment-agilex3
 # WA: Needed from 26.1.1 on for ES-14728 Won't be fixed
@@ -330,17 +335,17 @@ cd $TOP_FOLDER
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
 # Use regilar prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
 # Adding applications that we normaly need
-cat > configs/agilex5_defconfig <<EOT
+cat > configs/agilex3_defconfig <<EOT
 BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -478,7 +483,7 @@ mkdir $TOP_FOLDER/qspi-boot
 ```bash
 cd $TOP_FOLDER/qspi-boot
 rm -rf u-boot-socfpga_qspi
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/u-boot-socfpga u-boot-socfpga_qspi
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/u-boot-socfpga u-boot-socfpga_qspi
 cd u-boot-socfpga_qspi 
 # enable dwarf4 debug info, for compatibility with arm ds
 sed -i 's/PLATFORM_CPPFLAGS += -D__ARM__/PLATFORM_CPPFLAGS += -D__ARM__ -gdwarf-4/g' arch/arm/config.mk
@@ -884,7 +889,7 @@ Enable Quartus tools to be called from command line:
 
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 
@@ -900,11 +905,11 @@ source ~/altera_pro/26.1.1/qinit.sh
 ```bash
 cd $TOP_FOLDER
 rm -rf agilex3_soc_devkit_ghrd && mkdir agilex3_soc_devkit_ghrd && cd agilex3_soc_devkit_ghrd
-wget https://github.com/altera-fpga/agilex3c-ed-gsrd/releases/download/QPDS26.1.1_REL_GSRD_PR/a3cw135-devkit-oobe-baseline.zip
-unzip a3cw135-devkit-oobe-baseline.zip
-rm -f a3cw135-devkit-oobe-baseline.zip
+wget https://github.com/altera-fpga/agilex3-ed-hps-baseline/releases/download/QPDS26.3_REL_BASELINE_PR/dk-a3w135bm16aea-baseline.zip
+unzip dk-a3w135bm16aea-baseline.zip
+rm -f dk-a3w135bm16aea-baseline.zip
 make baseline-build
-make baseline-install-core-rbf
+make baseline-install
 cd ..
 ```
 
@@ -912,8 +917,8 @@ cd ..
 
 The following file is created:
 
-* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline.sof`
-* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/install/binaries/ghrd.core.rbf`
+* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline_a55.sof`
+* `$TOP_FOLDER/agilex3_soc_devkit_ghrd/install/binaries/baseline_a55.core.rbf`
 
 <h4>Build Arm Trusted Firmware</h4>
 
@@ -923,7 +928,7 @@ The following file is created:
 ```bash
 cd $TOP_FOLDER
 rm -rf arm-trusted-firmware-sdcard
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-sdcard
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-sdcard
 cd arm-trusted-firmware-sdcard
 # Beacuse of limitations on DDR we need to change the following
 # sed -i 's/PLAT_QSPI_DATA_BASE.*/PLAT_QSPI_DATA_BASE			(0x00250000)/g' plat/altera/soc/common/include/platform_def.h
@@ -948,7 +953,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga-sdcard
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-sdcard
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-sdcard
 cd linux-socfpga-sdcard
 
 cat << EOF > config-fragment-agilex3
@@ -1028,17 +1033,17 @@ cd $TOP_FOLDER
 rm -rf buildroot
 git clone https://github.com/buildroot/buildroot.git
 cd buildroot
-git checkout 2026.05
+git checkout 2026.08
 mkdir -p overlay/etc/profile.d/
 # Use regilar prompt used in our devices root@<device>:~# instead of only #
 echo "export PS1='\\u@\\h:\\w\\$ '" >> overlay/etc/profile.d/prompt.sh
 # Adding applications that we normaly need
-cat > configs/agilex5_defconfig <<EOT
+cat > configs/agilex3_defconfig <<EOT
 BR2_aarch64=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_KERNEL_HEADERS_6_12=y
 BR2_PACKAGE_HOST_GDB=y
-BR2_GDB_VERSION_14=y
+BR2_GDB_VERSION_17=y
 BR2_PACKAGE_GDB=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_SYSTEM_DHCP="eth0"
@@ -1071,7 +1076,7 @@ rm -rf jic_sdcard
 mkdir jic_sdcard && cd jic_sdcard
 # Convert fsbl
 aarch64-none-linux-gnu-objcopy -v -I binary -O ihex --change-addresses 0x00000000 $TOP_FOLDER/arm-trusted-firmware-sdcard/build/agilex3/release/bl2.bin fsbl.hex
-ln -s $TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline.sof baseline.sof
+ln -s $TOP_FOLDER/agilex3_soc_devkit_ghrd/output_files/baseline_a55.sof baseline.sof
 # Create .jic file
 quartus_pfg -c baseline.sof \
 design_atf.jic \
@@ -1221,10 +1226,10 @@ ATF requires to be rebuilt to enable booting from QSPI by setting **SOCFPGA_BOOT
 cd $TOP_FOLDER
 # Building ATF
 rm -rf arm-trusted-firmware-qspi
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-qspi
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/arm-trusted-firmware arm-trusted-firmware-qspi
 cd arm-trusted-firmware-qspi
-# Replacing the default location of fip.bin from 0x3C00000 to 0x00250000
-sed -i 's/PLAT_QSPI_DATA_BASE.*/PLAT_QSPI_DATA_BASE			(0x00250000)/g' plat/altera/soc/common/include/platform_def.h
+# Replacing the default location of fip.bin from 0x3C00000 to 0x00300000
+sed -i 's/PLAT_QSPI_DATA_BASE.*/PLAT_QSPI_DATA_BASE			(0x00300000)/g' plat/altera/soc/common/include/platform_def.h
 make realclean
 # Setting Bootsource as QSPI
 make bl2 bl31 PLAT=agilex3 fiptool ARM_LINUX_KERNEL_AS_BL33=1  PRELOADED_BL33_BASE=0x82000000 ARM_PRELOADED_DTB_BASE=0x90000000 SOCFPGA_BOOT_SOURCE_QSPI=1
@@ -1247,7 +1252,7 @@ The following files are created:
 ```bash
 cd $TOP_FOLDER
 rm -rf linux-socfpga-qspi
-git clone -b QPDS26.1.1_REL_GSRD_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-qspi
+git clone -b QPDS26.3_REL_BASELINE_PR https://github.com/altera-fpga/linux-socfpga linux-socfpga-qspi
 cd linux-socfpga-qspi
 
 ## Adjust the root partition to fit in 64MB memory
@@ -1338,7 +1343,7 @@ cat << EOF > qspi_flash_image_agilex3_boot.pfg
       <flash_device type="QSPI512" id="Flash_Device_1">
           <partition reserved="1" fixed_s_addr="1" s_addr="0x00000000" e_addr="0x001FFFFF" fixed_e_addr="1" id="BOOT_INFO" size="0"/>
           <partition reserved="0" fixed_s_addr="0" s_addr="auto" e_addr="auto" fixed_e_addr="0" id="P1" size="0"/>
-          <partition reserved="0" fixed_s_addr="0" s_addr="0x00250000" e_addr="auto" fixed_e_addr="0" id="fip" size="0"/>
+          <partition reserved="0" fixed_s_addr="0" s_addr="0x00300000" e_addr="auto" fixed_e_addr="0" id="fip" size="0"/>
           <partition reserved="0" fixed_s_addr="0" s_addr="0x03400000" e_addr="auto" fixed_e_addr="0" id="Rootfs" size="0"/>
       </flash_device>
       <flash_loader>A3CW135BM16AE6S</flash_loader>
@@ -1501,14 +1506,35 @@ vi linux-socfpga/arch/arm64/boot/dts/intel/overlay.dts
 
 The explanation of the keywords:
 
-| Keyword | Meaning |
-| :-- | :-- |
-| fragment@0 | Node Name of the Overlay |
-| target-path | Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c |
-| fragment@0 <br>#address-cells<br>#size-cells | This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors |
-| \_\_overlay__ <br>#address-cells<br>#size-cells | These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi |
-| firmware-name = "overlay.rbf" | The fabric's file name |
-|||
+<table class="extended-table">
+  <tr>
+    <th>Keyword</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>fragment@0</td>
+    <td>Node Name of the Overlay</td>
+  </tr>
+  <tr>
+    <td>target-path</td>
+    <td>Refers to base_fpga_region located in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi. This will invoke the driver: drivers/fpga/of-fpga-region.c</td>
+  </tr>
+  <tr>
+    <td>fragment@0 <br>#address-cells<br>#size-cells</td>
+    <td>This specifies the number of cells (32-bit size) to be used for the child's address map. For overlays, this value must be set to avoid "default_addr_size" errors</td>
+  </tr>
+  <tr>
+    <td>\_\_overlay__ <br>#address-cells<br>#size-cells</td>
+    <td>These fields should match those in arch/arm64/boot/dts/intel/socfpga_agilex.dtsi</td>
+  </tr>
+  <tr>
+    <td>firmware-name = "overlay.rbf"</td>
+    <td>The fabric's file name</td>
+  </tr>
+  <tr>
+    <td colspan="2"></td>
+  </tr>
+</table>
 
 
 2\. Add the newly created overlay file **overlay.dtb** into the Makefile:

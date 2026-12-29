@@ -1,0 +1,5 @@
+env:
+  DEVKIT_OPN: 'MK-A5E065BB32AES1'
+  PUBLISHED: 'false'
+env_add_from:
+  - docs/embedded-designs/devkits/${{ env.DEVKIT_OPN }}.yml

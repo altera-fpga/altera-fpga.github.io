@@ -58,17 +58,56 @@ graph LR
 
  Both PEs contain the exact same unique instructions, but with different C Macros.
 
- | Unique Instruction in PE | PE1 | PE2 |
-   |-|-|-|
-   |1’s complement of Data1|basic_operations(Data1,0,**0**,0)|**comp_1s**(Data1,0,0)|
-   |2’s complement of Data1|basic_operations(Data1,0,**1**,0)|**comp_2s**(Data1,0,0)|
-   |Multiply Data1 with Data2|basic_operations(Data1,Data2,**2**,0)|**multiply**(Data1,Data2,0)|
-   |Bit reversal of Data1|basic_operations(Data1,0x00,**3**,0)|**bit_reversal**(Data1,0x00,0)|
-   |Byte reversal of Data1|basic_operations(Data1, 0x00,**4**,0)|**byte_reversal**(Data1, 0x00,0)|
-   |Word reversal of Data1|basic_operations(Data1, 0x00,**5**,0)|**word_reversal**(Data1, 0x00,0)|
-   |Lower word merge of Data1 and Data2|basic_operations(Data1,Data2,**6**,0)|**merge_lower**(Data1,Data2,0)|
-   |Higher word merge of Data1 and Data2|basic_operations(Data1,Data2,**7**,0)|**merge_higher**(Data1,Data2,0)|
-   ||||
+<table class="extended-table">
+  <tr>
+    <th>Unique Instruction in PE</th>
+    <th>PE1</th>
+    <th>PE2</th>
+  </tr>
+  <tr>
+    <td>1’s complement of Data1</td>
+    <td>basic_operations(Data1,0,**0**,0)</td>
+    <td>**comp_1s**(Data1,0,0)</td>
+  </tr>
+  <tr>
+    <td>2’s complement of Data1</td>
+    <td>basic_operations(Data1,0,**1**,0)</td>
+    <td>**comp_2s**(Data1,0,0)</td>
+  </tr>
+  <tr>
+    <td>Multiply Data1 with Data2</td>
+    <td>basic_operations(Data1,Data2,**2**,0)</td>
+    <td>**multiply**(Data1,Data2,0)</td>
+  </tr>
+  <tr>
+    <td>Bit reversal of Data1</td>
+    <td>basic_operations(Data1,0x00,**3**,0)</td>
+    <td>**bit_reversal**(Data1,0x00,0)</td>
+  </tr>
+  <tr>
+    <td>Byte reversal of Data1</td>
+    <td>basic_operations(Data1, 0x00,**4**,0)</td>
+    <td>**byte_reversal**(Data1, 0x00,0)</td>
+  </tr>
+  <tr>
+    <td>Word reversal of Data1</td>
+    <td>basic_operations(Data1, 0x00,**5**,0)</td>
+    <td>**word_reversal**(Data1, 0x00,0)</td>
+  </tr>
+  <tr>
+    <td>Lower word merge of Data1 and Data2</td>
+    <td>basic_operations(Data1,Data2,**6**,0)</td>
+    <td>**merge_lower**(Data1,Data2,0)</td>
+  </tr>
+  <tr>
+    <td>Higher word merge of Data1 and Data2</td>
+    <td>basic_operations(Data1,Data2,**7**,0)</td>
+    <td>**merge_higher**(Data1,Data2,0)</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ```mermaid 
 ---
@@ -115,12 +154,35 @@ The following components are used in this design:
 - Reset Source (Reset Release IP)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|650KB|On-Chip RAM|To store application|
-  |0x0011_0040|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  |0x0021_2040|8|System ID|Hardware configuration system ID (0xA9B8C7D6)|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>650KB</td>
+    <td>On-Chip RAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0011_0040</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td>0x0021_2040</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0xA9B8C7D6)</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 

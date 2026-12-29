@@ -1,0 +1,17 @@
+# Development kit definition for MK-A5E065AB32AEA. Pulled in by pages through env_add_from in their config.yml.
+# Only values that are identical for every page of this kit belong here.
+env:
+  DEVKIT_NAME: 'Agilex™ 5 FPGA E-Series 065A Modular Development Kit'
+  DEVKIT_TYPE: 'Modular'
+  DEVKIT_TYPE_L: 'modular'
+  DEVKIT_VARIANT: '065A'
+  DEVKIT_VARIANT_L: '065a'
+  DEVKIT_DEVICE_OPN: 'A5ED065AB32AE1V'
+  DEVKIT_PROD_URL: 'https://www.altera.com/products/devkit/po-3278/agilex-5-fpga-and-soc-e-series-065a-modular-development-kit'
+  DEVKIT_ID: 'a5e065ab32aea'
+  DEVKIT_PREFIX: 'mk'
+  DEVKIT_BASE_DESIGN: 'mk-a5e065ab32aea'
+  DEVKIT_SUFFIX: ''
+  DEVKIT_SLUG: 'modular-065a'
+  DEVKIT_SLUG_L: 'modular-065a'
+  RECIPE_PREFIX: 'agilex5_mdk_065a'

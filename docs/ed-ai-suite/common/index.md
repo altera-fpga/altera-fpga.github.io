@@ -10,12 +10,12 @@ The table below contains a comprehensive list of example designs which have been
 | Agilex 7 PCIe-Attached Example Design with OFS (N6001)                                |Agilex 7|[Repo Link](https://github.com/altera-fpga/agilex-ed-ai-suite/tree/main/agilex7/n6001_ofs_pcie)| 
 
 The [FPGA AI Suite Example Design](https://github.com/altera-fpga/agilex-ed-ai-suite) repo contains a set of configured example designs that demonstrate
-different features of the [FPGA AI Suite](https://www.intel.com/content/www/us/en/products/details/fpga/development-tools/fpga-ai-suite.html).
+different features of the [FPGA AI Suite](https://www.altera.com/products/software-tools/fpga-ai-suite).
 The FPGA AI Suite is a collection of tools for efficiently running AI inference
 on Altera FPGAs.  The examples in this repo cover the different development
 boards, connectivity types, and FPGA families that the AI Suite supports.
 
-This repository does not contain the totality of FPGA AI Suite Documentation; other topics of interest include building Yocto images for SoC designs, an explanation of the various components of the FPGA AI Suite, architectural overviews, a generalized Getting Started flow and more. This comprehensive document can be downloaded from the web at [FPGA AI Suite: Design Examples User Guide](https://cdrdv2-public.intel.com/848958/fpga-ai-suite-design-examples-user-guide-848957-848958.pdf). You can also browse the [FPGA AI Suite](https://www.intel.com/content/www/us/en/products/details/fpga/development-tools/fpga-ai-suite.html) web page for more information.
+This repository does not contain the totality of FPGA AI Suite Documentation; other topics of interest include building Yocto images for SoC designs, an explanation of the various components of the FPGA AI Suite, architectural overviews, a generalized Getting Started flow and more. This comprehensive document can be downloaded from the web at [FPGA AI Suite: Design Examples User Guide](https://docs.altera.com/r/docs/848957/current). You can also browse the [FPGA AI Suite](https://www.altera.com/products/software-tools/fpga-ai-suite) web page for more information.
 
 Each example will walk you through a standard workflow to demonstrate how to
 use to the AI Suite to:
@@ -26,18 +26,18 @@ use to the AI Suite to:
 * Run inference on an FPGA using a benchmark dataset.
 
 You may obtain a copy of the FPGA AI Suite from the
-[official downloads page](https://www.intel.com/content/www/us/en/products/details/fpga/development-tools/fpga-ai-suite/resource.html).
+[official downloads page](https://www.altera.com/products/software-tools/fpga-ai-suite#resources).
 
 > [!IMPORTANT]
 > All examples have a hard limit of 10'000 inference requests.  Please
 > refer to the documentation on
-> ["--licensed/--unlicensed" IP generation](https://www.intel.com/content/www/us/en/docs/programmable/768974/2025-1/ip-generation-utility-command-line-options.html)
+> ["--licensed/--unlicensed" IP generation](https://docs.altera.com/r/docs/768974/2025.1/fpga-ai-suite-ip-reference-manual/ip-generation-utility-command-line-options)
 > for details about this limitation.
 
 Full details on how to install the FPGA AI Suite, including all software and
 hardware requirements, are available in
-[Chapter 4](https://www.intel.com/content/www/us/en/docs/programmable/768970/2025-1/installing-the-compiler-and-ip-generation.html)
-of the [Getting Started Guide](https://www.intel.com/content/www/us/en/docs/programmable/768970/2025-1/getting-started-guide.html).
+[Chapter 4](https://docs.altera.com/r/docs/768970/2025.1/fpga-ai-suite-getting-started-guide/installing-the-fpga-ai-suite-compiler-and-ip-generation-tools)
+of the [Getting Started Guide](https://docs.altera.com/r/docs/768970/current).
 The individual READMEs for each example also contain any additional requirements
 and setup instructions that are particular to that example.
 

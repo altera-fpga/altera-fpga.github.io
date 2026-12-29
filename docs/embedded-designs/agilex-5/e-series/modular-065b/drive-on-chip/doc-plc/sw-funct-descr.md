@@ -363,17 +363,46 @@ axis is mapped and setting up the device. The destructor is empty.
 
 <center>
 
-| Variables and Functions | Description |
-| :---------------------- | :---------- |
-| **Global Variables**    ||
-| `config`                | Array of AxisConfig objects for configuring axes |
-| `servo`                 | Array of pointers to DoCServo objects |
-| `active_drives_num`     | Tracks the number of active drives |
-| **Global Functions**    ||
-| `initializeHardware`    | Initializes the hardware by setting up axes and servos, <br> and configuring them |
-| `finalizeHardware`      | Cleans up resources by deleting axes and servos |
-| `updateBuffersIn`       | Updates input buffers, running the cycle for each <br> active axis|
-| `updateBuffersOut`      | Placeholder function for updating output buffers |
+<table class="extended-table">
+  <tr>
+    <th>Variables and Functions</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="2">**Global Variables**</td>
+  </tr>
+  <tr>
+    <td>`config`</td>
+    <td>Array of AxisConfig objects for configuring axes</td>
+  </tr>
+  <tr>
+    <td>`servo`</td>
+    <td>Array of pointers to DoCServo objects</td>
+  </tr>
+  <tr>
+    <td>`active_drives_num`</td>
+    <td>Tracks the number of active drives</td>
+  </tr>
+  <tr>
+    <td colspan="2">**Global Functions**</td>
+  </tr>
+  <tr>
+    <td>`initializeHardware`</td>
+    <td>Initializes the hardware by setting up axes and servos, <br> and configuring them</td>
+  </tr>
+  <tr>
+    <td>`finalizeHardware`</td>
+    <td>Cleans up resources by deleting axes and servos</td>
+  </tr>
+  <tr>
+    <td>`updateBuffersIn`</td>
+    <td>Updates input buffers, running the cycle for each <br> active axis</td>
+  </tr>
+  <tr>
+    <td>`updateBuffersOut`</td>
+    <td>Placeholder function for updating output buffers</td>
+  </tr>
+</table>
 
 </center>
 
@@ -503,17 +532,45 @@ two axes of a motor system. It includes:
 
 <center>
 
-| Variable | Description |
-| :------- | :---------- |
-| **VAR** ||
-| `MOTOR_PULSE0`| An instance of `OnOffIntervalTimer` to manage the timing of motor pulses|
-| **VAR** ||
-| `AXIS_0_HALT`, `AXIS_1_HALT`| Instances of `MC_HALT` to stop the axes|
-| `AXIS_0_SET_VEL`, `AXIS_1_SET_VEL`| Instances of `MC_MOVEVELOCITY` to set the velocity of the axes|
-| `AXIS_0_READ_VEL`, `AXIS_1_READ_VEL`| Instances of `MC_READACTUALVELOCITY` to read the actual velocity of the axes|
-| `AXIS_0_POWER`, `AXIS_1_POWER`| Instances of `MC_POWER` to control the power state of the axes|
-| **VAR** ||
-| `AXIS_0_VELOCITY`, `AXIS_1_VELOCITY` | Real variables to store the actual velocity of each axis|
+<table class="extended-table">
+  <tr>
+    <th>Variable</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="2">**VAR**</td>
+  </tr>
+  <tr>
+    <td>`MOTOR_PULSE0`</td>
+    <td>An instance of `OnOffIntervalTimer` to manage the timing of motor pulses</td>
+  </tr>
+  <tr>
+    <td colspan="2">**VAR**</td>
+  </tr>
+  <tr>
+    <td>`AXIS_0_HALT`, `AXIS_1_HALT`</td>
+    <td>Instances of `MC_HALT` to stop the axes</td>
+  </tr>
+  <tr>
+    <td>`AXIS_0_SET_VEL`, `AXIS_1_SET_VEL`</td>
+    <td>Instances of `MC_MOVEVELOCITY` to set the velocity of the axes</td>
+  </tr>
+  <tr>
+    <td>`AXIS_0_READ_VEL`, `AXIS_1_READ_VEL`</td>
+    <td>Instances of `MC_READACTUALVELOCITY` to read the actual velocity of the axes</td>
+  </tr>
+  <tr>
+    <td>`AXIS_0_POWER`, `AXIS_1_POWER`</td>
+    <td>Instances of `MC_POWER` to control the power state of the axes</td>
+  </tr>
+  <tr>
+    <td colspan="2">**VAR**</td>
+  </tr>
+  <tr>
+    <td>`AXIS_0_VELOCITY`, `AXIS_1_VELOCITY`</td>
+    <td>Real variables to store the actual velocity of each axis</td>
+  </tr>
+</table>
 
 </center>
 

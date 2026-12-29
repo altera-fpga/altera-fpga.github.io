@@ -6,11 +6,11 @@
 
 Altera® Agilex™ 7 SoC devices support Secure Data Object Storage (SDOS) services. The Secure Device Manager (SDM) provides security services to HPS or logic runs on fabric. SDOS provides interfaces for secure data encryption and decryption along with signature generation and verification. 
 
-The purpose of this tutorial is to demonstrate how to access SDOS services from SPL and U-Boot levels. The tests below are based on the Secure Boot Demo Design presented in this [Vendor Authorized Boot (HPS-First) Tutorial Example Design User Guide](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-7/f-series/soc/security/vab/hps-first/ug-vab-hps-first-agx7f-soc/)
+The purpose of this tutorial is to demonstrate how to access SDOS services from SPL and U-Boot levels. The tests below are based on the Secure Boot Demo Design presented in this [Vendor Authorized Boot (HPS-First) Tutorial Example Design User Guide](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-7/f-series/soc/security/vab/hps-first/ug-vab-hps-first-agx7f-soc/)
 
 ## Running SDOS Services from SPL 
 
-From the Secure Boot Demo [here](https://altera-fpga.github.io/rel-26.1.1/security/demos/agilex7/vab/hps-first/ug-vab-hps-first-agx7f-soc/), you need to modify some of the SPL source codes to add the SDOS functions. The current SPL source code provides secure VAB for image authentication only. We can add the modifications below to enable SDOS tests for: 
+From the Secure Boot Demo [here](https://altera-fpga.github.io/rel-26.3/security/demos/agilex7/vab/hps-first/ug-vab-hps-first-agx7f-soc/), you need to modify some of the SPL source codes to add the SDOS functions. The current SPL source code provides secure VAB for image authentication only. We can add the modifications below to enable SDOS tests for: 
 
 1\. Open / Close SDOS session. 
 
@@ -26,7 +26,7 @@ To achieve the test scenario above, navigate to the top directory, then to u-boo
 cd $TOP_FOLDER/u-boot-socfpga/arch/arm/mach-socfpga 
 ```
 
-In this directory, open the mailbox_s10.c in a text editor to modify it. The added code snippet can be pasted after line 108 [here ](https://github.com/altera-opensource/u-boot-socfpga/blob/socfpga_v2023.07/arch/arm/mach-socfpga/mailbox_s10.c). 
+In this directory, open the mailbox_s10.c in a text editor to modify it. The added code snippet can be pasted after line 108 [here ](https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2023.07/arch/arm/mach-socfpga/mailbox_s10.c). 
 
 ```C 
 int secure_test() 
@@ -167,7 +167,7 @@ for (i=0; i < 32712; i++){
 
 In the code above, secure_test() function contains all the necessary steps to add SDOS tests for the mailbox drive. First, we create the data buffers in the DDR region. Second, we create the SDOS header, make sure to add the proper size for the test data. In this demo, we used 0x00007FA0 for the maximum data size for AES encryption (32K-96 bytes). After that, we prepare the mailbox commands for opening an SDOS session, send an encryption command, send a decryption command, and finally, close the SDOS session. 
 
-After adding this code snippet, we need to call the secure_test() function. This call can be set after initializing DDR and Mailbox, it can be placed in [spl_agilex.c](https://github.com/altera-opensource/u-boot-socfpga/blob/socfpga_v2023.07/arch/arm/mach-socfpga/spl_agilex.c) found inside mach-socfpga directory. After line 89, we can add the function call: 
+After adding this code snippet, we need to call the secure_test() function. This call can be set after initializing DDR and Mailbox, it can be placed in [spl_agilex.c](https://github.com/altera-fpga/u-boot-socfpga/blob/socfpga_v2023.07/arch/arm/mach-socfpga/spl_agilex.c) found inside mach-socfpga directory. After line 89, we can add the function call: 
 
 ```bash 
 secure_test(); 

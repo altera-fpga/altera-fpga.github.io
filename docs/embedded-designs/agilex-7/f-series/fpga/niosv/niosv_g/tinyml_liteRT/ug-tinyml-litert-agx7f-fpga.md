@@ -1,7 +1,6 @@
 
 
 
-![Nios V Processor Header](../../devkit-img/niosv-header.png?raw=true)
 
 ## Introduction
 
@@ -17,13 +16,13 @@
  - Agilex® 7 FPGA F-Series Development Kit, ordering code DK-DEV-AGF014EA. </br> Refer to the board documentation for more information about the development kit.
  - Mini and Micro USB Cable. Included with the development kit.
  - Host PC with 64 GB of RAM. Less will be fine for only exercising the prebuilt binaries, and not rebuilding the design.
- - Quartus® Prime Pro Edition Software version 25.3.1
+ - Quartus® Prime Pro Edition Software version 26.1.1
  - Ashling* RiscFree* IDE for Altera® FPGAs
  
 ### Release Contents  
 
 Every Nios V processor design example is maintained based on this folder structure. </br>
-Here is the Github link to root directory of this design example: [Nios® V/g TinyML LiteRT Example Design Github link](https://github.com/altera-fpga/agilex7f-nios-ed/tree/rel/25.3.1/agf014ea-dev-devkit/niosv_g/tinyml_liteRT)
+Here is the Github link to root directory of this design example: [Nios® V/g TinyML LiteRT Example Design Github link](https://github.com/altera-fpga/agilex7-ed-niosv/tree/rel/26.1.1/agf014ea-dev-devkit/niosv_g/tinyml_liteRT)
 
 ```mermaid 
 ---
@@ -100,27 +99,50 @@ The following components are used in this design:
 - Reset Source (Reset Release IP)
 
 ### Nios® V Processor Address Map Details
- |Address Offset	|Size (Bytes)	|Peripheral	| Description|
-  |-|-|-|-|
-  |0x0000_0000|12MB|On-Chip RAM|To store application|
-  |0x0101_0040|8|System ID|Hardware configuration system ID (0x9)|
-  |0x0101_0048|8|JTAG UART|Communication between a host PC and the Nios V processor system|
-  ||||
+<table class="extended-table">
+  <tr>
+    <th>Address Offset</th>
+    <th>Size (Bytes)</th>
+    <th>Peripheral</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>12MB</td>
+    <td>On-Chip RAM</td>
+    <td>To store application</td>
+  </tr>
+  <tr>
+    <td>0x0101_0040</td>
+    <td>8</td>
+    <td>System ID</td>
+    <td>Hardware configuration system ID (0x9)</td>
+  </tr>
+  <tr>
+    <td>0x0101_0048</td>
+    <td>8</td>
+    <td>JTAG UART</td>
+    <td>Communication between a host PC and the Nios V processor system</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
 
 ## Development Kit Setup
 
 Refer to [Agilex® 7 FPGA F-Series Development Kit User Guide](https://www.altera.com/products/devkit/a1jui0000061rlpmay/agilex-7-fpga-f-series-development-kit-p-tile-and-e-tile-rev) to setup the development kit.
 
-![Development Kit](../../devkit-img/devkit-dk-dev-agf014.png?raw=true)
+![Development Kit](./images/devkit.png?raw=true)
 
 ## Environment Setup
 
-Download the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE for Altera® FPGAs (software version 25.3.1) from the [Quartus® Prime Design Software - Download](https://www.altera.com/products/development-tools/quartus#download) from Altera website. </br>
+Download the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE for Altera® FPGAs (software version 26.1.1) from the [Quartus® Prime Design Software - Download](https://www.altera.com/products/development-tools/quartus#download) from Altera website. </br>
 Follow the on-screen instructions to complete the installation process.
 
 Next, set up the Quartus® Prime Pro Edition and Ashling* RiscFree* IDE tools in the PATH.
 ```console
-export QUARTUS_ROOTDIR=~/altera_pro/25.3.1/quartus/
+export QUARTUS_ROOTDIR=~/altera_pro/26.1.1/quartus/
 export PATH=$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/linux64:$QUARTUS_ROOTDIR/../qsys/bin:$QUARTUS_ROOTDIR/../riscfree/RiscFree:$QUARTUS_ROOTDIR/../niosv/bin/$PATH
 ```
 
@@ -173,7 +195,7 @@ juart-terminal -d 1 -c 1 -i 0
 
 For example, you should see similar display at the start of the application.
 
-![JTAG UART Display](./img/juart-terminal.png?raw=true)
+![JTAG UART Display](./images/juart-terminal.png?raw=true)
 
 ## Rebuilding the Design 
 
@@ -261,7 +283,6 @@ juart-terminal -d 1 -c 1 -i 0
 
 For example, you should see similar display at the start of the application.
 
-![JTAG UART Display](./img/juart-terminal.png?raw=true)
+![JTAG UART Display](./images/juart-terminal.png?raw=true)
 
-![Nios V Processor Header](../../devkit-img/niosv-header.png?raw=true)
 

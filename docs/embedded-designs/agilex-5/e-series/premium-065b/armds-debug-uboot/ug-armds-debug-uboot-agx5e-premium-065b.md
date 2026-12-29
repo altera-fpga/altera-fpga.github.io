@@ -10,16 +10,16 @@ This page demonstrates how to use Arm* Development Studio to debug U-Boot SPL an
 
 The following are needed:
 
-* [Altera&reg; Agilex&trade; 5 FPGA E-Series 065B Premium Development Kit](https://www.altera.com/products/devkit/po-3284/agilex-5-fpga-e-series-065b-premium-development-kit), ordering code DK-A5E065BB32AEA.
+* [Altera&reg; Agilex&trade; 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit${{ env.DEVKIT_SUFFIX }}](${{ env.DEVKIT_PROD_URL }}), ordering code ${{ env.DEVKIT_OPN }}.
 
 - Host PC with:
   - 64 GB of RAM. Less will be fine for only exercising the binaries, and not rebuilding the GSRD.
   - Linux OS installed. Ubuntu 22.04LTS was used to create this page, other versions and distributions may work too
   - Serial terminal (for example GtkTerm or Minicom on Linux and TeraTerm or PuTTY on Windows)
-  - Altera® Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.1.1
+  - Altera® Quartus<sup>&reg;</sup> Prime Pro Edition Version 26.3
   - Arm Development Studio 2025.1
 
-You will also need to compile the [HPS Linux Boot Tutorial Example Design User Guide: Agilex™ 5 FPGA E-Series 065B Premium Development Kit](https://altera-fpga.github.io/rel-26.1.1/embedded-designs/agilex-5/e-series/premium-065b/boot-examples/ug-linux-boot-agx5e-premium-065b), refer to the *Boot from SD Card* section.
+You will also need to compile the [HPS Linux Boot Tutorial Example Design User Guide: Agilex™ 5 FPGA E-Series ${{ env.DEVKIT_VARIANT }} Premium Development Kit${{ env.DEVKIT_SUFFIX }}](https://altera-fpga.github.io/rel-26.3/embedded-designs/agilex-5/e-series/${{ env.DEVKIT_SLUG }}/boot-examples/ug-linux-boot-agx5e-${{ env.DEVKIT_SLUG }}), refer to the *Boot from SD Card* section.
 
 ## Debug U-Boot
 
@@ -33,7 +33,7 @@ You will also need to compile the [HPS Linux Boot Tutorial Example Design User G
 4\. Add the Quartus® tools in the path:
 
 ```bash
-source ~/altera_pro/26.1.1/qinit.sh
+source ~/altera_pro/26.3/qinit.sh
 ```
 
 5\. Configure the device with the 'debug' SOF, which contains an empty loop HPS FSBL, designed specifically for a debugger to connect afterwards:
@@ -121,3 +121,4 @@ At this point, all the debugging features of Eclipse are available, such as:
 
 * Viewing and editing variables and registers
 * Setting breakpoints
+

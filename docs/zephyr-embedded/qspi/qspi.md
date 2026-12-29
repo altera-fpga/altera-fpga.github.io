@@ -1,6 +1,6 @@
 # **QSPI Driver for Hard Processor System**
 
-**Upstream Status**: [Upstreamed](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c)
+**Upstream Status**: [Upstreamed](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c)
 
 **Devices supported**: Agilex 5
 
@@ -12,7 +12,7 @@ On power up, the SDM owns the QSPI controller. For the HPS to use the QSPI contr
 
 
 For more information, please refer to the following link:
-[Agilex 5 Hard Processor System Technical Reference Manual](https://www.intel.com/content/www/us/en/docs/programmable/814346)
+[Agilex 5 Hard Processor System Technical Reference Manual](https://docs.altera.com/r/docs/814346/current)
 
 ![qspi_block_diagram](images/qspi_block_diagram.png)
 
@@ -24,7 +24,7 @@ QSPI driver (Polling-based mechanism - Upstreamed):
 [https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/flash/flash_cadence_qspi_nor.c](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/flash/flash_cadence_qspi_nor.c)
 
 QSPI driver (with Interrupt-based mechanism – Not yet Upstreamed):
-[https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c)
+[https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/drivers/flash/flash_cadence_qspi_nor.c)
 
 ## **Driver Capabilities**
 
@@ -46,13 +46,13 @@ CONFIG_FLASH_PAGE_LAYOUT
 
 ## **Device Tree**
 
-Device tree location to configure the QSPI: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi)
+Device tree location to configure the QSPI: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/dts/arm64/intel/intel_socfpga_agilex5.dtsi)
 
 ![qspi_device_tree](images/qspi_device_tree.png)
 ## **Driver Sample**
 
 
-The source code for the driver sample can be found at: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi).
+The source code for the driver sample can be found at: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi).
 
 The most relevant files are:
 1. Project yml -> sample.yml:
@@ -115,7 +115,7 @@ The most relevant files are:
  18         status = "okay";
  19 };
 ```
-5. Source code: [https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi/src/main.c](https://github.com/altera-opensource/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi/src/main.c).
+5. Source code: [https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi/src/main.c](https://github.com/altera-fpga/zephyr-socfpga/blob/socfpga_rel_23.4/samples/drivers/soc_flash_qspi/src/main.c).
 ## **Steps to build**
 
 

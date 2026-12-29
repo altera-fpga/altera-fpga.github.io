@@ -1,0 +1,18 @@
+# Development kit definition for DK-A5E065BB32AES1. Pulled in by pages through env_add_from in their config.yml.
+# Only values that are identical for every page of this kit belong here.
+env:
+  DEVKIT_NAME: 'Agilex™ 5 FPGA E-Series 065B Premium Development Kit (ES)'
+  DEVKIT_TYPE: 'Premium'
+  DEVKIT_TYPE_L: 'premium'
+  DEVKIT_VARIANT: '065B'
+  DEVKIT_VARIANT_L: '065b'
+  DEVKIT_DEVICE_OPN: 'A5ED065BB32AE6SR0'
+  DEVKIT_PROD_URL: 'https://www.altera.com/products/devkit/po-3002/agilex-5-fpga-and-soc-e-series-premium-development-kit-es'
+  DEVKIT_ID: 'a5e065bb32aes1'
+  DEVKIT_PREFIX: 'dk'
+  DEVKIT_BASE_DESIGN: 'dk-a5e065bb32aes1-enablement'
+  DEVKIT_SUFFIX: ' (ES)'
+  DEVKIT_ES_SILICON: 'true'
+  DEVKIT_SLUG: 'premium'
+  DEVKIT_SLUG_L: 'premium'
+  RECIPE_PREFIX: 'agilex5_pdk_065b_es'

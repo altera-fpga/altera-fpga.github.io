@@ -57,6 +57,6 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [Agilex™ 5 FPGA E-Series 065B Modular Development Kit]: https://www.altera.com/products/devkit/po-3274/agilex-5-fpga-and-soc-e-series-065b-modular-development-kit
 
 
-[Altera® Quartus® Prime Pro Edition version 26.1 Linux]: https://www.intel.com/content/www/us/en/software-kit/851652/intel-quartus-prime-pro-edition-design-software-version-26-1-for-linux.html
+[Altera® Quartus® Prime Pro Edition version 26.1 Linux]: https://www.altera.com/downloads/fpga-development-tools/quartus-prime-pro-edition-design-software-version-26-1-linux
 
 
